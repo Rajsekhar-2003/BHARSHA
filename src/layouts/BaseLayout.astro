@@ -1,0 +1,291 @@
+---
+import '../styles/global.css';
+import { site, pages } from '../data';
+import SidebarAds from '../components/SidebarAds.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  lang?: 'bn' | 'en';
+  noindex?: boolean;
+  image?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  path = Astro.url.pathname,
+  lang = 'bn',
+  noindex = false,
+  image,
+} = Astro.props;
+
+// English translations for the nav menu
+const EN_LABELS: Record<string, string> = {
+  '/': 'Home',
+  '/about/': 'About',
+  '/eligibility/': 'Eligibility',
+  '/benefits/': 'Benefits',
+  '/how-it-works/': 'How to Apply',
+  '/documents/': 'Documents',
+  '/status-check/': 'Status',
+  '/faq/': 'FAQs',
+};
+
+const normalizePath = (input: string): string => {
+  let p = input.startsWith('/') ? input : `/${input}`;
+  p = p.replace(/\/{2,}/g, '/');
+  return p || '/';
+};
+
+const currentPath = normalizePath(path);
+const isEn = lang === 'en' || /^\/en(?:\/|$)/.test(currentPath);
+
+// Path logic for language switching
+const bnPath = currentPath.replace(/^\/en(?=\/|$)/, '') || '/';
+const enPath = currentPath === '/'
+  ? '/en/'
+  : /^\/en(?:\/|$)/.test(currentPath)
+    ? currentPath
+    : `/en${currentPath}`;
+
+const absolute = (p: string) => new URL(p, site.url).toString();
+const canonical = absolute(currentPath);
+
+const pageTitle = title
+  ? `${title} | Bharsha`
+  : isEn
+    ? 'Bharsha Scheme 2027 | Eligibility, Benefits & Updates'
+    : 'ভরসা প্রকল্প ২০২৭: যোগ্যতা, টাকা ও আবেদন | Bharsha';
+
+// Generate the Nav Menu
+const nav = pages.map((p) => ({
+  href: isEn ? (p.en ?? p.href) : p.href,
+  label: isEn ? (EN_LABELS[p.href] ?? p.label) : p.label,
+}));
+
+// Check if a link is the current active page
+const isActive = (href: string) => {
+  const a = normalizePath(href).replace(/\/$/, '') || '/';
+  const b = currentPath.replace(/\/$/, '') || '/';
+  return a === b;
+};
+
+// Text Labels
+const skipLabel = isEn ? 'Skip to content' : 'মূল বিষয়ে যান';
+const brandLabel = isEn ? 'Bharsha information home' : 'ভরসা তথ্য প্রধান পাতা';
+const langLabel = isEn ? 'Language selection' : 'ভাষা নির্বাচন';
+const navLabel = isEn ? 'Main navigation' : 'প্রধান নেভিগেশন';
+const adsLabel = isEn ? 'Sponsored' : 'বিজ্ঞাপন';
+const portalLabel = isEn ? 'Apply Online' : 'সরকারি পোর্টালে যান';
+
+const ogImage: string | undefined = image ?? (site as { ogImage?: string }).ogImage;
+
+// JSON-LD Schema
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${site.url}#org`, name: 'Bharsha', url: site.url },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}#website`,
+      name: 'Bharsha',
+      alternateName: 'ভরসা',
+      url: site.url,
+      description: site.description,
+      inLanguage: ['bn-IN', 'en-IN'],
+      publisher: { '@id': `${site.url}#org` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      name: pageTitle,
+      description,
+      url: canonical,
+      inLanguage: isEn ? 'en-IN' : 'bn-IN',
+      isPartOf: { '@id': `${site.url}#website` },
+    },
+  ],
+};
+
+const safeJson = (data: unknown) =>
+  JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+---
+<!doctype html>
+<html lang={isEn ? 'en-IN' : 'bn-IN'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#D95300" />
+    <meta name="color-scheme" content="light" />
+    
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />
+    <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
+
+    <!-- Social Media Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={isEn ? 'en_IN' : 'bn_IN'} />
+    <meta property="og:locale:alternate" content={isEn ? 'bn_IN' : 'en_IN'} />
+    <meta property="og:site_name" content="Bharsha | ভরসা" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={absolute(ogImage)} />}
+    {ogImage && <meta property="og:image:alt" content={pageTitle} />}
+
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={absolute(ogImage)} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={safeJson(schema)} />
+    
+    <!-- 👇 THIS IS THE MISSING PIECE FOR PAGE-SPECIFIC SCHEMAS (Like FAQ) 👇 -->
+    <slot name="head" />
+  </head>
+  
+  <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <div class="notice-bar">{isEn ? 'Independent information website · Not an official Government of West Bengal website' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট · পশ্চিমবঙ্গ সরকারের সরকারি ওয়েবসাইট নয়'}</div>
+
+    <!-- HEADER START -->
+    <header class="site-header" id="site-header">
+      
+      <!-- 1. White Top Bar (Logo + Top Links) -->
+      <div class="container nav-wrap">
+        <a class="brand" href={isEn ? '/en/' : '/'} aria-label={brandLabel}>
+          <span class="brand-mark" aria-hidden="true">ভ</span>
+          <span>
+            <strong>ভরসা <small class="brand-english">BHARSHA</small></strong>
+            <small>{isEn ? 'Scheme information guide' : 'প্রকল্পের তথ্য ও নির্দেশিকা'}</small>
+          </span>
+        </a>
+        
+        <div class="header-actions">
+          <div class="top-links">
+            <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'About Us' : 'আমাদের সম্পর্কে'}</a>
+            <a href={isEn ? '/en/contact/' : '/contact/'}>{isEn ? 'Contact Us' : 'যোগাযোগ'}</a>
+            <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
+          </div>
+          
+          <div class="language-switch" role="group" aria-label={langLabel}>
+            <a href={bnPath} lang="bn" hreflang="bn-IN" aria-current={!isEn ? 'page' : undefined}>বাংলা</a>
+            <span aria-hidden="true">|</span>
+            <a href={enPath} lang="en" hreflang="en-IN" aria-current={isEn ? 'page' : undefined}>English</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Dark Brown Main Navigation Bar -->
+      <div class="main-nav-bar">
+        <div class="container nav-wrap">
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+            {isEn ? 'Menu' : 'মেনু'}
+          </button>
+
+          <nav id="site-nav" class="site-nav" aria-label={navLabel}>
+            {nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            ))}
+            <a class="nav-apply" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
+              {portalLabel} ↗
+            </a>
+          </nav>
+        </div>
+      </div>
+
+    </header>
+    <!-- HEADER END -->
+
+    <!-- MAIN CONTENT -->
+    <main id="main" class="container page-shell" tabindex="-1">
+      <div class="content-column">
+        <slot />
+      </div>
+      <aside class="sidebar" aria-label={adsLabel}>
+        <SidebarAds />
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>{isEn ? 'Bharsha Scheme Information' : 'ভরসা প্রকল্পের তথ্য'}</strong>
+          <p>{isEn ? 'This is an independent information guide, not affiliated with or endorsed by any government department.' : 'এটি একটি স্বাধীন তথ্যভিত্তিক ওয়েবসাইট। কোনও সরকারি দফতরের সঙ্গে এর সম্পর্ক বা অনুমোদন নেই।'}</p>
+          <p><a href={site.officialUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'Official government portal' : 'সরকারি পোর্টাল'} ↗</a></p>
+        </div>
+        <div>
+          <strong>{isEn ? 'Explore' : 'আরও জানুন'}</strong>
+          {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href={isEn ? '/en/disclaimer/' : '/disclaimer/'}>{isEn ? 'Disclaimer' : 'দাবিত্যাগ'}</a>
+          <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy policy' : 'গোপনীয়তা নীতি'}</a>
+        </div>
+        <div>
+          <strong>{isEn ? 'Government contact details (verify before use)' : 'সরকারি যোগাযোগ (ব্যবহারের আগে যাচাই করুন)'}</strong>
+          <p>{site.email}</p>
+          <p>{site.helpline}</p>
+          <p>{site.department}</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © {new Date().getFullYear()} Bharsha (ভরসা). {isEn ? 'Independent information website.' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট।'}
+      </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/919999999999" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      {isEn ? 'Get Updates' : 'আপডেট পান'}
+    </a>
+
+    <!-- SCRIPTS (Mobile Menu + Sticky Header) -->
+    <script>
+      const headerEl = document.querySelector('#site-header');
+      const toggle = document.querySelector('.menu-toggle');
+      const navEl = document.querySelector('#site-nav');
+
+      const setMenu = (open) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        navEl?.classList.toggle('is-open', open);
+      };
+
+      toggle?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      navEl?.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Node)) return;
+        if (!navEl?.contains(target) && !toggle?.contains(target)) setMenu(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (toggle?.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      const onScroll = () => headerEl?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+</html>

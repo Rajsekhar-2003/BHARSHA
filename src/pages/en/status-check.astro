@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+
+// FAQ Data for both HTML rendering and SEO Schema
+const faqs = [
+  {
+    q: "Can I check my Bharsha application status on this website?",
+    a: "No. This site does not accept applications or personal information. You must use only the official government portal to check your status securely."
+  },
+  {
+    q: "How long does a status update take?",
+    a: "Verification timelines may vary depending on the volume of applications. Check the official government website periodically for the latest updates."
+  },
+  {
+    q: "What should I do if I do not receive the OTP?",
+    a: "Ensure the mobile number you are entering is the one linked to your Aadhaar and application. Check your network connection. Never share your OTP with anyone."
+  },
+  {
+    q: "Why was my Bharsha application rejected?",
+    a: "Common reasons include incorrect documents, a bank account not linked to Aadhaar, or not meeting the age/education criteria. Contact the official helpline for the exact reason."
+  }
+];
+
+// Generate JSON-LD Schema
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+---
+<BaseLayout 
+  lang="en" 
+  title="Bharsha Scheme Status Check 2027: Track Application & Payment" 
+  description="Learn how to check your West Bengal Bharsha Scheme application status online. Track your DBT payment, check if your form is approved, pending, or rejected securely."
+>
+  <!-- Injecting FAQ Schema for Google Rich Snippets -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
+
+  <p class="breadcrumb"><a href="/en/">Home</a> / Application Status</p>
+  
+  <h1 class="page-title">Bharsha Scheme Application Status Check</h1>
+  
+  <p class="lead">
+    Once you have submitted your application, you can track its progress online. Use this guide to understand how to check your status safely and what the different status codes mean for your DBT payment.
+  </p>
+
+  <!-- Security Warning -->
+  <div class="alert alert-danger">
+    <span class="alert-icon" aria-hidden="true">⚠</span>
+    <div>
+      <strong>Security Warning: Do not share personal information</strong>
+      <p>Do not enter an application number, OTP, PIN, Aadhaar, bank account, or any other personal information on <em>this</em> website. Use only the official government portal for status checks.</p>
+    </div>
+  </div>
+
+  <!-- Step by Step Guide -->
+  <section class="section status-steps">
+    <div class="section-head">
+      <h2>How to check your status online</h2>
+      <p>Follow these steps to check your application status securely on the official portal.</p>
+    </div>
+    <div class="steps">
+      <article class="step-card">
+        <h3>Visit the official portal</h3>
+        <p>Open the official Bharsha government website using the button below. Always verify the URL starts with <strong>gov.in</strong>.</p>
+      </article>
+      <article class="step-card">
+        <h3>Find the status section</h3>
+        <p>On the portal homepage or menu, look for the "Application Status" or "Track Application" button.</p>
+      </article>
+      <article class="step-card">
+        <h3>Enter required details</h3>
+        <p>Enter your application/registration number and the required OTP <em>only</em> on the official government portal.</p>
+      </article>
+      <article class="step-card">
+        <h3>View the result</h3>
+        <p>Read the status shown on the screen. If your application is approved, check when the DBT payment will be credited.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Status Meanings -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Understanding your application status</h2>
+      <p>When you check the portal, your application will typically show one of the following three statuses:</p>
+    </div>
+    <div class="status-grid">
+      <article class="status-card">
+        <span class="badge badge-ok">✓ OK / Approved</span>
+        <h3>Approved</h3>
+        <p>The application has been verified and approved as eligible. Your bank account will receive the DBT payment as per the schedule.</p>
+      </article>
+      <article class="status-card">
+        <span class="badge badge-pending">⏳ Pending</span>
+        <h3>Pending</h3>
+        <p>The application is currently under verification by the department. Keep checking the portal for the next update.</p>
+      </article>
+      <article class="status-card">
+        <span class="badge badge-reject">✕ Rejected / Ineligible</span>
+        <h3>Rejected</h3>
+        <p>The application was rejected or marked ineligible. Review your documents or contact the official helpline for the specific reason.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Official CTA -->
+  <div class="status-cta">
+    <div>
+      <strong>Check your status on the official portal</strong>
+      <p class="small-note" style="margin: 0;">Access the latest instructions and services on the government website.</p>
+    </div>
+    <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer">Visit official portal ↗</a>
+  </div>
+
+  <!-- Why Rejected Section (SEO booster) -->
+  <section class="section">
+    <h2>Why might an application be rejected?</h2>
+    <p>If your status shows "Rejected," it is usually due to one of the following reasons. Double-check these before contacting support:</p>
+    <ul class="checklist">
+      <li><strong>Bank Account Issue:</strong> Your bank account is not Aadhaar-seeded or is a joint account. Check our <a href="/en/benefits/">Benefits page</a> for bank rules.</li>
+      <li><strong>Incorrect Documents:</strong> The educational certificate or residence proof uploaded was blurry or invalid. See the <a href="/en/documents/">Documents checklist</a>.</li>
+      <li><strong>Eligibility Failure:</strong> You did not meet the age limit or family limit rules. Read the <a href="/en/eligibility/">Eligibility criteria</a> again.</li>
+    </ul>
+  </section>
+
+  <!-- What to keep ready -->
+  <section class="section">
+    <h2>What to keep ready before checking</h2>
+    <p>Before you sit down to check your status on the government portal, have these items nearby:</p>
+    <ul class="info-list">
+      <li><strong>Application / Registration Number:</strong> Keep the reference number you received during the application process.</li>
+      <li><strong>Mobile Number:</strong> The registered number where the OTP will be sent. Ensure it has network coverage.</li>
+      <li><strong>Aadhaar Card:</strong> Keep it handy in case the portal asks for identity verification.</li>
+    </ul>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section">
+    <h2>Frequently asked questions</h2>
+    {faqs.map(faq => (
+      <details class="faq-item">
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <!-- Info Alert -->
+  <div class="alert alert-info">
+    <span class="alert-icon" aria-hidden="true">ℹ</span>
+    <div>
+      <strong>Remember</strong>
+      <p>This is an independent information website. Do not share personal information on any site other than the official government portal.</p>
+    </div>
+  </div>
+
+</BaseLayout>

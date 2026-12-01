@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+---
+<BaseLayout 
+  lang="en" 
+  title="About Bharsha Scheme 2027: Purpose, Benefits & Overview" 
+  description="Learn everything about the West Bengal Bharsha Scheme. Discover the official purpose, intended beneficiaries, department details, and how it supports educated unemployed youth."
+>
+  <p class="breadcrumb"><a href="/en/">Home</a> / About</p>
+  
+  <h1 class="page-title">About the Bharsha Scheme 2027</h1>
+  
+  <p class="lead">
+    The Bharsha Scheme (ভরসা প্রকল্প) is a welfare initiative by the Government of West Bengal designed to provide assured monthly financial assistance to educated but unemployed youth while they seek stable employment.
+  </p>
+
+  <!-- Main Article Section -->
+  <section class="section">
+    <h2>What is the Bharsha Scheme?</h2>
+    <p>
+      The name "Bharsha" translates to "Trust" or "Reliance" in Bengali. The scheme aims to act as a financial safety net for the youth of West Bengal who have completed their secondary education (Madhyamik) or graduation but are currently struggling to find work.
+    </p>
+    <p>
+      Instead of a one-time payout, the scheme is structured as a <strong>Direct Benefit Transfer (DBT)</strong> sent directly to the applicant's bank account on a monthly basis. This ensures continuous support while the beneficiary focuses on skill development, higher studies, or searching for permanent employment.
+    </p>
+
+    <h2>Why was this scheme introduced?</h2>
+    <p>
+      The transition from education to employment can be financially draining. The government recognized that job hunting involves significant hidden costs, including:
+    </p>
+    <ul class="checklist">
+      <li>Travel expenses for job interviews and exams.</li>
+      <li>Application fees for various government and private sector jobs.</li>
+      <li>Costs of printing study materials, resumes, and documents.</li>
+      <li>Coaching or training fees to acquire new skills.</li>
+    </ul>
+    <p>
+      By providing a steady monthly stipend, the Bharsha scheme aims to reduce the financial burden on families and prevent talented youth from dropping out of the job market due to a lack of funds.
+    </p>
+  </section>
+
+  <!-- Key Information Grid -->
+  <section class="section">
+    <h2>Key details at a glance</h2>
+    <div class="cards">
+      <article class="info-card">
+        <h3>Implementing Department</h3>
+        <p>{site.department}</p>
+      </article>
+      
+      <article class="info-card">
+        <h3>Geographic coverage</h3>
+        <p>The scheme is implemented across all districts of West Bengal.</p>
+      </article>
+      
+      <article class="info-card">
+        <h3>Payment method</h3>
+        <p>Direct bank transfer (DBT) to an Aadhaar-seeded account held exclusively in the applicant’s name.</p>
+      </article>
+      
+      <article class="info-card">
+        <h3>Maximum support period</h3>
+        <p>Up to 5 years, provided the beneficiary continues to meet the eligibility conditions and remains unemployed.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Internal Linking Section -->
+  <section class="section">
+    <h2>Learn more about the scheme</h2>
+    <p>Ready to find out if you qualify? Explore our detailed guides below:</p>
+    <div class="guides-grid">
+      <a href="/en/eligibility/" class="guide-card">
+        <span class="guide-icon">✅</span>
+        <div>
+          <h3>Eligibility Criteria</h3>
+          <p>Check age limits, education requirements, and family income rules.</p>
+        </div>
+      </a>
+      <a href="/en/benefits/" class="guide-card">
+        <span class="guide-icon">💰</span>
+        <div>
+          <h3>Benefits & Amounts</h3>
+          <p>See how much financial assistance you can receive per month.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Disclaimer Callout -->
+  <div class="callout">
+    <strong>Independent Website Notice</strong>
+    <p>
+      This website is an independent information platform. It is not operated by, connected with, or endorsed by the Government of West Bengal. The department name is displayed for informational purposes to identify the official authority mentioned in the state gazette notification.
+    </p>
+  </div>
+
+</BaseLayout>

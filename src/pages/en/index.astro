@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, benefitsEn, eligibilityEn } from '../../data';
+
+// Expanded descriptions to include high-value SEO keywords
+const guides = [
+  { href: '/en/about/', icon: 'ℹ️', title: 'About the scheme', desc: 'Understand the purpose, objectives, and official goals of the West Bengal youth scheme.' },
+  { href: '/en/eligibility/', icon: '✅', title: 'Eligibility criteria', desc: 'Check the age limit (21–45 years), education, and residence conditions required.' },
+  { href: '/en/benefits/', icon: '💰', title: 'Benefits & payment', desc: 'Learn about the monthly DBT (Direct Benefit Transfer) amounts and schedules.' },
+  { href: '/en/how-it-works/', icon: '📝', title: 'How to apply', desc: 'Step-by-step application process, online forms, and important safety tips.' },
+  { href: '/en/documents/', icon: '📄', title: 'Required documents', desc: 'List of mandatory papers like Aadhaar, bank details, and educational certificates.' },
+  { href: '/en/status-check/', icon: '🔍', title: 'Status check', desc: 'How to check your Bharsha scheme application and payment status online.' },
+  { href: '/en/gazette/', icon: '📰', title: 'Gazette notification', desc: 'Read the official source and a detailed explanation of the state gazette.' },
+  { href: '/en/help/', icon: '📞', title: 'Helpline & contact', desc: 'Official contact numbers, email addresses, and grievance redressal info.' },
+  { href: '/en/faq/', icon: '❓', title: 'FAQs', desc: 'Answers to common questions about the Bharsha scheme application.' },
+];
+---
+<BaseLayout 
+  lang="en" 
+  title="Bharsha Scheme 2027: West Bengal Youth Eligibility & Benefits" 
+  description="Complete guide to the West Bengal Bharsha Scheme 2027. Check eligibility, age limit (21-45), monthly financial assistance (₹1,500–₹2,000), required documents, and how to apply online."
+>
+  
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <span class="eyebrow">West Bengal Youth Scheme · ভরসা</span>
+    <h1>West Bengal Bharsha Scheme 2027 <span class="highlight">| ভরসা</span></h1>
+    <p>Assured monthly financial assistance of ₹1,500 to ₹2,000 for educated but unemployed youth in West Bengal.</p>
+    <p>Read our independent, plain-language guide based on the official gazette notification for the 2027 scheme.</p>
+    
+    <div class="hero-actions">
+      <a class="button" href="/en/eligibility/">Check eligibility criteria →</a>
+      <a class="button secondary" href="/en/how-it-works/">How to apply online</a>
+      <a class="button secondary" href={site.officialUrl} target="_blank" rel="noopener noreferrer">Official portal ↗</a>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer-strip">
+    <strong>Important:</strong> This is an independent information website, not a government website. Verify the current application status directly with the official portal.
+  </div>
+
+  <!-- NEW: INTRO SEO TEXT -->
+  <section class="section">
+    <h2>What is the Bharsha Scheme?</h2>
+    <p>
+      The Bharsha Scheme (also known as the <strong>West Bengal Youth Scheme</strong>) is a government initiative designed to provide financial support to educated but unemployed young people across the state. The scheme aims to reduce the financial burden on youth while they search for permanent employment or pursue skill development.
+    </p>
+    <p>
+      Eligible applicants receive a monthly stipend directly into their bank accounts via the Direct Benefit Transfer (DBT) system. The amount depends on educational qualifications, providing <strong>₹1,500 per month</strong> for Madhyamik pass candidates and <strong>₹2,000 per month</strong> for graduates and ITI certificate holders.
+    </p>
+  </section>
+
+  <!-- AT A GLANCE -->
+  <section class="section">
+    <h2>Scheme at a glance</h2>
+    <div class="stats-grid">
+      <article class="info-card">
+        <strong>1 January 2027</strong>
+        <p>Proposed start date</p>
+      </article>
+      <article class="info-card">
+        <strong>21–45 years</strong>
+        <p>Age range*</p>
+      </article>
+      <article class="info-card">
+        <strong>₹1,500–₹2,000</strong>
+        <p>Monthly assistance</p>
+      </article>
+      <article class="info-card">
+        <strong>Up to 5 years</strong>
+        <p>Maximum duration</p>
+      </article>
+    </div>
+    <p class="small-note">*Age as on 1 January 2027, according to the supplied information.</p>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <h2>How much financial assistance is provided?</h2>
+    <div class="amount-grid">
+      {benefitsEn.map(item => (
+        <article class="amount-card">
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+          <span class="amount">{item.amount}</span>
+          <small>Per month (DBT)</small>
+        </article>
+      ))}
+    </div>
+    <p><a href="/en/benefits/">Read detailed information on benefits and payment →</a></p>
+  </section>
+
+  <!-- ELIGIBILITY -->
+  <section class="section">
+    <h2>Who is eligible for the Bharsha Scheme?</h2>
+    <div class="cards">
+      {eligibilityEn.slice(0, 4).map(([title, detail]) => (
+        <article class="info-card">
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href="/en/eligibility/">Read all eligibility conditions and age limits →</a></p>
+  </section>
+
+  <!-- STATUS CALLOUT -->
+  <section class="section">
+    <div class="status-cta">
+      <div>
+        <strong style="color: var(--deep); font-size: 1.1rem; display: block; margin-bottom: 4px;">Application Status & Forms</strong>
+        <p class="small-note" style="margin: 0;">Check the official government portal for the latest application status, form availability, deadlines and fees.</p>
+      </div>
+      <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">Apply Online ↗</a>
+    </div>
+  </section>
+
+  <!-- EXPLORE GUIDES -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Explore Bharsha Scheme Guides</h2>
+      <p>Everything you need to know about the scheme, broken down into simple, easy-to-understand steps.</p>
+    </div>
+    
+    <div class="guides-grid">
+      {guides.map(guide => (
+        <a href={guide.href} class="guide-card">
+          <span class="guide-icon">{guide.icon}</span>
+          <div>
+            <h3>{guide.title}</h3>
+            <p>{guide.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+</BaseLayout>

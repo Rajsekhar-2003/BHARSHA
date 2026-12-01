@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+---
+<BaseLayout 
+  lang="en" 
+  title="Bharsha Scheme Required Documents: Complete Checklist 2027" 
+  description="List of required documents for the West Bengal Bharsha Scheme application. Prepare your Aadhaar card, bank account details, Madhyamik certificate, and domicile proof."
+>
+  <p class="breadcrumb"><a href="/en/">Home</a> / Required Documents</p>
+  
+  <h1 class="page-title">Required Documents – Bharsha Scheme</h1>
+  
+  <p class="lead">
+    Before applying for the Bharsha Scheme, ensure you have all the necessary documents ready. Having these prepared will make the application process smooth and help avoid rejections.
+  </p>
+
+  <!-- Document Checklist -->
+  <section class="section">
+    <h2>Complete document checklist</h2>
+    <p>According to the scheme guidelines, applicants generally need to provide the following:</p>
+    
+    <div class="cards">
+      <article class="info-card">
+        <h3>1. Aadhaar Card</h3>
+        <p>Mandatory for identity verification. Ensure your Aadhaar is linked to your active mobile number for OTP verification.</p>
+      </article>
+
+      <article class="info-card">
+        <h3>2. Educational Certificates</h3>
+        <p>Proof of passing Madhyamik (Class 10) or a Graduation Degree, depending on the benefit category you are applying for.</p>
+      </article>
+
+      <article class="info-card">
+        <h3>3. Bank Account Details</h3>
+        <p>A savings account held solely in the applicant's name. The account must be Aadhaar-seeded (linked) to receive Direct Benefit Transfer (DBT).</p>
+      </article>
+
+      <article class="info-card">
+        <h3>4. Proof of Residence</h3>
+        <p>Documentation proving you are a permanent resident of West Bengal (e.g., Voter ID, Aadhaar address, or domicile certificate).</p>
+      </article>
+
+      <article class="info-card">
+        <h3>5. Passport Size Photograph</h3>
+        <p>A recent, clear passport-sized photograph for your application profile and records.</p>
+      </article>
+
+      <article class="info-card">
+        <h3>6. Active Mobile Number</h3>
+        <p>The mobile number linked to your Aadhaar must be active, as all application updates and OTPs will be sent there.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Formatting Advice -->
+  <section class="section">
+    <h2>Document formatting tips</h2>
+    <p>When uploading or submitting copies of these documents, keep the following tips in mind:</p>
+    <ul class="checklist">
+      <li><strong>Scan Quality:</strong> Ensure all documents are scanned clearly. Photos taken from a mobile phone should be well-lit and readable.</li>
+      <li><strong>File Size:</strong> Keep file sizes within the limits specified on the official portal (usually under 100KB or 200KB per file).</li>
+      <li><strong>File Format:</strong> Most portals require files in PDF or JPG/JPEG format.</li>
+      <li><strong>Self-Attestation:</strong> If required, ensure copies are self-attested before uploading.</li>
+    </ul>
+  </section>
+
+  <!-- Callout / Next Steps -->
+  <div class="callout">
+    <strong>Official Government Portal</strong>
+    <p>Always check the official portal for the latest instructions, exact file size limits, and specific document formats required during the live application window.</p>
+    <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">Visit official portal ↗</a>
+  </div>
+
+  <!-- Internal Linking -->
+  <section class="section">
+    <h2>Ready to apply?</h2>
+    <div class="guides-grid">
+      <a href="/en/how-it-works/" class="guide-card">
+        <span class="guide-icon">📝</span>
+        <div>
+          <h3>How to Apply Online</h3>
+          <p>Read the step-by-step application process and safety tips.</p>
+        </div>
+      </a>
+      <a href="/en/eligibility/" class="guide-card">
+        <span class="guide-icon">✅</span>
+        <div>
+          <h3>Check Eligibility</h3>
+          <p>Verify your age, education, and family income requirements.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

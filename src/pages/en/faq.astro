@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+
+// We define the FAQs here so we can use them for both the HTML and the SEO Schema
+const faqs = [
+  {
+    q: "Who is the Bharsha Scheme intended for?",
+    a: "The scheme is designed for educated but unemployed youth of West Bengal who are permanent residents, aged between 21 and 45 years."
+  },
+  {
+    q: "How much monthly financial assistance is provided?",
+    a: "The scheme provides ₹1,500 per month for non-graduates (Madhyamik pass) and ₹2,000 per month for graduates and Government ITI course completers."
+  },
+  {
+    q: "What is the exact age limit?",
+    a: "Applicants must be at least 21 years old and not older than 45 years as on 1 January 2027."
+  },
+  {
+    q: "How long can a beneficiary receive the support?",
+    a: "Eligible youth can receive the monthly financial assistance for a maximum duration of up to 5 years, provided they continue to meet the eligibility conditions (such as remaining unemployed)."
+  },
+  {
+    q: "Is everyone who meets the criteria automatically approved?",
+    a: "No. Meeting the criteria makes you eligible to apply, but final approval is subject to departmental application verification and official recommendation."
+  },
+  {
+    q: "Is there a family limit for applicants?",
+    a: "Yes. According to the scheme rules, a maximum of two applicants from the same family are allowed to apply."
+  },
+  {
+    q: "Can a woman apply for the Bharsha Scheme?",
+    a: "Yes. The notification uses the term 'youth' and does not restrict by gender. Young men and women who meet the conditions are fully eligible."
+  },
+  {
+    q: "Can students apply if they are currently studying?",
+    a: "The scheme targets unemployed youth. However, students studying in a Government ITI vocational course are explicitly mentioned as eligible. Other students should wait for official application guidelines."
+  },
+  {
+    q: "What if I get a job after receiving the benefits?",
+    a: "The scheme is strictly for unemployed youth. Once you secure employment in the government or private sector, or become self-employed, you will likely no longer be eligible to receive the funds."
+  },
+  {
+    q: "Can I apply on this website?",
+    a: "No. This website is an independently operated information guide. We do not collect, process, or submit official applications."
+  },
+  {
+    q: "Is this the official Government of West Bengal website?",
+    a: "No. This website is an independent resource. It is not affiliated with, authorized by, or endorsed by the Government of West Bengal."
+  },
+  {
+    q: "Where can I check my application status?",
+    a: "You must check your status, download forms, and verify all details exclusively on the official government portal."
+  }
+];
+
+// Generate the JSON-LD Schema for Google Rich Snippets
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+---
+<BaseLayout 
+  lang="en" 
+  title="Bharsha Scheme FAQs 2027: Eligibility, Amount & Rules" 
+  description="Find answers to the most common questions about the West Bengal Bharsha Scheme. Learn about age limits, monthly amounts, family rules, and how to apply."
+>
+  <!-- Injecting the FAQ Schema into the head -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
+
+  <p class="breadcrumb"><a href="/en/">Home</a> / FAQs</p>
+  
+  <h1 class="page-title">Bharsha Scheme Frequently Asked Questions</h1>
+  
+  <p class="lead">
+    Find clear, easy-to-understand answers to the most common questions about the West Bengal Bharsha Scheme 2027, including eligibility, payment amounts, and application rules.
+  </p>
+
+  <section class="section">
+    <div class="faq-container">
+      {faqs.map((faq, index) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Still have questions? -->
+  <section class="section">
+    <div class="callout">
+      <strong>Still have questions?</strong>
+      <p>If your question isn't answered here, please visit the official government portal for the most accurate and up-to-date information, or check our detailed guides on <a href="/en/eligibility/">Eligibility</a> and <a href="/en/documents/">Required Documents</a>.</p>
+      <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">Visit Official Portal ↗</a>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+---
+<BaseLayout 
+  lang="en" 
+  title="Contact & Helpline: Bharsha Scheme 2027 Support" 
+  description="Find official contact details for the West Bengal Bharsha Scheme. Get the helpline number, email address, grievance redressal steps, and official portal links for application support."
+>
+  <p class="breadcrumb"><a href="/en/">Home</a> / Contact</p>
+  
+  <h1 class="page-title">Contact & Helpline – Bharsha Scheme</h1>
+  
+  <p class="lead">
+    Need help with your application, payment status, or eligibility? Find the official government contact channels below. 
+  </p>
+
+  <!-- Official Contact Info Grid -->
+  <section class="section">
+    <h2>Official government contact details</h2>
+    <p>If you are facing issues with your application, payment, or bank verification, reach out to the official department using these channels:</p>
+    
+    <div class="cards">
+      <article class="info-card">
+        <h3>📞 Official Helpline</h3>
+        <p><strong>{site.helpline}</strong></p>
+        <p class="small-note">Available during standard government working hours.</p>
+      </article>
+      
+      <article class="info-card">
+        <h3>✉️ Official Email</h3>
+        <p><strong>{site.email}</strong></p>
+        <p class="small-note">Use for written complaints and document submissions.</p>
+      </article>
+
+      <article class="info-card">
+        <h3>🏢 Nodal Department</h3>
+        <p><strong>{site.department}</strong></p>
+        <p class="small-note">The state department responsible for the scheme.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Official Portal Callout -->
+  <div class="callout">
+    <strong>Official Government Portal</strong>
+    <p>Check the latest instructions, check your application status, and access official services directly on the government website.</p>
+    <a class="button" href="https://bharsha.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">Visit official portal ↗</a>
+  </div>
+
+  <!-- Grievance / Common Issues Section -->
+  <section class="section">
+    <h2>Common issues & grievance redressal</h2>
+    <p>Before contacting the helpline, review these common scenarios and how to resolve them:</p>
+    
+    <ul class="checklist">
+      <li><strong>Payment Failed / Not Received:</strong> Ensure your bank account is Aadhaar-seeded and active. If the issue persists, contact your bank first, then the official helpline.</li>
+      <li><strong>Application Stuck on "Pending":</strong> Processing can take time. Check our <a href="/en/status-check/">Status Check guide</a> for a timeline of what to expect.</li>
+      <li><strong>Rejected Application:</strong> Verify your documents against our <a href="/en/documents/">Required Documents guide</a>. If you believe it was rejected in error, file a formal grievance via the official portal.</li>
+    </ul>
+  </section>
+
+  <!-- Disclaimer for the Independent Site -->
+  <section class="section">
+    <h2>About this independent website</h2>
+    <div class="disclaimer-strip" style="margin-top: 0;">
+      <p><strong>Please note:</strong> This website (Bharsha guide) is an independent information platform. We are not a government website, and we cannot process applications, verify documents, or release payments.</p>
+      <p>If you need to report a typo or content error on <em>this specific website</em>, you can use the contact channel associated with this domain. For all official scheme matters, use the government details listed above.</p>
+    </div>
+  </section>
+
+</BaseLayout>

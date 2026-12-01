@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+---
+<BaseLayout lang="en" title="Bharsha Help and Contact" description="Bharsha help desk phone, email and department office address as listed in the supplied source. Verify contact details before sharing personal information.">
+  <p class="breadcrumb"><a href="/en/">Home</a> / Help &amp; contact</p>
+  <h1 class="page-title">Bharsha help and contact details</h1>
+  <p class="lead">The following contact information is copied from the supplied source. We have not independently verified that these details remain current.</p>
+  <section class="section contact-list">
+    <article class="info-card"><h3>Help desk phone</h3><p><a href={`tel:+91${site.helpline}`}>{site.helpline}</a></p></article>
+    <article class="info-card"><h3>Email</h3><p><a href={`mailto:${site.email}`}>{site.email}</a></p></article>
+    <article class="info-card"><h3>Department office</h3><p>{site.office}</p></article>
+  </section>
+  <div class="callout"><strong>Privacy and safety</strong><p>Before calling or emailing, verify the contact details through an official government source. Never send passwords, OTPs, bank PINs or sensitive identity documents to an unverified contact.</p></div>
+</BaseLayout>

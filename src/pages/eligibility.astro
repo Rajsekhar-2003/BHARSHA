@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, eligibility } from '../data';
+
+// Guides for internal linking at the bottom
+const guides = [
+  { href: '/benefits/', icon: '💰', title: 'মাসিক ভাতার পরিমাণ', desc: 'মাধ্যমিক এবং গ্র্যাজুয়েটদের জন্য কত টাকা দেওয়া হবে তা জানুন।' },
+  { href: '/documents/', icon: '📄', title: 'প্রয়োজনীয় নথিপত্র', desc: 'আবেদনের আগে কোন কোন কাগজপত্র প্রস্তুত রাখতে হবে তার তালিকা।' },
+];
+---
+<BaseLayout 
+  lang="bn" 
+  title="ভরসা প্রকল্পের যোগ্যতা ২০২৭: বয়স, শিক্ষা ও পারিবারিক নিয়মাবলী" 
+  description="ভরসা প্রকল্পের ৭টি যোগ্যতার শর্তাবলী সম্পর্কে জানুন। বয়সসীমা (২১-৪৫), শিক্ষাগত যোগ্যতা (মাধ্যমিক/গ্র্যাজুয়েট), পারিবারিক সীমা এবং SIR ২০২৬ ভোটার তালিকার নিয়ম পড়ুন।"
+>
+  <p class="breadcrumb"><a href="/">হোম</a> / ভরসা প্রকল্পের যোগ্যতা</p>
+  
+  <h1 class="page-title">ভরসা প্রকল্পের যোগ্যতা: বয়স, শিক্ষা ও নিয়মাবলী</h1>
+  
+  <p class="lead">
+    ভরসা প্রকল্পের জন্য আবেদন করতে হলে আপনাকে <strong>সাতটি নির্দিষ্ট শর্ত</strong> পূরণ করতে হবে। নিচে প্রতিটি শর্ত সহজ ভাষায় ব্যাখ্যা করা হয়েছে। 
+  </p>
+  <p class="small-note">সর্বশেষ আপডেট: ২৮ নভেম্বর ২০২৬। এটি একটি স্বাধীন তথ্যভিত্তিক গাইড, পশ্চিমবঙ্গ সরকারের অফিসিয়াল ওয়েবসাইট নয়।</p>
+
+  <!-- The 7 Conditions -->
+  <section class="section">
+    <h2>যোগ্যতার ৭টি প্রধান শর্ত</h2>
+    <div class="cards">
+      <article class="info-card">
+        <h3>১. স্থায়ী বাসিন্দা</h3>
+        <p>আবেদনকারীকে পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে।</p>
+      </article>
+      <article class="info-card">
+        <h3>২. শিক্ষাগত যোগ্যতা</h3>
+        <p>মাধ্যমিক বা সমতুল্য পাশ (অ-গ্র্যাজুয়েট), অথবা স্নাতক (গ্র্যাজুয়েট), অথবা সরকারি আইটিআই থেকে ভোকেশনাল কোর্স সম্পন্ন করতে হবে।</p>
+      </article>
+      <article class="info-card">
+        <h3>৩. বয়সসীমা</h3>
+        <p>১ জানুয়ারি ২০২৭ তারিখ অনুযায়ী বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।</p>
+      </article>
+      <article class="info-card">
+        <h3>৪. কর্মসংস্থান</h3>
+        <p>স্বনিযুক্ত বা সরকারি ও বেসরকারি চাকরিতে নিযুক্ত থাকা চলবে না। আবেদনকারীকে বেকার হতে হবে।</p>
+      </article>
+      <article class="info-card">
+        <h3>৫. পারিবারিক সীমা</h3>
+        <p>একই পরিবার থেকে সর্বোচ্চ দু’জন আবেদন করতে পারবেন।</p>
+      </article>
+      <article class="info-card">
+        <h3>৬. অন্যান্য প্রকল্প</h3>
+        <p>অন্নপূর্ণা যোজনা বা রাজ্যের অন্য কোনো সামাজিক সুরক্ষা প্রকল্পের সুবিধাভোগী হলে আবেদন করা যাবে না (দিব্যাঙ্গ পেনশন এর ব্যতিক্রম)।</p>
+      </article>
+      <article class="info-card">
+        <h3>৭. ভোটার তালিকা</h3>
+        <p>SIR ২০২৬-এর পর প্রকাশিত ভোটার তালিকায় নাম থাকতে হবে, অথবা SIR আপিল ট্রাইব্যুনাল/CAA-তে আবেদন পেন্ডিং থাকতে হবে।</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Age Limit Explained -->
+  <section class="section">
+    <h2>বয়সসীমার বিস্তারিত</h2>
+    <p>বয়স গণনা করা হবে <strong>১ জানুয়ারি ২০২৭</strong> তারিখ অনুযায়ী, আবেদন করার দিন নয়। সেই তারিখে আপনার বয়স ন্যূনতম ২১ বছর এবং সর্বোচ্চ ৪৫ বছরের মধ্যে থাকতে হবে। এর অর্থ হলো, আপনার জন্ম তারিখ আনুমানিক <strong>১৯৮২ থেকে ২০০৬</strong> সালের মধ্যে হতে হবে।</p>
+    <div class="callout">
+      <strong>গুরুত্বপূর্ণ নোট</strong>
+      <p>৪৫ বছর কি ঠিক ৪৫ তারিখ পর্যন্ত ধরা হবে কিনা, তা সরকারি আবেদন নির্দেশিকা প্রকাশিত হলে স্পষ্ট হবে।</p>
+    </div>
+  </section>
+
+  <!-- Education & Amounts -->
+  <section class="section">
+    <h2>শিক্ষাগত যোগ্যতা ও মাসিক ভাতা</h2>
+    <p>আপনার সর্বোচ্চ শিক্ষাগত যোগ্যতা অনুযায়ী আপনি কোন ক্যাটাগরিতে পড়বেন এবং কত টাকা পাবেন, তা নিচের টেবিলে দেখে নিন:</p>
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(138, 43, 0, .04);">
+        <thead style="background: var(--deep); color: white; text-align: left;">
+          <tr>
+            <th style="padding: 12px 16px; border: 1px solid var(--line);">শিক্ষাগত যোগ্যতা</th>
+            <th style="padding: 12px 16px; border: 1px solid var(--line);">ক্যাটাগরি</th>
+            <th style="padding: 12px 16px; border: 1px solid var(--line);">মাসিক ভাতা</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">মাধ্যমিক পাশ, গ্র্যাজুয়েট নয়</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">অ-গ্র্যাজুয়েট</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line); font-weight: bold; color: var(--orange);">₹১,৫০০</td>
+          </tr>
+          <tr style="background: var(--cream);">
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">স্নাতক ডিগ্রি সম্পন্ন</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">গ্র্যাজুয়েট</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line); font-weight: bold; color: var(--orange);">₹২,০০০</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">সরকারি আইটিআই ভোকেশনাল কোর্স</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line);">গ্র্যাজুয়েট-সমতুল্য</td>
+            <td style="padding: 12px 16px; border: 1px solid var(--line); font-weight: bold; color: var(--orange);">₹২,০০০</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Who is left out -->
+  <section class="section">
+    <h2>কাদের সুযোগ পাওয়ার সম্ভাবনা নেই?</h2>
+    <ul class="checklist">
+      <li>১ জানুয়ারি ২০২৭-এ যাদের বয়স ২১ বছরের কম বা ৪৫ বছরের বেশি।</li>
+      <li>যারা সরকারি বা বেসরকারি চাকরি করেন অথবা স্বনিযুক্ত ব্যবসা করেন।</li>
+      <li>যারা অন্নপূর্ণা যোজনা বা রাজ্যের অন্য সামাজিক সুরক্ষা প্রকল্পের সুবিধা পান (দিব্যাঙ্গ পেনশন ছাড়া)।</li>
+      <li>একই পরিবারের তৃতীয় বা চতুর্থ সদস্য, কারণ পরিবারপ্রতি সর্বোচ্চ দু’জন আবেদন করতে পারবেন।</li>
+    </ul>
+    <p class="small-note"><em>নোট: "বেকার" বা "স্বনিযুক্ত" এর সঠিক সংজ্ঞা বিজ্ঞপ্তিতে স্পষ্ট নয়। তাই সরকারি নির্দেশিকা প্রকাশিত হওয়া পর্যন্ত অপেক্ষা করুন।</em></p>
+  </section>
+
+  <!-- Electoral Roll & Residency -->
+  <section class="section">
+    <h2>ভোটার তালিকা ও স্থায়ী বাসিন্দার শর্ত</h2>
+    <p>সপ্তম শর্তটি SIR ২০২৬-এর পর প্রকাশিত ভোটার তালিকার সাথে যুক্ত। নিচের যেকোনো একটি শর্ত পূরণ হলে আপনি এই পয়েন্টে যোগ্য:</p>
+    <ul class="checklist">
+      <li>আপনার নাম চূড়ান্তভাবে প্রকাশিত ভোটার তালিকায় আছে।</li>
+      <li>আপনার মামলা SIR আপিল ট্রাইব্যুনালে বিচারাধীন।</li>
+      <li>CAA-এর অধীনে আপনার আবেদন পেন্ডিং আছে।</li>
+    </ul>
+    <p>আপনার ভোটার স্টেটাস নিয়ে সন্দেহ থাকলে আবেদন শুরুর আগেই নির্বাচন কমিশনের অফিসিয়াল ওয়েবসাইটে গিয়ে তা যাচাই করে নিন।</p>
+    
+    <h3>স্থায়ী বাসিন্দার প্রমাণ</h3>
+    <p>বিজ্ঞপ্তিতে "পশ্চিমবঙ্গের স্থায়ী বাসিন্দা" বলা হয়েছে, কিন্তু কোন কাগজপত্র দিয়ে এটি প্রমাণ করতে হবে তা উল্লেখ করা হয়নি। সাধারণত বাসস্থান সার্টিফিকেট, রেশন কার্ড বা স্কুলের নথি ব্যবহার করা হয়, তবে সরকার ঠিক কী গ্রহণ করবে তা নির্দেশিকায় জানানো হবে।</p>
+  </section>
+
+  <!-- Example Situations -->
+  <section class="section">
+    <h2>উদাহরণ (শুধুমাত্র বোঝার জন্য)</h2>
+    <p>নিচের উদাহরণগুলি আপনাকে বুঝতে সাহায্য করবে, তবে এটি সরকারি সিদ্ধান্ত নয়:</p>
+    
+    <div class="cards">
+      <article class="info-card">
+        <h3>২৪ বছরের গ্র্যাজুয়েট, বেকার</h3>
+        <p><strong>ফলাফল:</strong> অন্যান্য শর্ত পূরণ হলে গ্র্যাজুয়েট ক্যাটাগরিতে (₹২,০০০) পড়বেন।</p>
+      </article>
+      <article class="info-card">
+        <h3>৩০ বছরের ব্যক্তি, প্রাইভেট শপে কাজ করেন</h3>
+        <p><strong>ফলাফল:</strong> বেসরকারি চাকরিতে নিযুক্ত, তাই <strong>যোগ্য নন</strong>।</p>
+      </article>
+      <article class="info-card">
+        <h3>২০ বছরের মাধ্যমিক পাশ</h3>
+        <p><strong>ফলাফল:</strong> ১ জানুয়ারি ২০২৭-এ বয়স ২১ বছরের কম হবে, তাই <strong>যোগ্য নন</strong>।</p>
+      </article>
+      <article class="info-card">
+        <h3>একই পরিবারের তিন বেকার ভাই-বোন</h3>
+        <p><strong>ফলাফল:</strong> পরিবার থেকে সর্বোচ্চ <strong>দু’জন</strong> আবেদন করতে পারবেন।</p>
+      </article>
+      <article class="info-card">
+        <h3>গ্র্যাজুয়েট যিনি শুধু দিব্যাঙ্গ পেনশন পান</h3>
+        <p><strong>ফলাফল:</strong> দিব্যাঙ্গ পেনশন গ্রহণযোগ্য, তাই তিনি <strong>যোগ্য</strong>।</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Self Check -->
+  <section class="section">
+    <h2>নিজে যাচাই করুন</h2>
+    <div class="callout">
+      <p>নিচের সব প্রশ্নের উত্তর কি <strong>হ্যাঁ</strong>?</p>
+      <ul class="checklist" style="margin-bottom: 0;">
+        <li>১ জানুয়ারি ২০২৭-এ আপনার বয়স কি ২১ থেকে ৪৫ বছরের মধ্যে?</li>
+        <li>আপনি কি পশ্চিমবঙ্গের স্থায়ী বাসিন্দা?</li>
+        <li>আপনি কি মাধ্যমিক পাশ, গ্র্যাজুয়েট অথবা সরকারি আইটিআই কোর্স করেছেন?</li>
+        <li>আপনি কি বর্তমানে বেকার (কোনো চাকরি বা ব্যবসা নেই)?</li>
+        <li>আপনার পরিবার থেকে কি সর্বোচ্চ দু’জন আবেদন করছেন?</li>
+        <li>আপনি কি অন্নপূর্ণা বা অন্য কোনো সামাজিক সুরক্ষা প্রকল্পের অধীনে নন?</li>
+        <li>আপনার নাম কি SIR ২০২৬-এর ভোটার তালিকায় আছে?</li>
+      </ul>
+    </div>
+    <p>যদি সবগুলির উত্তর হ্যাঁ হয়, তবে আপনি আবেদনের জন্য প্রস্তুত। এরপর আমাদের <a href="/documents/">প্রয়োজনীয় নথিপত্র</a> পেজটি দেখে নিন।</p>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section">
+    <h2>সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ)</h2>
+    
+    <details class="faq-item">
+      <summary>মহিলারা কি ভরসা প্রকল্পে আবেদন করতে পারবেন?</summary>
+      <p>হ্যাঁ। বিজ্ঞপ্তিতে "যুবক" শব্দটি ব্যবহার করা হয়েছে এবং লিঙ্গের ভিত্তিতে কোনো পার্থক্য করা হয়নি। যোগ্যতা থাকলে যুবক এবং যুবতী উভয়েই আবেদন করতে পারবেন।</p>
+    </details>
+    
+    <details class="faq-item">
+      <summary>আমি কি পড়াশোনা করার পাশাপাশি আবেদন করতে পারব?</summary>
+      <p>বিজ্ঞপ্তিতে ছাত্র-ছাত্রীদের বাদ দেওয়া হয়নি, তবে প্রকল্পটি বেকারদের জন্য। সরকারি আইটিআই-এ পড়ুয়ারা আবেদন করতে পারবেন। অন্যান্য পড়ুয়াদের জন্য সরকারি নির্দেশিকা প্রকাশিত হওয়া পর্যন্ত অপেক্ষা করতে হবে।</p>
+    </details>
+    
+    <details class="faq-item">
+      <summary>পারিবারিক আয়ের কোনো সীমা আছে কি?</summary>
+      <p>বিজ্ঞপ্তিতে পারিবারিক আয়ের কোনো সীমা উল্লেখ করা হয়নি। শর্তগুলি শুধুমাত্র বাসস্থান, শিক্ষা, বয়স, কর্মসংস্থান এবং অন্যান্য প্রকল্পের সাথে সম্পর্কিত।</p>
+    </details>
+    
+    <details class="faq-item">
+      <summary>বিবাহিত ব্যক্তিরা কি যোগ্য?</summary>
+      <p>হ্যাঁ। বিজ্ঞপ্তিতে বিবাহিত যুবক-যুবতীদের বাদ দেওয়া হয়নি। উপরে উল্লিখিত ৭টি শর্ত পূরণ করলেই আবেদন করা যাবে।</p>
+    </details>
+  </section>
+
+  <!-- Related Guides -->
+  <section class="section">
+    <h2>সম্পর্কিত গাইড</h2>
+    <div class="guides-grid">
+      {guides.map(guide => (
+        <a href={guide.href} class="guide-card">
+          <span class="guide-icon">{guide.icon}</span>
+          <div>
+            <h3>{guide.title}</h3>
+            <p>{guide.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Official Portal Callout -->
+  <div class="callout">
+    <strong>সরকারি তথ্য যাচাই করুন</strong>
+    <p>যোগ্যতা এবং সঠিক বয়সসীমা সম্পর্কে নিশ্চিত হতে অফিসিয়াল পোর্টালের সর্বশেষ নির্দেশিকা দেখে নিন।</p>
+    <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">সরকারি পোর্টালে যান ↗</a>
+  </div>
+
+</BaseLayout>

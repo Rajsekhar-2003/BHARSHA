@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, benefits, eligibility } from '../data';
+import Callout from '../components/Callout.astro';
+
+// Centralized guide data for clean rendering and internal linking
+const guides = [
+  { href: '/about/', icon: 'ℹ️', title: 'প্রকল্পের পরিচয়', desc: 'ভরসা প্রকল্প কী এবং এর মূল উদ্দেশ্য কী তা জানুন।' },
+  { href: '/eligibility/', icon: '✅', title: 'যোগ্যতার শর্ত', desc: 'বয়সসীমা (২১-৪৫), শিক্ষা ও পারিবারিক নিয়মাবলী যাচাই করুন।' },
+  { href: '/benefits/', icon: '💰', title: 'টাকার পরিমাণ ও পেমেন্ট', desc: 'মাসিক ভাতা (₹১,৫০০ - ₹২,০০০) এবং DBT পেমেন্টের নিয়ম।' },
+  { href: '/how-it-works/', icon: '📝', title: 'কীভাবে আবেদন করবেন', desc: 'অনলাইন আবেদনের ধাপে ধাপে নির্দেশিকা ও সতর্কতা।' },
+  { href: '/documents/', icon: '📄', title: 'প্রয়োজনীয় নথিপত্র', desc: 'আধার, ব্যাঙ্ক পাসবই ও শিক্ষাগত সার্টিফিকেটের তালিকা।' },
+  { href: '/status-check/', icon: '🔍', title: 'স্ট্যাটাস চেক', desc: 'আবেদন ও পেমেন্টের সর্বশেষ অবস্থা জানার উপায়।' },
+  { href: '/gazette/', icon: '📰', title: 'গেজেট বিজ্ঞপ্তি', desc: 'সরকারি বিজ্ঞপ্তির বিস্তারিত ব্যাখ্যা ও মূল সূত্র।' },
+  { href: '/help/', icon: '📞', title: 'হেল্পলাইন ও যোগাযোগ', desc: 'সরকারি যোগাযোগের নম্বর ও অভিযোগ জানানোর উপায়।' },
+  { href: '/faq/', icon: '❓', title: 'সাধারণ প্রশ্নোত্তর', desc: 'প্রকল্প সম্পর্কিত সাধারণ প্রশ্নের নির্ভুল উত্তর।' }
+];
+
+// FAQ Data for Schema and HTML
+const faqs = [
+  {
+    q: "ভরসার আবেদন কি শুরু হয়েছে?",
+    a: "সরকারি পোর্টালে আবেদন চালু হয়েছে কি না তা সরাসরি যাচাই করুন। সরকারি নির্দেশিকা প্রকাশিত হলে আমরা এই পেজে আপডেট দেব।"
+  },
+  {
+    q: "আবেদনের জন্য কি কোনও ফি লাগবে?",
+    a: "সরকারি প্রকল্পে সাধারণত কোনও আবেদন ফি থাকে না। তবে ফি সংক্রান্ত নিশ্চিত তথ্য সরকারি বিজ্ঞপ্তি বা পোর্টাল থেকে যাচাই করুন।"
+  },
+  {
+    q: "জয়েন্ট ব্যাঙ্ক অ্যাকাউন্ট ব্যবহার করা যাবে?",
+    a: "DBT পেমেন্টের ক্ষেত্রে সাধারণত শুধুমাত্র আবেদনকারীর নিজের নামে খোলা এবং আধার লিঙ্কযুক্ত অ্যাকাউন্ট গ্রহণ করা হয়।"
+  },
+  {
+    q: "কে ₹২,০০০ পাবেন, কে ₹১,৫০০ পাবেন?",
+    a: "গ্র্যাজুয়েট বা সরকারি আইটিআই কোর্স সম্পন্নকারীরা মাসে ₹২,০০০ পাবেন এবং মাধ্যমিক বা সমতুল্য উত্তীর্ণ (নন-গ্র্যাজুয়েট) আবেদনকারীরা মাসে ₹১,৫০০ পাবেন।"
+  }
+];
+
+// Generate JSON-LD Schema for Google
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+};
+---
+<BaseLayout 
+  title="ভরসা প্রকল্প ২০২৭: যোগ্যতা, মাসিক ₹১৫০০–₹২০০০ ভাতা ও আবেদন" 
+  description="পশ্চিমবঙ্গের ভরসা প্রকল্প ২০২৭ সম্পর্কে বিস্তারিত জানুন। যোগ্যতা, বয়সসীমা (২১-৪৫), মাসিক ₹১৫০০–₹২০০০ আর্থিক সহায়তা, প্রয়োজনীয় নথি এবং আবেদন পদ্ধতি পড়ুন।"
+>
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <span class="eyebrow">ভরসা · BHARSHA</span>
+    <h1>ভরসা প্রকল্প ২০২৭ <span class="highlight">| যুব শক্তি</span></h1>
+    <p>পশ্চিমবঙ্গের নতুন যুব প্রকল্পের যোগ্যতা, টাকার পরিমাণ, প্রয়োজনীয় নথি ও আবেদনের সর্বশেষ তথ্য।</p>
+    <p>শিক্ষিত অথচ বেকার যুবক-যুবতীদের জন্য আর্থিক সহায়তা সম্পর্কে সরকারি বিজ্ঞপ্তির ভিত্তিতে সহজ ভাষায় লেখা গাইড।</p>
+    <div class="hero-actions">
+      <a class="button" href="/eligibility/">যোগ্যতা দেখুন →</a>
+      <a class="button secondary" href="/how-it-works/">কীভাবে আবেদন করবেন</a>
+      <a class="button secondary" href={site.officialUrl} target="_blank" rel="noopener noreferrer">সরকারি পোর্টালে যান ↗</a>
+    </div>
+    <p class="hero-meta">সূত্র: কলকাতা গেজেট · আপডেট: ২৮ নভেম্বর ২০২৬ · বিনামূল্যে পড়ুন</p>
+  </section>
+
+  <div class="disclaimer-strip">
+    <strong>গুরুত্বপূর্ণ:</strong> এটি সরকারি ওয়েবসাইট নয়। সরকারি পোর্টালে আবেদন চালু হয়েছে কি না, সর্বশেষ অবস্থা সরাসরি যাচাই করুন।
+  </div>
+
+  <!-- SEO INTRO SECTION -->
+  <section class="section">
+    <h2>ভরসা প্রকল্প কী?</h2>
+    <p>ভরসা প্রকল্প (Bharsha Scheme) পশ্চিমবঙ্গ সরকারের একটি গুরুত্বপূর্ণ উদ্যোগ, যা রাজ্যের শিক্ষিত কিন্তু বেকার যুবক-যুবতীদের আর্থিকভাবে সহায়তা করার জন্য চালু করা হয়েছে। এর মূল লক্ষ্য হলো যুবক-যুবতীরা যাতে চাকরি বা কর্মসংস্থানের সন্ধানে থাকাকালীন আর্থিক সমস্যার সম্মুখীন না হন।</p>
+    <p>এই প্রকল্পের আওতায় যোগ্য আবেদনকারীদের সরাসরি ব্যাঙ্ক অ্যাকাউন্টে (DBT পদ্ধতিতে) মাসিক ভাতা প্রদান করা হবে। মাধ্যমিক পাশ এবং গ্র্যাজুয়েটদের জন্য এই ভাতার পরিমাণ আলাদা।</p>
+  </section>
+
+  <!-- AT A GLANCE -->
+  <section class="section">
+    <div class="section-head">
+      <h2>এক নজরে প্রকল্প</h2>
+      <p>প্রকল্পের মূল তথ্যের সংক্ষিপ্তসার।</p>
+    </div>
+    <div class="stats-grid">
+      <article class="info-card">
+        <strong>১ জানুয়ারি ২০২৭</strong>
+        <p>প্রকল্প শুরুর তারিখ</p>
+      </article>
+      <article class="info-card">
+        <strong>২১–৪৫ বছর</strong>
+        <p>বয়সসীমা*</p>
+      </article>
+      <article class="info-card">
+        <strong>₹১,৫০০–₹২,০০০</strong>
+        <p>মাসিক সহায়তা</p>
+      </article>
+      <article class="info-card">
+        <strong>সর্বোচ্চ ৫ বছর</strong>
+        <p>সুবিধার মেয়াদ</p>
+      </article>
+    </div>
+    <p class="small-note">*১ জানুয়ারি ২০২৭ তারিখ অনুযায়ী।</p>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <div class="section-head">
+      <h2>কত টাকা পাবেন?</h2>
+      <p>শিক্ষাগত যোগ্যতা বা প্রশিক্ষণের বিভাগের ভিত্তিতে মাসিক সহায়তার পরিমাণ আলাদা।</p>
+    </div>
+    <div class="amount-grid">
+      {benefits.map(item => (
+        <article class="amount-card">
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+          <span class="amount">{item.amount}</span>
+          <small>প্রতি মাসে</small>
+        </article>
+      ))}
+    </div>
+    <p><a href="/benefits/">পেমেন্ট ও সুবিধার বিস্তারিত পড়ুন →</a></p>
+  </section>
+
+  <!-- ELIGIBILITY -->
+  <section class="section">
+    <div class="section-head">
+      <h2>ভরসা কারা পাবেন?</h2>
+      <p>যোগ্যতার প্রধান শর্তগুলি। আবেদনের জন্য সব শর্ত একসঙ্গে পূরণ করতে হবে।</p>
+    </div>
+    <div class="cards">
+      {eligibility.slice(0, 4).map(([title, detail]) => (
+        <article class="info-card">
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </article>
+      ))}
+    </div>
+    <p><a href="/eligibility/">সম্পূর্ণ যোগ্যতার গাইড পড়ুন →</a></p>
+  </section>
+
+  <!-- STEPS CALLOUT -->
+  <section class="section">
+    <div class="status-cta">
+      <div>
+        <strong style="color: var(--deep); font-size: 1.1rem; display: block; margin-bottom: 4px;">আবেদন শুরু করার আগে</strong>
+        <p class="small-note" style="margin: 0;">সরকারি পোর্টালে আবেদন ফর্ম, শেষ তারিখ বা ফি সংক্রান্ত তথ্য প্রকাশিত হয়েছে কি না, তা সরাসরি সরকারি ওয়েবসাইটে যাচাই করুন।</p>
+      </div>
+      <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">সরকারি পোর্টালে যান ↗</a>
+    </div>
+  </section>
+
+  <!-- 4 PREPARATION STEPS -->
+  <section class="section">
+    <div class="section-head">
+      <h2>আবেদন শুরুর আগে ৪টি কাজ</h2>
+      <p>সরকারি নির্দেশিকা প্রকাশিত হলে তার সঙ্গে মিলিয়ে নথি প্রস্তুত করুন।</p>
+    </div>
+    <div class="steps">
+      <article class="step-card">
+        <h3>যোগ্যতা মিলিয়ে নিন</h3>
+        <p>বয়স, বাসস্থান, শিক্ষা ও অন্যান্য শর্ত পড়ুন।</p>
+      </article>
+      <article class="step-card">
+        <h3>নথি গুছিয়ে রাখুন</h3>
+        <p>আধার, শিক্ষাগত সার্টিফিকেট, বাসস্থানের প্রমাণ ও ব্যাঙ্কের তথ্য প্রস্তুত রাখুন।</p>
+      </article>
+      <article class="step-card">
+        <h3>ব্যাঙ্ক অ্যাকাউন্ট যাচাই করুন</h3>
+        <p>অ্যাকাউন্টটি নিজের নামে এবং আধার লিঙ্কযুক্ত কিনা তা নিশ্চিত করুন।</p>
+      </article>
+      <article class="step-card">
+        <h3>সরকারি পোর্টাল দেখুন</h3>
+        <p>শুধু সরকারি লিংক ব্যবহার করুন। দালাল ও ভুয়ো সাইট এড়িয়ে চলুন।</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPLORE GUIDES (Using new grid) -->
+  <section class="section">
+    <div class="section-head">
+      <h2>ভরসা সম্পর্কে সব তথ্য এক জায়গায়</h2>
+      <p>বিস্তারিত গাইডগুলি পড়ুন।</p>
+    </div>
+    <div class="guides-grid">
+      {guides.map(guide => (
+        <a href={guide.href} class="guide-card">
+          <span class="guide-icon">{guide.icon}</span>
+          <div>
+            <h3>{guide.title}</h3>
+            <p>{guide.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="section-head">
+      <h2>গুরুত্বপূর্ণ তারিখ</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <strong>২৩ নভেম্বর ২০২৬</strong>
+        <p>রাজ্য মন্ত্রিসভায় প্রকল্প অনুমোদিত বলে তথ্যে উল্লেখ আছে।</p>
+      </li>
+      <li>
+        <strong>২৫ নভেম্বর ২০২৬</strong>
+        <p>কলকাতা গেজেটের এক্সট্রাঅর্ডিনারি সংখ্যায় বিজ্ঞপ্তি প্রকাশিত বলে উল্লেখ আছে।</p>
+      </li>
+      <li>
+        <strong>শীঘ্রই</strong>
+        <p>সরকারি পোর্টাল ও আবেদন প্রক্রিয়ার আপডেটের জন্য সরকারি ওয়েবসাইট দেখুন।</p>
+      </li>
+      <li>
+        <strong>১ জানুয়ারি ২০২৭</strong>
+        <p>প্রকল্প কার্যকর হওয়ার তারিখ হিসেবে উল্লেখিত।</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SOURCE CALLOUT -->
+  <Callout title="আমাদের তথ্যসূত্র">
+    <p>বিজ্ঞপ্তি নং {site.notificationNumber || ''}, যুব পরিষেবা ও ক্রীড়া দফতর, কলকাতা গেজেট (এক্সট্রাঅর্ডিনারি), ২৫ নভেম্বর ২০২৬। প্রকাশের আগে মূল সরকারি গেজেটের সঙ্গে তথ্য মিলিয়ে নিন।</p>
+    <p><a href="/gazette/">বিস্তারিত ব্যাখ্যা পড়ুন →</a></p>
+  </Callout>
+
+  <!-- FAQS (Using array) -->
+  <section class="section">
+    <h2>দ্রুত প্রশ্নোত্তর</h2>
+    {faqs.map(faq => (
+      <details class="faq-item">
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+    <p><a href="/faq/">সব প্রশ্নোত্তর পড়ুন →</a></p>
+  </section>
+
+</BaseLayout>

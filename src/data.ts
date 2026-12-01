@@ -1,0 +1,44 @@
+export const site = {
+  name: 'Bharsha', shortName: 'Bharsha', bengaliName: 'ভরসা',
+  description: 'পশ্চিমবঙ্গের ভরসা প্রকল্প সম্পর্কে যোগ্যতা, আর্থিক সহায়তা, প্রয়োজনীয় নথি ও সরকারি আপডেটের স্বাধীন তথ্যভিত্তিক গাইড।',
+  url: 'https://bharsa.in', officialUrl: 'https://bharsha.wb.gov.in/',
+  notificationNumber: '1277/DYS/IS-03/2026', notificationDate: '25 November 2026',
+  department: 'Department of Youth Services & Sports, Government of West Bengal',
+  helpline: '6292248888', email: 'bharsha.yss@gmail.com',
+  office: 'N.S. Building (6th floor), 1, K.S. Roy Road, Kolkata 700001'
+};
+export const eligibility = [
+ ['পশ্চিমবঙ্গের স্থায়ী বাসিন্দা','আপনাকে পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে।'],
+ ['বয়স ২১ থেকে ৪৫ বছর','১ জানুয়ারি ২০২৭ অনুযায়ী বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।'],
+ ['শিক্ষাগত যোগ্যতা','মাধ্যমিক বা সমতুল্য উত্তীর্ণ; অথবা গ্র্যাজুয়েট; অথবা সরকারি আইটিআই-এর নির্দিষ্ট ভোকেশনাল কোর্সে পাঠরত বা উত্তীর্ণ হতে হবে।'],
+ ['চাকরি বা স্বনিযুক্তি নয়','সরকারি বা বেসরকারি চাকরি কিংবা স্বনিযুক্তির আওতায় থাকা যাবে না।'],
+ ['পরিবারের আবেদনসীমা','একই পরিবার থেকে সর্বোচ্চ দু’জন আবেদন করতে পারবেন।'],
+ ['অন্যান্য সামাজিক সুরক্ষা প্রকল্প','অন্নপূর্ণা বা রাজ্যের অন্য সামাজিক সুরক্ষা প্রকল্পের আওতায় থাকলে অযোগ্য হতে পারেন। মানবিকের মতো দিব্যাঙ্গ পেনশনের ক্ষেত্রে ব্যতিক্রমের কথা দেওয়া তথ্যে উল্লেখ আছে।'],
+ ['ভোটার তালিকা সংক্রান্ত শর্ত','SIR ২০২৬-এর পর প্রকাশিত চূড়ান্ত ভোটার তালিকায় নাম থাকতে হবে, অথবা SIR অ্যাপেলেট ট্রাইব্যুনাল/CAA-র অধীনে বিষয়টি বিচারাধীন থাকতে হবে।']
+];
+export const benefits = [
+ {title:'মাধ্যমিক / সমতুল্য',detail:'নন-গ্র্যাজুয়েট আবেদনকারীদের জন্য',amount:'₹১,৫০০'},
+ {title:'গ্র্যাজুয়েট',detail:'স্নাতক ডিগ্রি সম্পূর্ণ করেছেন',amount:'₹২,০০০'},
+ {title:'সরকারি আইটিআই',detail:'সরকারি আইটিআই-এর ভোকেশনাল সার্টিফিকেট কোর্স করছেন বা সম্পূর্ণ করেছেন',amount:'₹২,০০০'}
+];
+export const pages = [
+ {href:'/', label:'হোম', en:'/en/'}, {href:'/about/',label:'প্রকল্প পরিচিতি',en:'/en/about/'},
+ {href:'/eligibility/',label:'যোগ্যতা',en:'/en/eligibility/'}, {href:'/benefits/',label:'সুবিধা',en:'/en/benefits/'},
+ {href:'/how-it-works/',label:'আবেদন পদ্ধতি',en:'/en/how-it-works/'}, {href:'/documents/',label:'প্রয়োজনীয় নথি',en:'/en/documents/'},
+ {href:'/status-check/',label:'স্ট্যাটাস',en:'/en/status-check/'}, {href:'/faq/',label:'প্রশ্নোত্তর',en:'/en/faq/'}
+];
+
+export const eligibilityEn = [
+ ['Permanent residence','You must be a permanent resident of West Bengal.'],
+ ['Age 21 to 45','Your age must be between 21 and 45 years as on 1 January 2027.'],
+ ['Educational qualification','You must meet the applicable Madhyamik, graduation or Government ITI vocational-course condition.'],
+ ['Not employed or self-employed','You must not be employed in government or private work or be self-employed.'],
+ ['Family applicant limit','A maximum of two applicants may be from the same family.'],
+ ['Other social security schemes','The supplied information lists exclusions for Annapurna or other State social security schemes, with an exception mentioned for certain disability pensions. Verify the exact rule in the Gazette.'],
+ ['Electoral-roll condition','Your name must appear in the final electoral roll published after SIR 2026, or the relevant SIR Appellate Tribunal/CAA matter must be pending.']
+];
+export const benefitsEn = [
+ {title:'Madhyamik / equivalent',detail:'For non-graduate applicants',amount:'₹1,500'},
+ {title:'Graduate',detail:'Applicants who have completed a graduation degree',amount:'₹2,000'},
+ {title:'Government ITI',detail:'Applicants studying or completing a vocational certificate course at a Government ITI',amount:'₹2,000'}
+];

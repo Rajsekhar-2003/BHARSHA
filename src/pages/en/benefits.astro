@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { benefitsEn } from '../../data';
+---
+<BaseLayout 
+  lang="en" 
+  title="Bharsha Scheme Benefits 2027: Monthly Amount & DBT Payment" 
+  description="Learn how much financial assistance the West Bengal Bharsha Scheme provides. Check the monthly stipend amounts (₹1,500 to ₹2,000), DBT payment process, and the 5-year duration rules."
+>
+  <p class="breadcrumb"><a href="/en/">Home</a> / Benefits</p>
+  
+  <h1 class="page-title">Bharsha Scheme Benefits & Monthly Assistance</h1>
+  
+  <p class="lead">
+    The Bharsha Scheme provides direct monthly financial assistance to educated unemployed youth in West Bengal. The exact amount you receive depends on your highest educational qualification or training category.
+  </p>
+
+  <!-- Amount Grid -->
+  <section class="section">
+    <h2>Monthly stipend amounts</h2>
+    <div class="amount-grid">
+      {benefitsEn.map((item) => (
+        <article class="amount-card">
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+          <span class="amount">{item.amount}</span>
+          <small>Per month</small>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Payment Method Article -->
+  <section class="section">
+    <h2>How is the financial assistance paid?</h2>
+    <p>
+      The government uses the <strong>Direct Benefit Transfer (DBT)</strong> system to deposit the money directly into the beneficiary's bank account. This ensures transparency and prevents delays or middlemen.
+    </p>
+    <ul class="checklist">
+      <li><strong>Direct Bank Transfer:</strong> Funds are sent straight to your bank.</li>
+      <li><strong>Aadhaar Seeding:</strong> Your bank account must be linked (seeded) with your Aadhaar card.</li>
+      <li><strong>Sole Account Holder:</strong> The account must be held exclusively in the applicant's name. Joint accounts are generally not accepted.</li>
+    </ul>
+  </section>
+
+  <!-- Duration Article -->
+  <section class="section">
+    <h2>How long can you receive the benefits?</h2>
+    <p>
+      According to the scheme guidelines, eligible applicants can receive the monthly financial support for a <strong>maximum duration of up to 5 years</strong>. 
+    </p>
+    <p>
+      To continue receiving the benefits, you must continue to meet the eligibility conditions. If you find permanent employment or your income exceeds the prescribed limits, the benefits will likely be discontinued.
+    </p>
+  </section>
+
+  <!-- Internal Linking / Next Steps -->
+  <section class="section">
+    <h2>Next steps</h2>
+    <p>Now that you know the benefits, find out if you qualify and how to apply:</p>
+    <div class="guides-grid">
+      <a href="/en/eligibility/" class="guide-card">
+        <span class="guide-icon">✅</span>
+        <div>
+          <h3>Check Eligibility</h3>
+          <p>Verify age limits, education, and family income rules.</p>
+        </div>
+      </a>
+      <a href="/en/how-it-works/" class="guide-card">
+        <span class="guide-icon">📝</span>
+        <div>
+          <h3>How to Apply</h3>
+          <p>Read the step-by-step application process.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Disclaimer Callout -->
+  <div class="callout">
+    <strong>Important verification notice</strong>
+    <p>
+      The amounts shown above are based on the official state gazette notification. However, scheme rules and amounts are subject to change. Always verify the latest payment schedules, amendments, and exclusions on the official government portal before applying.
+    </p>
+  </div>
+
+</BaseLayout>
