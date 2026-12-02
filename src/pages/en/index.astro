@@ -2,84 +2,344 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site, benefitsEn, eligibilityEn } from '../../data';
 
-// Expanded descriptions to include high-value SEO keywords
+// -------------------------------------------------------------------
+// SEO: PAGE TITLE, DESCRIPTION, KEYWORDS
+// -------------------------------------------------------------------
+const pageTitle =
+  'Bharsha Scheme 2027: West Bengal Youth Scheme Eligibility, Benefits & Apply Online | ভরসা';
+const pageDescription =
+  'Bharsha Scheme (West Bengal Youth Scheme) 2027 — monthly DBT assistance of ₹1,500 for Madhyamik pass and ₹2,000 for graduates & Govt. ITI holders. Check age limit (21–45 as on 1 Jan 2027), eligibility conditions, documents, application process, and how to check payment status online.';
+const pageKeywords = [
+  'Bharsha Scheme',
+  'Bharsha Scheme 2027',
+  'West Bengal Youth Scheme',
+  'ভরসা প্রকল্প',
+  'WB Bharsha Yojana',
+  'Bharsha Scheme eligibility',
+  'Bharsha Scheme benefits',
+  'Bharsha Scheme apply online',
+  'Bharsha Scheme age limit',
+  'Bharsha Scheme monthly amount',
+  'West Bengal youth unemployment scheme',
+  'DBT West Bengal youth',
+  'Department of Youth Services and Sports West Bengal',
+  'Bharsha scheme status check',
+  'Bharsha scheme documents',
+].join(', ');
+
+// -------------------------------------------------------------------
+// GUIDES (Site navigation)
+// -------------------------------------------------------------------
 const guides = [
-  { href: '/en/about/', icon: 'ℹ️', title: 'About the scheme', desc: 'Understand the purpose, objectives, and official goals of the West Bengal youth scheme.' },
-  { href: '/en/eligibility/', icon: '✅', title: 'Eligibility criteria', desc: 'Check the age limit (21–45 years), education, and residence conditions required.' },
-  { href: '/en/benefits/', icon: '💰', title: 'Benefits & payment', desc: 'Learn about the monthly DBT (Direct Benefit Transfer) amounts and schedules.' },
-  { href: '/en/how-it-works/', icon: '📝', title: 'How to apply', desc: 'Step-by-step application process, online forms, and important safety tips.' },
-  { href: '/en/documents/', icon: '📄', title: 'Required documents', desc: 'List of mandatory papers like Aadhaar, bank details, and educational certificates.' },
-  { href: '/en/status-check/', icon: '🔍', title: 'Status check', desc: 'How to check your Bharsha scheme application and payment status online.' },
-  { href: '/en/gazette/', icon: '📰', title: 'Gazette notification', desc: 'Read the official source and a detailed explanation of the state gazette.' },
-  { href: '/en/help/', icon: '📞', title: 'Helpline & contact', desc: 'Official contact numbers, email addresses, and grievance redressal info.' },
-  { href: '/en/faq/', icon: '❓', title: 'FAQs', desc: 'Answers to common questions about the Bharsha scheme application.' },
+  {
+    href: '/en/about/',
+    icon: 'ℹ️',
+    title: 'About the scheme',
+    desc: 'Understand the purpose, objectives, and official goals of the West Bengal youth scheme.',
+  },
+  {
+    href: '/en/eligibility/',
+    icon: '✅',
+    title: 'Eligibility criteria',
+    desc: 'Check the age limit (21–45 years), education, and residence conditions required.',
+  },
+  {
+    href: '/en/benefits/',
+    icon: '💰',
+    title: 'Benefits & payment',
+    desc: 'Learn about the monthly DBT (Direct Benefit Transfer) amounts and schedules.',
+  },
+  {
+    href: '/en/how-it-works/',
+    icon: '📝',
+    title: 'How to apply',
+    desc: 'Step-by-step application process, online forms, and important safety tips.',
+  },
+  {
+    href: '/en/documents/',
+    icon: '📄',
+    title: 'Required documents',
+    desc: 'List of mandatory papers like Aadhaar, bank details, and educational certificates.',
+  },
+  {
+    href: '/en/status-check/',
+    icon: '🔍',
+    title: 'Status check',
+    desc: 'How to check your Bharsha scheme application and payment status online.',
+  },
+  {
+    href: '/en/gazette/',
+    icon: '📰',
+    title: 'Gazette notification',
+    desc: 'Read the official source and a detailed explanation of the state gazette.',
+  },
+  {
+    href: '/en/help/',
+    icon: '📞',
+    title: 'Helpline & contact',
+    desc: 'Official contact numbers, email addresses, and grievance redressal info.',
+  },
+  {
+    href: '/en/faq/',
+    icon: '❓',
+    title: 'FAQs',
+    desc: 'Answers to common questions about the Bharsha scheme application.',
+  },
 ];
+
+// -------------------------------------------------------------------
+// FAQS (visible section + FAQPage schema)
+// -------------------------------------------------------------------
+const faqs = [
+  {
+    q: 'What is the Bharsha Scheme 2027?',
+    a: 'The Bharsha Scheme (also called the West Bengal Youth Scheme or ভরসা) is a West Bengal government initiative providing monthly financial assistance to educated but unemployed youth aged 21–45 years across all districts of the state.',
+  },
+  {
+    q: 'How much financial assistance does Bharsha Scheme provide per month?',
+    a: 'Eligible applicants receive ₹1,500 per month (Madhyamik / equivalent) or ₹2,000 per month (Graduate or Government ITI certificate holders), paid directly via DBT to an Aadhaar-seeded bank account.',
+  },
+  {
+    q: 'What is the age limit for the Bharsha Scheme?',
+    a: 'Applicants must be between 21 and 45 years of age as on 1 January 2027.',
+  },
+  {
+    q: 'How long can I receive the Bharsha Scheme benefits?',
+    a: 'You can receive assistance for up to five years, as long as you continue to meet all eligibility conditions.',
+  },
+  {
+    q: 'Who is eligible for the Bharsha Scheme?',
+    a: 'Permanent residents of West Bengal, aged 21–45 as on 1 Jan 2027, who have passed Madhyamik (for Non-Graduate) or completed graduation (for Graduate), are not currently employed in government or private sector, not self-employed, and are not receiving any other State social security scheme (Divyangjan pension like Manabik is allowed).',
+  },
+  {
+    q: 'What documents are required to apply for Bharsha Scheme?',
+    a: 'Typically Aadhaar card, bank account details (Aadhaar-seeded), educational certificates (Madhyamik / Graduation / ITI), proof of residence in West Bengal, and electoral roll / SIR 2026 proof.',
+  },
+  {
+    q: 'How many people from one family can apply?',
+    a: 'Not more than two applicants from the same family can apply under the Bharsha Scheme.',
+  },
+  {
+    q: 'How do I apply for the Bharsha Scheme?',
+    a: 'The official application window and online form are published by the Department of Youth Services & Sports on the official portal. Applications are then verified, recommended by a designated officer, and monthly payment is credited via DBT.',
+  },
+  {
+    q: 'How do I check my Bharsha Scheme application status?',
+    a: 'You can check your application and payment status online via the official Bharsha portal using the credentials and reference number provided during application.',
+  },
+  {
+    q: 'What is the Bharsha Scheme helpline number?',
+    a: 'Call 6292248888 or email bharsha.yss@gmail.com. The Department office is at N.S. Building (6th floor), 1, K.S. Roy Road, Kolkata 700001.',
+  },
+];
+
+// -------------------------------------------------------------------
+// JSON-LD STRUCTURED DATA (WebPage, GovernmentService, FAQPage)
+// -------------------------------------------------------------------
+const jsonLdWebPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: 'en-IN',
+  about: {
+    '@type': 'GovernmentService',
+    name: 'Bharsha Scheme (West Bengal Youth Scheme)',
+    alternateName: ['ভরসা', 'BHARSHA', 'WB Youth Scheme'],
+  },
+};
+
+const jsonLdService = {
+  '@context': 'https://schema.org',
+  '@type': 'GovernmentService',
+  name: 'Bharsha Scheme (West Bengal Youth Scheme)',
+  alternateName: ['ভরসা', 'BHARSHA'],
+  description:
+    'Assured monthly financial assistance of ₹1,500–₹2,000 for educated unemployed youth of West Bengal aged 21–45.',
+  serviceType: 'Financial Assistance',
+  areaServed: {
+    '@type': 'State',
+    name: 'West Bengal',
+    containedInPlace: { '@type': 'Country', name: 'India' },
+  },
+  provider: {
+    '@type': 'GovernmentOrganization',
+    name: 'Department of Youth Services & Sports, Government of West Bengal',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'N.S. Building (6th floor), 1, K.S. Roy Road',
+      addressLocality: 'Kolkata',
+      postalCode: '700001',
+      addressRegion: 'West Bengal',
+      addressCountry: 'IN',
+    },
+    telephone: '+91-6292248888',
+    email: 'bharsha.yss@gmail.com',
+  },
+  offers: [
+    { '@type': 'Offer', price: '1500', priceCurrency: 'INR', description: 'Monthly DBT for Madhyamik pass (Non-Graduate)' },
+    { '@type': 'Offer', price: '2000', priceCurrency: 'INR', description: 'Monthly DBT for Graduate' },
+    { '@type': 'Offer', price: '2000', priceCurrency: 'INR', description: 'Monthly DBT for Government ITI certificate holders' },
+  ],
+  eligibleRegion: 'West Bengal, India',
+  audience: {
+    '@type': 'Audience',
+    audienceType: 'Educated unemployed youth aged 21–45',
+  },
+};
+
+const jsonLdFAQ = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
-<BaseLayout 
-  lang="en" 
-  title="Bharsha Scheme 2027: West Bengal Youth Eligibility & Benefits" 
-  description="Complete guide to the West Bengal Bharsha Scheme 2027. Check eligibility, age limit (21-45), monthly financial assistance (₹1,500–₹2,000), required documents, and how to apply online."
+
+<BaseLayout
+  lang="en"
+  title={pageTitle}
+  description={pageDescription}
 >
-  
-  <!-- HERO SECTION -->
+  <!-- ============================================================
+       EXTRA SEO HEAD TAGS (Open Graph, Twitter, JSON-LD, canonical)
+       ============================================================ -->
+  <Fragment slot="head">
+    <meta name="keywords" content={pageKeywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Independent Bharsha Scheme Guide" />
+    <link rel="canonical" href={Astro.url} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Bharsha Scheme Guide" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={Astro.url} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebPage)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
+  </Fragment>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
   <section class="hero">
     <span class="eyebrow">West Bengal Youth Scheme · ভরসা</span>
     <h1>West Bengal Bharsha Scheme 2027 <span class="highlight">| ভরসা</span></h1>
-    <p>Assured monthly financial assistance of ₹1,500 to ₹2,000 for educated but unemployed youth in West Bengal.</p>
-    <p>Read our independent, plain-language guide based on the official gazette notification for the 2027 scheme.</p>
-    
+    <p>
+      Assured monthly financial assistance of <strong>₹1,500 to ₹2,000</strong> for educated but
+      unemployed youth of West Bengal, aged <strong>21 to 45 years</strong> as on 1 January 2027.
+    </p>
+    <p>
+      A fixed amount every month, sent straight to your own Aadhaar-seeded bank account — support
+      for up to <strong>5 years</strong> while you look for work.
+    </p>
+
     <div class="hero-actions">
       <a class="button" href="/en/eligibility/">Check eligibility criteria →</a>
       <a class="button secondary" href="/en/how-it-works/">How to apply online</a>
-      <a class="button secondary" href={site.officialUrl} target="_blank" rel="noopener noreferrer">Official portal ↗</a>
+      <a
+        class="button secondary"
+        href={site.officialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Official portal ↗
+      </a>
     </div>
   </section>
 
-  <!-- DISCLAIMER -->
+  <!-- ============================================================
+       DISCLAIMER
+       ============================================================ -->
   <div class="disclaimer-strip">
-    <strong>Important:</strong> This is an independent information website, not a government website. Verify the current application status directly with the official portal.
+    <strong>Important:</strong> This is an independent information website, not a government
+    website. Verify the current application status directly with the official portal.
   </div>
 
-  <!-- NEW: INTRO SEO TEXT -->
+  <!-- ============================================================
+       WHAT IS THE BHARSHA SCHEME?
+       ============================================================ -->
   <section class="section">
     <h2>What is the Bharsha Scheme?</h2>
     <p>
-      The Bharsha Scheme (also known as the <strong>West Bengal Youth Scheme</strong>) is a government initiative designed to provide financial support to educated but unemployed young people across the state. The scheme aims to reduce the financial burden on youth while they search for permanent employment or pursue skill development.
+      The <strong>Bharsha Scheme</strong> (also known as the <strong>West Bengal Youth Scheme</strong>
+      or <strong>ভরসা</strong>) is a government initiative by the Department of Youth Services &amp;
+      Sports, Government of West Bengal. It provides financial support to educated but unemployed
+      young people across every district of the state.
     </p>
     <p>
-      Eligible applicants receive a monthly stipend directly into their bank accounts via the Direct Benefit Transfer (DBT) system. The amount depends on educational qualifications, providing <strong>₹1,500 per month</strong> for Madhyamik pass candidates and <strong>₹2,000 per month</strong> for graduates and ITI certificate holders.
+      The scheme aims to reduce the financial burden on youth while they search for permanent
+      employment or pursue skill development. Many young people in West Bengal spend months
+      between finishing their studies and getting a stable job — applying for jobs, travelling for
+      interviews and paying for training all cost money. Bharsha gives eligible youth a fixed
+      monthly amount during this time.
+    </p>
+    <p>
+      Eligible applicants receive a monthly stipend directly into their Aadhaar-seeded bank accounts
+      via the Direct Benefit Transfer (DBT) system. The amount depends on educational
+      qualifications: <strong>₹1,500 per month</strong> for Madhyamik pass candidates and
+      <strong>₹2,000 per month</strong> for graduates and Government ITI certificate holders. The
+      support can continue for up to <strong>five years</strong> as long as eligibility conditions
+      are met.
+    </p>
+    <p>
+      Every application is verified by the Department before payment, and the designated officer
+      recommends the final list of eligible applicants. Applications received through the
+      <em>Apnar Sarkar Apnar Pase</em> grievance system are also checked and added to the main
+      Bharsha records.
     </p>
   </section>
 
-  <!-- AT A GLANCE -->
+  <!-- ============================================================
+       SCHEME AT A GLANCE
+       ============================================================ -->
   <section class="section">
-    <h2>Scheme at a glance</h2>
+    <h2>Bharsha Scheme at a glance</h2>
     <div class="stats-grid">
       <article class="info-card">
-        <strong>1 January 2027</strong>
-        <p>Proposed start date</p>
+        <strong>₹1,500–₹2,000</strong>
+        <p>Monthly assistance via DBT</p>
       </article>
       <article class="info-card">
         <strong>21–45 years</strong>
-        <p>Age range*</p>
-      </article>
-      <article class="info-card">
-        <strong>₹1,500–₹2,000</strong>
-        <p>Monthly assistance</p>
+        <p>Age as on 1 January 2027*</p>
       </article>
       <article class="info-card">
         <strong>Up to 5 years</strong>
-        <p>Maximum duration</p>
+        <p>Maximum period of support</p>
+      </article>
+      <article class="info-card">
+        <strong>All districts</strong>
+        <p>Across West Bengal</p>
       </article>
     </div>
-    <p class="small-note">*Age as on 1 January 2027, according to the supplied information.</p>
+    <p class="small-note">
+      *Age as on 1 January 2027, according to the official scheme notification (No.
+      1277/DYS/1S-03/2026, dated 25.11.2026).
+    </p>
   </section>
 
-  <!-- BENEFITS -->
+  <!-- ============================================================
+       BENEFITS & PAYMENT
+       ============================================================ -->
   <section class="section">
     <h2>How much financial assistance is provided?</h2>
+    <p>The monthly amount depends on your highest educational qualification.</p>
     <div class="amount-grid">
-      {benefitsEn.map(item => (
+      {benefitsEn.map((item) => (
         <article class="amount-card">
           <h3>{item.title}</h3>
           <p>{item.detail}</p>
@@ -88,43 +348,231 @@ const guides = [
         </article>
       ))}
     </div>
+
+    <h3>Payment details</h3>
+    <ul>
+      <li>
+        <strong>₹1,500 / month</strong> — Non-Graduate / Under-Graduate (passed Madhyamik or
+        equivalent examination).
+      </li>
+      <li>
+        <strong>₹2,000 / month</strong> — Graduate (completed a graduation degree).
+      </li>
+      <li>
+        <strong>₹2,000 / month</strong> — Government ITI (doing or completed a vocational
+        certificate course at a Government ITI).
+      </li>
+      <li>
+        Money is sent by direct bank transfer, every month or at regular intervals, to an
+        Aadhaar-seeded account held in your name only.
+      </li>
+      <li>
+        You can receive support for up to <strong>five years</strong>, as long as you continue to
+        meet all eligibility conditions.
+      </li>
+    </ul>
     <p><a href="/en/benefits/">Read detailed information on benefits and payment →</a></p>
   </section>
 
-  <!-- ELIGIBILITY -->
+  <!-- ============================================================
+       FULL ELIGIBILITY CRITERIA (7 conditions from official site)
+       ============================================================ -->
   <section class="section">
-    <h2>Who is eligible for the Bharsha Scheme?</h2>
+    <h2>Who is eligible for the Bharsha Scheme? (Full criteria)</h2>
+    <p>You must meet <strong>every</strong> condition below to qualify.</p>
+
     <div class="cards">
-      {eligibilityEn.slice(0, 4).map(([title, detail]) => (
-        <article class="info-card">
-          <h3>{title}</h3>
-          <p>{detail}</p>
-        </article>
-      ))}
+      <article class="info-card">
+        <h3>1. Permanent resident of West Bengal</h3>
+        <p>You must be a permanent resident of the state of West Bengal.</p>
+      </article>
+      <article class="info-card">
+        <h3>2. Age 21 to 45 years</h3>
+        <p>Age must be between 21 and 45 as on 1 January 2027.</p>
+      </article>
+      <article class="info-card">
+        <h3>3. Education qualification</h3>
+        <p>
+          Madhyamik or equivalent for Non-Graduate; graduation completed for Graduate. Government
+          ITI certificate holders are also eligible at the ₹2,000 rate.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>4. Not employed</h3>
+        <p>
+          You must not be self-employed and must not be employed in the government or private
+          sector.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>5. Family limit</h3>
+        <p>Not more than two applicants from the same family can apply.</p>
+      </article>
+      <article class="info-card">
+        <h3>6. No other social security scheme</h3>
+        <p>
+          You must not be under Annapurna Yojana or any other State social security scheme.
+          <em>Divyangjan pension (like Manabik) is allowed.</em>
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>7. Electoral roll requirement</h3>
+        <p>Any <strong>one</strong> of these must apply to you:</p>
+        <ul>
+          <li>Name in the final electoral roll published after SIR 2026, <strong>or</strong></li>
+          <li>Case pending before the SIR Appellate Tribunal, <strong>or</strong></li>
+          <li>Application under CAA pending.</li>
+        </ul>
+      </article>
     </div>
+
     <p><a href="/en/eligibility/">Read all eligibility conditions and age limits →</a></p>
   </section>
 
-  <!-- STATUS CALLOUT -->
+  <!-- ============================================================
+       HOW IT WORKS — 4 STEP PROCESS
+       ============================================================ -->
   <section class="section">
-    <div class="status-cta">
-      <div>
-        <strong style="color: var(--deep); font-size: 1.1rem; display: block; margin-bottom: 4px;">Application Status & Forms</strong>
-        <p class="small-note" style="margin: 0;">Check the official government portal for the latest application status, form availability, deadlines and fees.</p>
-      </div>
-      <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">Apply Online ↗</a>
+    <h2>How the Bharsha Scheme works: application to monthly payment</h2>
+    <p>Four steps, each checked by the Department.</p>
+
+    <div class="cards">
+      <article class="info-card">
+        <h3>Step 1 — Apply</h3>
+        <p>
+          Submit your details through the official Bharsha portal. The application window is
+          announced by the Department of Youth Services &amp; Sports.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Step 2 — Application verification</h3>
+        <p>
+          The Department verifies your application against every eligibility condition. Officials
+          may use the official Bharsha mobile verification app.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Step 3 — Recommendation</h3>
+        <p>The designated officer recommends the list of eligible applicants.</p>
+      </article>
+      <article class="info-card">
+        <h3>Step 4 — Monthly payment</h3>
+        <p>
+          Money is credited to your Aadhaar-seeded bank account by Direct Benefit Transfer (DBT)
+          every month or at regular intervals.
+        </p>
+      </article>
     </div>
   </section>
 
-  <!-- EXPLORE GUIDES -->
+  <!-- ============================================================
+       IMPORTANT RULES
+       ============================================================ -->
+  <section class="section">
+    <h2>Important rules to know</h2>
+    <div class="cards">
+      <article class="info-card">
+        <h3>When support can be stopped</h3>
+        <p>After giving you a chance to be heard, the Government may stop or hold back your payment if:</p>
+        <ul>
+          <li>the amount was sanctioned by mistake, or</li>
+          <li>you no longer meet the eligibility conditions.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h3>Applied through Apnar Sarkar Apnar Pase?</h3>
+        <p>
+          Applications received through the Apnar Sarkar Apnar Pase grievance system are checked
+          by the Department through its online system and then added to the main Bharsha records.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HELP DESK
+       ============================================================ -->
+  <section class="section">
+    <h2>Bharsha Scheme helpline &amp; help desk</h2>
+    <p>Need help or want to raise a complaint? Contact the official Bharsha help desk.</p>
+    <div class="cards">
+      <article class="info-card">
+        <h3>📞 Call the help desk</h3>
+        <p>For questions about the scheme or your application.</p>
+        <a class="button" href="tel:+916292248888">6292248888</a>
+      </article>
+      <article class="info-card">
+        <h3>✉️ Email a complaint</h3>
+        <p>Write your name, mobile number, and the problem.</p>
+        <a class="button" href="mailto:bharsha.yss@gmail.com">bharsha.yss@gmail.com</a>
+      </article>
+      <article class="info-card">
+        <h3>📍 Department office</h3>
+        <p>N.S. Building (6th floor), 1, K.S. Roy Road, Kolkata 700001</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATUS CALLOUT
+       ============================================================ -->
+  <section class="section">
+    <div class="status-cta">
+      <div>
+        <strong
+          style="color: var(--deep); font-size: 1.1rem; display: block; margin-bottom: 4px;"
+        >
+          Application Status &amp; Forms
+        </strong>
+        <p class="small-note" style="margin: 0;">
+          Check the official government portal for the latest application status, form
+          availability, deadlines and fees. You can also view the official gazette / notification
+          PDF (No. 1277/DYS/1S-03/2026, dated 25.11.2026).
+        </p>
+      </div>
+      <a
+        class="button"
+        href={site.officialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Apply Online ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FREQUENTLY ASKED QUESTIONS (matches FAQPage schema)
+       ============================================================ -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Frequently Asked Questions about the Bharsha Scheme</h2>
+      <p>Quick answers to the most common questions about the West Bengal Youth Scheme.</p>
+    </div>
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary><strong>{faq.q}</strong></summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPLORE GUIDES
+       ============================================================ -->
   <section class="section">
     <div class="section-head">
       <h2>Explore Bharsha Scheme Guides</h2>
-      <p>Everything you need to know about the scheme, broken down into simple, easy-to-understand steps.</p>
+      <p>
+        Everything you need to know about the scheme, broken down into simple, easy-to-understand
+        steps.
+      </p>
     </div>
-    
+
     <div class="guides-grid">
-      {guides.map(guide => (
+      {guides.map((guide) => (
         <a href={guide.href} class="guide-card">
           <span class="guide-icon">{guide.icon}</span>
           <div>
@@ -135,5 +583,4 @@ const guides = [
       ))}
     </div>
   </section>
-
 </BaseLayout>
