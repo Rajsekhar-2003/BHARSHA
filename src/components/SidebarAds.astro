@@ -1,24 +1,92 @@
+
 ---
 // src/components/SidebarAds.astro
 ---
-<div class="sidebar-ads">
-  <div class="ad-label">Sponsored</div>
 
-  <!-- JustGoPDF Ad -->
-  <a class="ad-card ad-pdf" href="https://justgopdf.com/" target="_blank" rel="sponsored noopener noreferrer">
-    <span class="ad-icon" aria-hidden="true">JustGoPDF</span>
-    <span class="ad-kicker">JUSTGOPDF.COM</span>
-    <strong>Convert JPG to PDF Online</strong>
-    <span>Compress PDF files easily with free online tools.</span>
-    <span class="ad-cta">Try JustGoPDF →</span>
+<div class="recommended-tools">
+  <div class="recommendation-heading">
+    Recommended Tools
+  </div>
+
+  <a
+    class="tool-card pdf-tool"
+    href="https://justgopdf.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="tool-brand">JustGoPDF</span>
+    <strong>Convert and Manage PDF Files</strong>
+    <span>
+      Convert images to PDF, compress files, merge PDFs
+      and use free online PDF tools.
+    </span>
+    <span class="tool-link">Explore JustGoPDF →</span>
   </a>
 
-  <!-- OmeBox Ad -->
-  <a class="ad-card ad-ome" href="https://omebox.com/" target="_blank" rel="sponsored noopener noreferrer">
-    <span class="ad-icon" aria-hidden="true">OmeBox</span>
-    <span class="ad-kicker">OMEBOX.COM</span>
-    <strong>Share files &amp; code instantly</strong>
-    <span>Free online sharing without registration.</span>
-    <span class="ad-cta">Explore OmeBox →</span>
+  <a
+    class="tool-card ome-tool"
+    href="https://omebox.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="tool-brand">OmeBox</span>
+    <strong>Share Files, Text and Code</strong>
+    <span>
+      Share files, programming code and notes instantly
+      without registration.
+    </span>
+    <span class="tool-link">Explore OmeBox →</span>
   </a>
 </div>
+
+<style>
+  .recommended-tools {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .recommendation-heading {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-bg, #fff);
+    transition: border-color .2s, transform .2s;
+  }
+
+  .tool-card:hover {
+    border-color: #64748b;
+    transform: translateY(-2px);
+  }
+
+  .tool-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563eb;
+  }
+
+  .tool-card strong {
+    font-size: 15px;
+  }
+
+  .tool-card > span:not(.tool-brand) {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tool-link {
+    font-weight: 600;
+    color: #2563eb;
+  }
+</style>
