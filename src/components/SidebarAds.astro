@@ -3,90 +3,269 @@
 // src/components/SidebarAds.astro
 ---
 
-<div class="recommended-tools">
-  <div class="recommendation-heading">
-    Recommended Tools
+<aside class="tool-section" aria-label="Recommended tools">
+
+  <div class="tool-heading">
+    <div>
+      <span class="tool-eyebrow">USEFUL ONLINE RESOURCES</span>
+      <h3>Explore Our Tools</h3>
+      <p>Helpful tools for your everyday digital needs.</p>
+    </div>
   </div>
 
+  <!-- JustGoPDF -->
   <a
-    class="tool-card pdf-tool"
     href="https://justgopdf.com/"
     target="_blank"
     rel="noopener noreferrer"
+    class="tool-card pdf-card"
   >
+    <div class="tool-top">
+      <div class="tool-icon pdf-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linejoin="round"/>
+          <path d="M14 3v5h5M8 14h8M8 17h6"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="tool-category">PDF TOOLS</span>
+      <span class="tool-external">↗</span>
+    </div>
+
     <span class="tool-brand">JustGoPDF</span>
-    <strong>Convert and Manage PDF Files</strong>
-    <span>
-      Convert images to PDF, compress files, merge PDFs
-      and use free online PDF tools.
-    </span>
-    <span class="tool-link">Explore JustGoPDF →</span>
+    <h4>PDF tasks, made simple.</h4>
+    <p>
+      Convert images, compress PDF files, merge documents
+      and explore free online PDF tools.
+    </p>
+
+    <div class="tool-footer">
+      <span>Explore PDF tools</span>
+      <span>→</span>
+    </div>
   </a>
 
+  <!-- OmeBox -->
   <a
-    class="tool-card ome-tool"
     href="https://omebox.com/"
     target="_blank"
     rel="noopener noreferrer"
+    class="tool-card ome-card"
   >
+    <div class="tool-top">
+      <div class="tool-icon ome-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="16"
+            rx="3" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m8 9 3 3-3 3m5 0h4"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="tool-category">FILE SHARING</span>
+      <span class="tool-external">↗</span>
+    </div>
+
     <span class="tool-brand">OmeBox</span>
-    <strong>Share Files, Text and Code</strong>
-    <span>
-      Share files, programming code and notes instantly
-      without registration.
-    </span>
-    <span class="tool-link">Explore OmeBox →</span>
+    <h4>Share anything, instantly.</h4>
+    <p>
+      Share text, code, notes and files through a simple
+      link without registration.
+    </p>
+
+    <div class="tool-footer">
+      <span>Discover OmeBox</span>
+      <span>→</span>
+    </div>
   </a>
-</div>
+
+  <div class="tool-note">
+    <span class="note-symbol">✦</span>
+    Discover useful digital services
+  </div>
+
+</aside>
 
 <style>
-  .recommended-tools {
-    display: grid;
-    gap: 12px;
+  .tool-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     margin: 20px 0;
+    font-family: inherit;
+    color: #30251e;
   }
 
-  .recommendation-heading {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 2px;
+  .tool-heading {
+    padding: 2px 2px 8px;
+  }
+
+  .tool-eyebrow {
+    display: block;
+    color: #a64a13;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 7px;
+  }
+
+  .tool-heading h3 {
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #642b0b;
+    margin: 0;
+  }
+
+  .tool-heading p {
+    font-size: 12px;
+    color: #78685d;
+    line-height: 1.6;
+    margin: 5px 0 0;
   }
 
   .tool-card {
     display: flex;
     flex-direction: column;
     gap: 9px;
-    padding: 16px;
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 12px;
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid #eadfd4;
+    border-radius: 13px;
+    color: #30251e;
     text-decoration: none;
-    color: inherit;
-    background: var(--card-bg, #fff);
-    transition: border-color .2s, transform .2s;
+    box-shadow: 0 3px 12px rgba(101, 48, 13, 0.045);
+    transition: transform .2s ease, border-color .2s ease,
+      box-shadow .2s ease;
   }
 
-  .tool-card:hover {
-    border-color: #64748b;
-    transform: translateY(-2px);
+  .pdf-card {
+    border-top: 3px solid #df570c;
+  }
+
+  .ome-card {
+    border-top: 3px solid #247b59;
+  }
+
+  .tool-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3px;
+  }
+
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+  }
+
+  .tool-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pdf-icon {
+    background: #fff0e6;
+    color: #d84b08;
+  }
+
+  .ome-icon {
+    background: #e9f5ed;
+    color: #247b59;
+  }
+
+  .tool-category {
+    color: #8a7666;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .tool-external {
+    margin-left: auto;
+    color: #9b8b7e;
+    font-size: 19px;
   }
 
   .tool-brand {
-    font-size: 13px;
-    font-weight: 700;
-    color: #2563eb;
+    color: #b64a0b;
+    font-size: 12px;
+    font-weight: 800;
   }
 
-  .tool-card strong {
-    font-size: 15px;
+  .ome-card .tool-brand {
+    color: #247b59;
   }
 
-  .tool-card > span:not(.tool-brand) {
-    font-size: 13px;
-    line-height: 1.6;
+  .tool-card h4 {
+    color: #352419;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0;
   }
 
-  .tool-link {
-    font-weight: 600;
-    color: #2563eb;
+  .tool-card p {
+    color: #75675c;
+    font-size: 12px;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .tool-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0e8e0;
+    padding-top: 11px;
+    margin-top: 3px;
+    color: #bd4b0a;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .ome-card .tool-footer {
+    color: #247b59;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-3px);
+    border-color: #d7a27e;
+    box-shadow: 0 8px 22px rgba(101, 48, 13, 0.09);
+  }
+
+  .tool-card:focus-visible {
+    outline: 3px solid #bd4b0a;
+    outline-offset: 3px;
+  }
+
+  .tool-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #88766a;
+    font-size: 10px;
+    padding: 2px;
+  }
+
+  .note-symbol {
+    color: #c65a17;
+  }
+
+  @media (max-width: 768px) {
+    .tool-section {
+      margin: 15px 0;
+    }
+
+    .tool-card {
+      padding: 15px;
+    }
   }
 </style>
