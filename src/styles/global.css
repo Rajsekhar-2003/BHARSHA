@@ -59,7 +59,31 @@ a:hover { color: var(--deep); }
 .nav-apply { background: var(--gold) !important; color: var(--deep) !important; border-radius: 9px; padding: 9px 12px; font-weight: 800; box-shadow: 0 6px 16px rgba(255, 185, 0, .25); transition: transform .16s ease; }
 .nav-apply:hover { transform: translateY(-1px); }
 
-.menu-toggle { display: none; border: 1px solid rgba(255,255,255,0.3); background: transparent; border-radius: 9px; padding: 9px 13px; font: inherit; font-weight: 700; color: white; }
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  line-height: 1;
+  transition: background .16s ease, border-color .16s ease;
+}
+.menu-toggle:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.5); }
+.menu-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.menu-toggle-icon { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 18px; height: 16px; }
+.menu-toggle-icon span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.menu-toggle-label { font-size: .88rem; }
+body.menu-open { overflow: hidden; }
+body.menu-open .floating-whatsapp { display: none; }
 
 /* --- Page Layout --- */
 .page-shell { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; padding-top: 42px; padding-bottom: 70px; align-items: start; }
@@ -216,34 +240,34 @@ tr:nth-child(even) { background: var(--cream); }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .header-actions { margin-left: auto; }
   .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Mobile navigation toggle */
+  .menu-toggle { display: inline-flex; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--deep);
+    padding: 12px 18px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: 0 0 12px 12px;
+    z-index: 50;
+  }
+  .site-nav.is-open { display: flex; max-height: calc(100vh - 150px); overflow-y: auto; overscroll-behavior: contain; }
+  .site-nav a { width: 100%; padding: 12px; }
+  .nav-apply { margin-top: 10px; text-align: center; width: 100%; }
 }
 
 @media (max-width: 700px) {
   .container { width: min(100% - 28px, 1160px); }
   .nav-wrap { min-height: 68px; }
-  
-  /* Mobile Menu Toggle */
-  .menu-toggle { display: block; }
-  
-  /* Mobile Nav Menu Dropdown */
-  .site-nav { 
-    display: none; 
-    position: absolute; 
-    top: 100%; 
-    left: 0; 
-    right: 0; 
-    background: var(--deep); 
-    padding: 12px 18px 18px; 
-    flex-direction: column; 
-    border-bottom: 1px solid var(--line); 
-    box-shadow: var(--shadow); 
-    border-radius: 0 0 12px 12px; 
-    z-index: 50;
-  }
-  .site-nav.is-open { display: flex; }
-  .site-nav a { width: 100%; padding: 12px; }
-  .nav-apply { margin-top: 10px; text-align: center; width: 100%; }
-  
+
   .page-shell { padding-top: 22px; gap: 25px; }
   .hero { padding: 28px 22px; border-radius: 19px; }
   .cards, .amount-grid, .steps, .guides-grid { grid-template-columns: 1fr; }
@@ -256,6 +280,8 @@ tr:nth-child(even) { background: var(--cream); }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .language-switch { font-size: .82rem; gap: 3px; }
   .top-links { display: none; } /* Hide top links on mobile */
+  .menu-toggle-label { display: none; }
+  .menu-toggle { padding: 10px 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

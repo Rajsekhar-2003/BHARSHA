@@ -4,25 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 
 const pageTitle =
-  'ভরসা প্রকল্প ২০২৭: যোগ্যতা, মাসিক ভাতা, প্রয়োজনীয় নথি ও আবেদন পদ্ধতি | Bharsha';
+  'ভরসা প্রকল্প ২০২৭: যোগ্যতা, মাসিক ভাতা ও আবেদন';
 
 const pageDescription =
-  'পশ্চিমবঙ্গের ভরসা প্রকল্প ২০২৭ সম্পর্কে জানুন। মাসিক ₹১,৫০০ থেকে ₹২,০০০ আর্থিক সহায়তা, বয়সসীমা, যোগ্যতা, প্রয়োজনীয় নথি, আবেদন পদ্ধতি এবং পেমেন্টের তথ্য পড়ুন।';
-
-const pageKeywords = [
-  'ভরসা প্রকল্প',
-  'ভরসা প্রকল্প ২০২৭',
-  'Bharsha Scheme',
-  'Bharsha Scheme 2027',
-  'পশ্চিমবঙ্গ যুব প্রকল্প',
-  'ভরসা প্রকল্পের যোগ্যতা',
-  'ভরসা প্রকল্পের আবেদন',
-  'ভরসা প্রকল্পের মাসিক ভাতা',
-  'ভরসা প্রকল্পের বয়সসীমা',
-  'ভরসা প্রকল্পের প্রয়োজনীয় নথি',
-  'ভরসা প্রকল্পের স্ট্যাটাস',
-  'West Bengal Bharsha Scheme',
-].join(', ');
+  'ভরসা প্রকল্প ২০২৭ সম্পর্কে জানুন — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, প্রয়োজনীয় নথি ও আবেদন পদ্ধতি।';
 
 const guides = [
   {
@@ -124,16 +109,25 @@ const faqs = [
   },
 ];
 
-const jsonLdWebPage = {
+const jsonLdService = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: pageTitle,
+  '@type': 'GovernmentService',
+  name: 'ভরসা প্রকল্প (Bharsha Scheme)',
+  alternateName: ['Bharsha', 'West Bengal Youth Scheme', 'পশ্চিমবঙ্গ যুব প্রকল্প'],
   description: pageDescription,
-  inLanguage: 'bn-IN',
-  about: {
-    '@type': 'GovernmentService',
-    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
-    alternateName: ['Bharsha', 'West Bengal Youth Scheme'],
+  serviceType: 'Financial Assistance',
+  areaServed: {
+    '@type': 'State',
+    name: 'West Bengal',
+    containedInPlace: { '@type': 'Country', name: 'India' },
+  },
+  provider: {
+    '@type': 'GovernmentOrganization',
+    name: 'Department of Youth Services & Sports, Government of West Bengal',
+  },
+  audience: {
+    '@type': 'Audience',
+    audienceType: 'Educated unemployed youth aged 21–45',
   },
 };
 
@@ -153,24 +147,7 @@ const jsonLdFAQ = {
 
 <BaseLayout lang="bn" title={pageTitle} description={pageDescription}>
   <Fragment slot="head">
-    <meta name="keywords" content={pageKeywords} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Bharsha Information Guide" />
-
-    <link rel="canonical" href={Astro.url} />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="bn_IN" />
-    <meta property="og:site_name" content="ভরসা | Bharsha" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={Astro.url} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebPage)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
   </Fragment>
 

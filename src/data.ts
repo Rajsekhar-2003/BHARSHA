@@ -2,6 +2,7 @@ export const site = {
   name: 'Bharsha', shortName: 'Bharsha', bengaliName: 'ভরসা',
   description: 'পশ্চিমবঙ্গের ভরসা প্রকল্প সম্পর্কে যোগ্যতা, আর্থিক সহায়তা, প্রয়োজনীয় নথি ও সরকারি আপডেটের স্বাধীন তথ্যভিত্তিক গাইড।',
   url: 'https://bharsa.in', officialUrl: 'https://bharsha.wb.gov.in/',
+  ogImage: '/og-image.png',
   notificationNumber: '1277/DYS/IS-03/2026', notificationDate: '25 November 2026',
   department: 'Department of Youth Services & Sports, Government of West Bengal',
   helpline: '6292248888', email: 'bharsha.yss@gmail.com',

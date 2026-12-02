@@ -43,21 +43,25 @@ const currentPath = normalizePath(path);
 const isEn = lang === 'en' || /^\/en(?:\/|$)/.test(currentPath);
 
 // Path logic for language switching
-const bnPath = currentPath.replace(/^\/en(?=\/|$)/, '') || '/';
-const enPath = currentPath === '/'
+const isNotFound = /^\/(?:en\/)?404\/?$/.test(currentPath);
+const bnPath = isNotFound ? '/' : currentPath.replace(/^\/en(?=\/|$)/, '') || '/';
+const enPath = isNotFound
   ? '/en/'
-  : /^\/en(?:\/|$)/.test(currentPath)
-    ? currentPath
-    : `/en${currentPath}`;
+  : currentPath === '/'
+    ? '/en/'
+    : /^\/en(?:\/|$)/.test(currentPath)
+      ? currentPath
+      : `/en${currentPath}`;
 
 const absolute = (p: string) => new URL(p, site.url).toString();
 const canonical = absolute(currentPath);
 
-const pageTitle = title
-  ? `${title} | Bharsha`
-  : isEn
-    ? 'Bharsha Scheme 2027 | Eligibility, Benefits & Updates'
-    : 'ভরসা প্রকল্প ২০২৭: যোগ্যতা, টাকা ও আবেদন | Bharsha';
+// Remove any brand suffix the page may already have so it is never duplicated.
+const cleanTitle = title?.replace(/\s*\|\s*(?:Bharsha|ভরসা)\s*$/i, '').trim();
+const defaultTitle = isEn
+  ? 'Bharsha Scheme 2027: Eligibility, Benefits & Updates'
+  : 'ভরসা প্রকল্প ২০২৭: যোগ্যতা, সুবিধা ও আপডেট';
+const pageTitle = `${cleanTitle || defaultTitle} | Bharsha`;
 
 // Generate the Nav Menu
 const nav = pages.map((p) => ({
@@ -81,6 +85,29 @@ const adsLabel = isEn ? 'Sponsored' : 'বিজ্ঞাপন';
 const portalLabel = isEn ? 'Apply Online' : 'সরকারি পোর্টালে যান';
 
 const ogImage: string | undefined = image ?? (site as { ogImage?: string }).ogImage;
+const ogImageUrl = ogImage ? absolute(ogImage) : undefined;
+
+// Breadcrumb structured data for every indexable, non-home page.
+const breadcrumb = currentPath !== '/' && currentPath !== '/en/' && !noindex
+  ? {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: isEn ? 'Home' : 'হোম',
+          item: absolute(isEn ? '/en/' : '/'),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: cleanTitle || defaultTitle,
+          item: canonical,
+        },
+      ],
+    }
+  : null;
 
 // JSON-LD Schema
 const schema = {
@@ -105,7 +132,9 @@ const schema = {
       url: canonical,
       inLanguage: isEn ? 'en-IN' : 'bn-IN',
       isPartOf: { '@id': `${site.url}#website` },
+      ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
     },
+    ...(breadcrumb ? [breadcrumb] : []),
   ],
 };
 
@@ -125,10 +154,12 @@ const safeJson = (data: unknown) =>
     
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Bharsha Information Guide" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />
-    <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />
-    <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />
+    {!noindex && <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />}
+    {!noindex && <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
 
     <!-- Social Media Meta -->
@@ -139,13 +170,18 @@ const safeJson = (data: unknown) =>
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={absolute(ogImage)} />}
-    {ogImage && <meta property="og:image:alt" content={pageTitle} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:secure_url" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:type" content="image/png" />}
+    {ogImageUrl && <meta property="og:image:width" content="1200" />}
+    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    {ogImageUrl && <meta property="og:image:alt" content={pageTitle} />}
 
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={absolute(ogImage)} />}
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:image:alt" content={pageTitle} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={safeJson(schema)} />
@@ -189,8 +225,19 @@ const safeJson = (data: unknown) =>
       <!-- 2. Dark Brown Main Navigation Bar -->
       <div class="main-nav-bar">
         <div class="container nav-wrap">
-          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-            {isEn ? 'Menu' : 'মেনু'}
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label={isEn ? 'Open navigation menu' : 'নেভিগেশন মেনু খুলুন'}
+            data-label-open={isEn ? 'Open navigation menu' : 'নেভিগেশন মেনু খুলুন'}
+            data-label-close={isEn ? 'Close navigation menu' : 'নেভিগেশন মেনু বন্ধ করুন'}
+          >
+            <span class="menu-toggle-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="menu-toggle-label">{isEn ? 'Menu' : 'মেনু'}</span>
           </button>
 
           <nav id="site-nav" class="site-nav" aria-label={navLabel}>
@@ -228,6 +275,8 @@ const safeJson = (data: unknown) =>
         <div>
           <strong>{isEn ? 'Explore' : 'আরও জানুন'}</strong>
           {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href={isEn ? '/en/important-rules/' : '/important-rules/'}>{isEn ? 'Important rules' : 'গুরুত্বপূর্ণ নিয়ম'}</a>
+          <a href={isEn ? '/en/latest-updates/' : '/latest-updates/'}>{isEn ? 'Latest updates' : 'সর্বশেষ আপডেট'}</a>
           <a href={isEn ? '/en/disclaimer/' : '/disclaimer/'}>{isEn ? 'Disclaimer' : 'দাবিত্যাগ'}</a>
           <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy policy' : 'গোপনীয়তা নীতি'}</a>
         </div>
@@ -243,21 +292,21 @@ const safeJson = (data: unknown) =>
       </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/919999999999" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      {isEn ? 'Get Updates' : 'আপডেট পান'}
-    </a>
+    
 
     <!-- SCRIPTS (Mobile Menu + Sticky Header) -->
     <script>
       const headerEl = document.querySelector('#site-header');
       const toggle = document.querySelector('.menu-toggle');
       const navEl = document.querySelector('#site-nav');
+      const labelOpen = toggle?.getAttribute('data-label-open') || 'Open navigation menu';
+      const labelClose = toggle?.getAttribute('data-label-close') || 'Close navigation menu';
 
       const setMenu = (open) => {
         toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.setAttribute('aria-label', open ? labelClose : labelOpen);
         navEl?.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
       };
 
       toggle?.addEventListener('click', (event) => {
@@ -281,6 +330,12 @@ const safeJson = (data: unknown) =>
           setMenu(false);
           toggle.focus();
         }
+      });
+
+      // Reset the mobile menu when the viewport grows back to desktop size.
+      const desktopQuery = window.matchMedia('(min-width: 961px)');
+      desktopQuery.addEventListener?.('change', (event) => {
+        if (event.matches) setMenu(false);
       });
 
       const onScroll = () => headerEl?.classList.toggle('is-scrolled', window.scrollY > 8);
