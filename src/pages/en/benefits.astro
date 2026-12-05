@@ -1,23 +1,182 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { benefitsEn } from '../../data';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the BHARSHA Scheme 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The BHARSHA Scheme is a West Bengal Government financial assistance programme for eligible educated unemployed youth. It provides ₹1,500 or ₹2,000 per month, depending on the applicant's category."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can apply for the BHARSHA Scheme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Permanent residents of West Bengal aged 21–45 years on 1 January 2027 who satisfy the education, unemployment, family, social security and electoral roll conditions can apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much money will graduates receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eligible graduates will receive ₹2,000 per month under the published government notification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much money will non-graduates receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eligible non-graduates and undergraduates who have passed Madhyamik or an equivalent examination will receive ₹1,500 per month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum age limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The maximum age is 45 years, calculated as of 1 January 2027. The minimum age is 21 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many years will the assistance continue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eligible beneficiaries can receive financial assistance for a maximum of five years, subject to continued fulfilment of the eligibility conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will graduates receive ₹3,000 per month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The published notification specifies ₹2,000 per month for eligible graduates. Reports of an increase to ₹3,000 have not been included in the official Gazette notification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I check official BHARSHA Scheme updates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visit https://bharsha.wb.gov.in/ for official scheme announcements and contact the Department of Youth Services & Sports for clarification."
+      }
+    }
+  ]
+};
 ---
-<BaseLayout 
-  lang="en" 
-  title="Bharsha Scheme Benefits 2027: ₹1,500–₹2,000 DBT" 
-  description="See how much the West Bengal Bharsha Scheme pays: ₹1,500–₹2,000 per month by qualification, DBT payment process and 5-year duration rules."
+<BaseLayout
+  lang="en"
+  title="BHARSHA Scheme 2027: ₹1,500–₹2,000 Monthly Assistance, Eligibility, Age Limit & Apply Online"
+  description="BHARSHA Scheme 2027 West Bengal: check ₹1,500–₹2,000 monthly assistance, eligibility, age limit 21–45, DBT payment rules, documents, application process and official website."
 >
-  <p class="breadcrumb"><a href="/en/">Home</a> / Benefits</p>
-  
-  <h1 class="page-title">Bharsha Scheme Benefits & Monthly Assistance</h1>
-  
+  <p class="breadcrumb"><a href="/en/">Home</a> / BHARSHA Scheme 2027</p>
+
+  <h1 class="page-title">West Bengal BHARSHA Scheme 2027: ₹1,500–₹2,000 Monthly Assistance, Eligibility, Age Limit &amp; Apply Online</h1>
+
   <p class="lead">
-    The Bharsha Scheme provides direct monthly financial assistance to educated unemployed youth in West Bengal. The exact amount you receive depends on your highest educational qualification or training category.
+    The West Bengal Government has introduced the <strong>BHARSHA Scheme 2027</strong> to provide monthly financial assistance to educated unemployed youth across the state. The scheme will come into effect on <strong>1 January 2027</strong> and is intended to support eligible young people while they look for employment.
   </p>
 
-  <!-- Amount Grid -->
+  <p>
+    Under the scheme, eligible non-graduates and undergraduates who have passed Madhyamik or an equivalent examination will receive <strong>₹1,500 per month</strong>. Eligible graduates and young people pursuing or having completed a vocational certificate course at a Government Industrial Training Institute (ITI) will receive <strong>₹2,000 per month</strong>.
+  </p>
+
+  <p>
+    The scheme has an age limit of <strong>21 to 45 years</strong>, and beneficiaries can receive financial assistance for up to <strong>five years</strong>, subject to the eligibility conditions. The Department of Youth Services &amp; Sports, Government of West Bengal, published the official notification on <strong>25 November 2026</strong>.
+  </p>
+
+  <div class="callout">
+    <strong>Quick answer</strong>
+    <p>
+      BHARSHA Scheme 2027 provides ₹1,500 per month to eligible Madhyamik-passed non-graduate/undergraduate applicants and ₹2,000 per month to eligible graduates and Government ITI trainees. The scheme starts on 1 January 2027, the age limit is 21–45 years as on 1 January 2027, and benefits can continue for up to five years through DBT.
+    </p>
+  </div>
+
   <section class="section">
-    <h2>Monthly stipend amounts</h2>
+    <h2>BHARSHA Scheme 2027 overview</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Scheme detail</th>
+          <th>Information</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Scheme name</td>
+          <td>BHARSHA Scheme (ভরসা প্রকল্প)</td>
+        </tr>
+        <tr>
+          <td>State</td>
+          <td>West Bengal</td>
+        </tr>
+        <tr>
+          <td>Implementing department</td>
+          <td>Department of Youth Services &amp; Sports</td>
+        </tr>
+        <tr>
+          <td>Beneficiaries</td>
+          <td>Educated unemployed youth</td>
+        </tr>
+        <tr>
+          <td>Age limit</td>
+          <td>21–45 years</td>
+        </tr>
+        <tr>
+          <td>Monthly assistance</td>
+          <td>₹1,500–₹2,000</td>
+        </tr>
+        <tr>
+          <td>Scheme start date</td>
+          <td>1 January 2027</td>
+        </tr>
+        <tr>
+          <td>Maximum benefit period</td>
+          <td>5 years</td>
+        </tr>
+        <tr>
+          <td>Payment method</td>
+          <td>Direct Bank Transfer (DBT)</td>
+        </tr>
+        <tr>
+          <td>Bank account requirement</td>
+          <td>Aadhaar-seeded account in the beneficiary’s sole name</td>
+        </tr>
+        <tr>
+          <td>Maximum beneficiaries per family</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Official website</td>
+          <td><a href="https://bharsha.wb.gov.in/" rel="nofollow noopener">https://bharsha.wb.gov.in/</a></td>
+        </tr>
+        <tr>
+          <td>Notification number</td>
+          <td>1277/DYS/1S-03/2026</td>
+        </tr>
+        <tr>
+          <td>Notification date</td>
+          <td>25 November 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>BHARSHA Scheme monthly assistance amounts</h2>
+    <p>
+      The monthly financial assistance depends on the applicant’s educational qualification and eligibility category. The official notification specifies the following amounts:
+    </p>
+
     <div class="amount-grid">
       {benefitsEn.map((item) => (
         <article class="amount-card">
@@ -28,60 +187,466 @@ import { benefitsEn } from '../../data';
         </article>
       ))}
     </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Beneficiary category</th>
+          <th>Educational qualification</th>
+          <th>Monthly assistance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Non-graduates</td>
+          <td>Madhyamik or equivalent passed</td>
+          <td>₹1,500</td>
+        </tr>
+        <tr>
+          <td>Undergraduates</td>
+          <td>Madhyamik or equivalent passed</td>
+          <td>₹1,500</td>
+        </tr>
+        <tr>
+          <td>Graduates</td>
+          <td>Graduation completed</td>
+          <td>₹2,000</td>
+        </tr>
+        <tr>
+          <td>Government ITI trainees</td>
+          <td>Pursuing or completed a vocational certificate course</td>
+          <td>₹2,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      The amount will be transferred directly to the beneficiary’s Aadhaar-seeded bank account held solely in their name.
+    </p>
+
+    <p>
+      <strong>Important:</strong> Some media reports have mentioned that the monthly assistance may increase from April 2028, with graduates receiving ₹3,000 and non-graduates receiving ₹2,000. However, these revised amounts are not included in the published Gazette notification. The currently notified amounts are <strong>₹1,500 and ₹2,000</strong>.
+    </p>
   </section>
 
-  <!-- Payment Method Article -->
   <section class="section">
-    <h2>How is the financial assistance paid?</h2>
+    <h2>Who is eligible for the West Bengal BHARSHA Scheme?</h2>
     <p>
-      The government uses the <strong>Direct Benefit Transfer (DBT)</strong> system to deposit the money directly into the beneficiary's bank account. This ensures transparency and prevents delays or middlemen.
+      Applicants must satisfy the eligibility conditions specified in the government notification to receive financial assistance. The main eligibility requirements are:
     </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Eligibility condition</th>
+          <th>Requirement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Permanent resident</td>
+          <td>The applicant must be a permanent resident of West Bengal.</td>
+        </tr>
+        <tr>
+          <td>Age limit</td>
+          <td>The applicant must be between 21 and 45 years old as of 1 January 2027.</td>
+        </tr>
+        <tr>
+          <td>Educational qualification</td>
+          <td>Non-graduate applicants must have passed Madhyamik or an equivalent examination. Graduate applicants must have completed graduation.</td>
+        </tr>
+        <tr>
+          <td>Employment status</td>
+          <td>Applicants must not be employed in government or private-sector jobs and must not be self-employed.</td>
+        </tr>
+        <tr>
+          <td>Family limit</td>
+          <td>Not more than two applicants from the same family can receive benefits.</td>
+        </tr>
+        <tr>
+          <td>Other government benefits</td>
+          <td>Applicants covered under the Annapurna Yojana or another West Bengal Government social security scheme are not eligible. However, people receiving disability pensions, including the Manabik pension, can apply.</td>
+        </tr>
+        <tr>
+          <td>Electoral roll requirement</td>
+          <td>The applicant’s name must appear in the final electoral roll published after SIR 2026. Applicants whose cases are pending before the SIR Appellate Tribunal or whose Citizenship Amendment Act applications are pending are also covered under the notification.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Applicants must satisfy the applicable conditions before receiving assistance. Final eligibility will be determined through the government’s verification process.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>BHARSHA Scheme age limit 2027</h2>
+    <p>
+      The minimum age for the BHARSHA Scheme is 21 years, and the maximum age is 45 years. Your age will be calculated on <strong>1 January 2027</strong>, not on the date you submit your application.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Age requirement</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Minimum age</td>
+          <td>21 years</td>
+        </tr>
+        <tr>
+          <td>Maximum age</td>
+          <td>45 years</td>
+        </tr>
+        <tr>
+          <td>Age calculation date</td>
+          <td>1 January 2027</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      For example, applicants who are 21 to 45 years old on the specified date satisfy the age requirement, subject to the other eligibility conditions.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>When will the BHARSHA Scheme start?</h2>
+    <p>
+      According to the official government notification, the BHARSHA Scheme will be implemented throughout West Bengal from <strong>1 January 2027</strong>.
+    </p>
+    <p>
+      However, the scheme’s implementation date should not be confused with the application opening date. The notification does not specify when public applications will open or when the first instalment will be credited. Some media reports have mentioned February 2027 for the first payment, but an exact payment date has not been confirmed in the Gazette.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>How will beneficiaries receive the money?</h2>
+    <p>
+      The West Bengal Government will provide financial assistance through <strong>Direct Benefit Transfer (DBT)</strong>. The applicant must have an active bank account, an Aadhaar-seeded bank account, and a bank account held solely in the applicant’s name. Joint bank accounts do not satisfy the notification’s sole-account-holder requirement.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Payment requirement</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Payment system</td>
+          <td>Direct Benefit Transfer (DBT)</td>
+        </tr>
+        <tr>
+          <td>Bank account status</td>
+          <td>Active bank account required</td>
+        </tr>
+        <tr>
+          <td>Aadhaar seeding</td>
+          <td>Bank account must be Aadhaar-seeded</td>
+        </tr>
+        <tr>
+          <td>Account holder</td>
+          <td>Account must be held solely in the applicant’s name</td>
+        </tr>
+        <tr>
+          <td>Payment frequency</td>
+          <td>Monthly or at regular intervals; exact schedule not yet specified in the notification</td>
+        </tr>
+        <tr>
+          <td>Maximum duration</td>
+          <td>Up to 5 years, subject to eligibility conditions</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Documents required for the BHARSHA Scheme</h2>
+    <p>
+      The official Gazette notification does not provide a final list of mandatory documents. However, applicants can prepare the following records in advance:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Purpose / notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Aadhaar Card</td>
+          <td>Identity and Aadhaar seeding</td>
+        </tr>
+        <tr>
+          <td>Madhyamik Admit Card or age proof</td>
+          <td>Age verification</td>
+        </tr>
+        <tr>
+          <td>Madhyamik marksheet and certificate</td>
+          <td>Educational qualification</td>
+        </tr>
+        <tr>
+          <td>Graduation certificate</td>
+          <td>If applicable</td>
+        </tr>
+        <tr>
+          <td>Government ITI course certificate or enrolment proof</td>
+          <td>If applicable</td>
+        </tr>
+        <tr>
+          <td>Voter ID or relevant electoral roll details</td>
+          <td>Electoral roll verification</td>
+        </tr>
+        <tr>
+          <td>Bank passbook showing the applicant’s sole account</td>
+          <td>DBT and account verification</td>
+        </tr>
+        <tr>
+          <td>Recent passport-size photograph</td>
+          <td>Application record</td>
+        </tr>
+        <tr>
+          <td>Active mobile number</td>
+          <td>Communication and verification</td>
+        </tr>
+        <tr>
+          <td>Previous Yuva Sathi application acknowledgement</td>
+          <td>If applicable</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>Note:</strong> This is a preparation checklist, not an officially confirmed mandatory document list. Wait for the department’s application instructions before submitting documents. Additional documents may be requested during verification.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>How to apply for the West Bengal BHARSHA Scheme 2027?</h2>
+    <p>
+      The government has not specified a complete public application procedure or application opening date in the Gazette notification. The notification states that applications received through the <strong>Apnar Sarkar Apnar Pashe</strong> public grievance redressal system will be examined by the Department of Youth Services &amp; Sports. Verified information will subsequently be integrated into the BHARSHA database.
+    </p>
+
+    <ol class="steps-list">
+      <li><strong>Step 1:</strong> Visit the official BHARSHA website: <a href="https://bharsha.wb.gov.in/" rel="nofollow noopener">https://bharsha.wb.gov.in/</a></li>
+      <li><strong>Step 2:</strong> Check the latest government announcements regarding registration and application dates.</li>
+      <li><strong>Step 3:</strong> Read the eligibility conditions carefully and confirm that you satisfy them.</li>
+      <li><strong>Step 4:</strong> Keep your Aadhaar Card, educational certificates, electoral roll details and bank account information ready.</li>
+      <li><strong>Step 5:</strong> Contact your local government receiving centre or district administration office to confirm the application procedure.</li>
+      <li><strong>Step 6:</strong> Follow the application instructions officially announced by the Department of Youth Services &amp; Sports.</li>
+      <li><strong>Step 7:</strong> Submit the required information and documents through the officially designated application channel.</li>
+      <li><strong>Step 8:</strong> Keep your application acknowledgement or reference number for future communication.</li>
+      <li><strong>Step 9:</strong> Cooperate with officials if field verification or additional documents are required.</li>
+    </ol>
+
+    <p>
+      Submitting an application does not guarantee approval. The government will verify the applicant’s information before recommending eligible beneficiaries.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>BHARSHA Scheme official website and contact details</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Contact detail</th>
+          <th>Information</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Official website</td>
+          <td><a href="https://bharsha.wb.gov.in/" rel="nofollow noopener">https://bharsha.wb.gov.in/</a></td>
+        </tr>
+        <tr>
+          <td>Department</td>
+          <td>Department of Youth Services &amp; Sports, Government of West Bengal</td>
+        </tr>
+        <tr>
+          <td>Helpline number</td>
+          <td>6292248888</td>
+        </tr>
+        <tr>
+          <td>Email address</td>
+          <td>bharsha.yss@gmail.com</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      These contact details are provided for complaints and grievances. They should not be treated as confirmation that applications are currently open. As of 5 December 2026, a confirmed public application opening date has not been specified in the Gazette notification.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>BHARSHA Scheme online apply status</h2>
+    <p>
+      The Gazette notification does not specify an online registration date, applicant login facility or application status-check procedure. Applicants should wait for official instructions rather than relying on unofficial websites claiming to provide immediate registration or guaranteed approval.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>BHARSHA, Bharosa, Bhorosha and Bhorsha: spelling variations</h2>
+    <p>
+      Many people search for the scheme using different spellings. These are commonly used spelling variations and search terms associated with the same West Bengal financial assistance programme.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Common search term</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BHARSHA Scheme</td>
+          <td>Official name used in the Kolkata Gazette notification</td>
+        </tr>
+        <tr>
+          <td>Bharosa Scheme</td>
+          <td>Common spelling variation</td>
+        </tr>
+        <tr>
+          <td>Bhorosha Scheme</td>
+          <td>Common spelling variation</td>
+        </tr>
+        <tr>
+          <td>Bhorsha Karmasuchi</td>
+          <td>Common search variation</td>
+        </tr>
+        <tr>
+          <td>Bharsa Scheme</td>
+          <td>Common spelling variation</td>
+        </tr>
+        <tr>
+          <td>ভরসা প্রকল্প</td>
+          <td>Bengali name/search term</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      However, the official name used in the Kolkata Gazette notification is <strong>BHARSHA</strong>. Applicants should use the official name and government portal when searching for authentic information.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Important things to know before applying</h2>
     <ul class="checklist">
-      <li><strong>Direct Bank Transfer:</strong> Funds are sent straight to your bank.</li>
-      <li><strong>Aadhaar Seeding:</strong> Your bank account must be linked (seeded) with your Aadhaar card.</li>
-      <li><strong>Sole Account Holder:</strong> The account must be held exclusively in the applicant's name. Joint accounts are generally not accepted.</li>
+      <li>The scheme becomes effective on 1 January 2027.</li>
+      <li>The notified monthly assistance is ₹1,500 or ₹2,000, depending on eligibility.</li>
+      <li>The age requirement is 21–45 years on 1 January 2027.</li>
+      <li>A maximum of two applicants from one family can receive assistance.</li>
+      <li>The benefit can continue for up to five years, subject to eligibility.</li>
+      <li>The bank account must be Aadhaar-seeded and held solely by the beneficiary.</li>
+      <li>Field verification will be conducted.</li>
+      <li>The Gazette does not specify an application opening date or last date.</li>
+      <li>The Gazette does not prescribe a final document checklist.</li>
+      <li>Do not pay agents or share OTPs in exchange for promised registration or approval.</li>
     </ul>
   </section>
 
-  <!-- Duration Article -->
   <section class="section">
-    <h2>How long can you receive the benefits?</h2>
+    <h2>Frequently asked questions (FAQs)</h2>
+
+    <h3>1. What is the BHARSHA Scheme 2027?</h3>
     <p>
-      According to the scheme guidelines, eligible applicants can receive the monthly financial support for a <strong>maximum duration of up to 5 years</strong>. 
+      The BHARSHA Scheme is a West Bengal Government financial assistance programme for eligible educated unemployed youth. It provides ₹1,500 or ₹2,000 per month, depending on the applicant’s category.
     </p>
+
+    <h3>2. Who can apply for the BHARSHA Scheme?</h3>
     <p>
-      To continue receiving the benefits, you must continue to meet the eligibility conditions. If you find permanent employment or your income exceeds the prescribed limits, the benefits will likely be discontinued.
+      Permanent residents of West Bengal aged 21–45 years on 1 January 2027 who satisfy the education, unemployment, family, social security and electoral roll conditions can apply.
+    </p>
+
+    <h3>3. How much money will graduates receive?</h3>
+    <p>
+      Eligible graduates will receive ₹2,000 per month under the published government notification.
+    </p>
+
+    <h3>4. How much money will non-graduates receive?</h3>
+    <p>
+      Eligible non-graduates and undergraduates who have passed Madhyamik or an equivalent examination will receive ₹1,500 per month.
+    </p>
+
+    <h3>5. Can Government ITI students apply?</h3>
+    <p>
+      Yes. Eligible young people pursuing or having completed a vocational certificate course at a Government ITI can receive ₹2,000 per month.
+    </p>
+
+    <h3>6. What is the maximum age limit?</h3>
+    <p>
+      The maximum age is 45 years, calculated as of 1 January 2027. The minimum age is 21 years.
+    </p>
+
+    <h3>7. How many years will the assistance continue?</h3>
+    <p>
+      Eligible beneficiaries can receive financial assistance for a maximum of five years, subject to continued fulfilment of the eligibility conditions.
+    </p>
+
+    <h3>8. Is the BHARSHA Scheme application form available?</h3>
+    <p>
+      The Gazette notification does not specify a public application opening date. Applicants should check the official portal for the latest announcements.
+    </p>
+
+    <h3>9. Can two members of the same family apply?</h3>
+    <p>
+      Yes. However, not more than two applicants from the same family can receive the benefit.
+    </p>
+
+    <h3>10. Can employed people apply?</h3>
+    <p>
+      No. Applicants employed in government or private-sector jobs, as well as self-employed people, are not eligible under the notified conditions.
+    </p>
+
+    <h3>11. Can Manabik pension beneficiaries apply?</h3>
+    <p>
+      Yes. The notification specifically allows people receiving disability pensions, including the Manabik pension, to receive BHARSHA assistance if they satisfy the other eligibility conditions.
+    </p>
+
+    <h3>12. Is there an income limit for the BHARSHA Scheme?</h3>
+    <p>
+      The published Gazette notification does not specify an annual family income limit.
+    </p>
+
+    <h3>13. Will graduates receive ₹3,000 per month?</h3>
+    <p>
+      The published notification specifies ₹2,000 per month for eligible graduates. Reports of an increase to ₹3,000 have not been included in the official notification.
+    </p>
+
+    <h3>14. Where can I check the official BHARSHA Scheme updates?</h3>
+    <p>
+      Visit <a href="https://bharsha.wb.gov.in/" rel="nofollow noopener">https://bharsha.wb.gov.in/</a> for official scheme announcements and contact the Department of Youth Services &amp; Sports for clarification.
     </p>
   </section>
 
-  <!-- Internal Linking / Next Steps -->
   <section class="section">
-    <h2>Next steps</h2>
-    <p>Now that you know the benefits, find out if you qualify and how to apply:</p>
-    <div class="guides-grid">
-      <a href="/en/eligibility/" class="guide-card">
-        <span class="guide-icon">✅</span>
-        <div>
-          <h3>Check Eligibility</h3>
-          <p>Verify age limits, education, and family income rules.</p>
-        </div>
-      </a>
-      <a href="/en/how-it-works/" class="guide-card">
-        <span class="guide-icon">📝</span>
-        <div>
-          <h3>How to Apply</h3>
-          <p>Read the step-by-step application process.</p>
-        </div>
-      </a>
-    </div>
+    <h2>Conclusion</h2>
+    <p>
+      The West Bengal BHARSHA Scheme 2027 is intended to provide financial support to educated unemployed youth while they search for employment opportunities. Eligible non-graduates and undergraduates will receive ₹1,500 per month, while graduates and eligible Government ITI vocational course students or holders will receive ₹2,000 per month.
+    </p>
+    <p>
+      The scheme will become effective on 1 January 2027 and offers assistance for up to five years, subject to the prescribed conditions. Applicants should carefully check the eligibility requirements and follow official government announcements regarding the application process.
+    </p>
+    <p>
+      <strong>Official website:</strong> <a href="https://bharsha.wb.gov.in/" rel="nofollow noopener">https://bharsha.wb.gov.in/</a><br />
+      <strong>Official notification:</strong> Kolkata Gazette, Notification No. 1277/DYS/1S-03/2026, dated 25 November 2026.
+    </p>
   </section>
 
-  <!-- Disclaimer Callout -->
   <div class="callout">
     <strong>Important verification notice</strong>
     <p>
-      The amounts shown above are based on the official state gazette notification. However, scheme rules and amounts are subject to change. Always verify the latest payment schedules, amendments, and exclusions on the official government portal before applying.
+      The amounts, eligibility rules and application process shown above are based on the published Gazette notification and scheme reporting. Future rates, payment schedules, document requirements and exclusions are subject to change. Always verify the latest payment schedules, amendments and exclusions on the official government portal before applying.
     </p>
   </div>
 
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>
