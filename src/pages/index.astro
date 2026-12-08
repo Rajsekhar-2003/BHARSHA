@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 
 const pageTitle =
-  'ভরসা প্রকল্প ২০২৭: যোগ্যতা, মাসিক ভাতা ও আবেদন';
+  'ভরসা প্রকল্প ২০২৭(যুব শক্তি): যোগ্যতা, মাসিক ভাতা ও আবেদন';
 
 const pageDescription =
   'ভরসা প্রকল্প ২০২৭ সম্পর্কে জানুন — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, প্রয়োজনীয় নথি ও আবেদন পদ্ধতি।';
@@ -112,8 +112,23 @@ const faqs = [
 const jsonLdService = {
   '@context': 'https://schema.org',
   '@type': 'GovernmentService',
+  '@id': `${site.url}#scheme`,
   name: 'ভরসা প্রকল্প (Bharsha Scheme)',
-  alternateName: ['Bharsha', 'West Bengal Youth Scheme', 'পশ্চিমবঙ্গ যুব প্রকল্প'],
+  alternateName: [
+    'ভরসা',
+    'BHARSHA',
+    'Bharsha',
+    'Bhorsha',
+    'Vorsa',
+    'Varsha',
+    'Yuvashakti',
+    'Yuva Shakti',
+    'Yuvashakti Scheme',
+    'Yuva Shakti Scheme',
+    'ভরসা - যুব শক্তি',
+    'West Bengal Youth Scheme',
+    'পশ্চিমবঙ্গ যুব প্রকল্প',
+  ],
   description: pageDescription,
   serviceType: 'Financial Assistance',
   areaServed: {
@@ -153,16 +168,20 @@ const jsonLdFAQ = {
 
   <!-- HERO -->
   <section class="hero">
-    <span class="eyebrow">পশ্চিমবঙ্গ যুব প্রকল্প · ভরসা</span>
+    <span class="eyebrow">পশ্চিমবঙ্গ যুব প্রকল্প · ভরসা · যুবশক্তি</span>
 
     <h1>
       পশ্চিমবঙ্গ ভরসা প্রকল্প ২০২৭
-      <span class="highlight">| ভরসা</span>
+      <span class="highlight">| ভরসা (Yuvashakti)</span>
     </h1>
 
     <p>
       পশ্চিমবঙ্গের শিক্ষিত অথচ কর্মহীন ২১ থেকে ৪৫ বছর বয়সী যোগ্য যুবক-যুবতীদের জন্য
       মাসিক <strong>₹১,৫০০ থেকে ₹২,০০০</strong> আর্থিক সহায়তা।
+    </p>
+
+    <p>
+      অনেকেই একে <strong>ভরসা</strong>, <strong>Yuvashakti / Yuva Shakti</strong>, <strong>Bharsha</strong> বা <strong>Bhorsha</strong> নামেও খোঁজেন। এই গাইডে পাবেন যোগ্যতা, সুবিধা, নথি ও আবেদনের তথ্য।
     </p>
 
     <p>

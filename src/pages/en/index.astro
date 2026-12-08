@@ -6,7 +6,7 @@ import { site, benefitsEn, eligibilityEn } from '../../data';
 // SEO: PAGE TITLE, DESCRIPTION, KEYWORDS
 // -------------------------------------------------------------------
 const pageTitle =
-  'Bharsha Scheme 2027: Eligibility, Benefits & Apply';
+  'Bharsha Scheme 2027(যুব শক্তি): Eligibility, Benefits & Apply';
 const pageDescription =
   'Bharsha Scheme (West Bengal Youth Scheme) 2027: ₹1,500–₹2,000 monthly DBT, age 21–45, eligibility, documents and application steps.';
 
@@ -122,8 +122,21 @@ const faqs = [
 const jsonLdService = {
   '@context': 'https://schema.org',
   '@type': 'GovernmentService',
+  '@id': `${site.url}#scheme`,
   name: 'Bharsha Scheme (West Bengal Youth Scheme)',
-  alternateName: ['ভরসা', 'BHARSHA'],
+  alternateName: [
+    'ভরসা',
+    'BHARSHA',
+    'Bharsha',
+    'Bhorsha',
+    'Vorsa',
+    'Varsha',
+    'Yuvashakti',
+    'Yuva Shakti',
+    'Yuvashakti Scheme',
+    'Yuva Shakti Scheme',
+    'ভরসা - যুব শক্তি',
+  ],
   description:
     'Assured monthly financial assistance of ₹1,500–₹2,000 for educated unemployed youth of West Bengal aged 21–45.',
   serviceType: 'Financial Assistance',
@@ -186,11 +199,14 @@ const jsonLdFAQ = {
        HERO SECTION
        ============================================================ -->
   <section class="hero">
-    <span class="eyebrow">West Bengal Youth Scheme · ভরসা</span>
-    <h1>West Bengal Bharsha Scheme 2027 <span class="highlight">| ভরসা</span></h1>
+    <span class="eyebrow">West Bengal Youth Scheme · ভরসা · Yuvashakti</span>
+    <h1>West Bengal Bharsha Scheme 2027 <span class="highlight">| ভরসা (Yuvashakti)</span></h1>
     <p>
       Assured monthly financial assistance of <strong>₹1,500 to ₹2,000</strong> for educated but
       unemployed youth of West Bengal, aged <strong>21 to 45 years</strong> as on 1 January 2027.
+    </p>
+    <p>
+      Also searched as <strong>Bharsha</strong>, <strong>Bhorsha</strong>, <strong>Vorsa</strong>, or <strong>Yuvashakti (Yuva Shakti) Scheme</strong> — this guide explains eligibility, benefits, documents, and how to apply.
     </p>
     <p>
       A fixed amount every month, sent straight to your own Aadhaar-seeded bank account — support

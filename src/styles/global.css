@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+/* Fonts are loaded from the layout head with preconnect + display=swap for faster rendering. */
 
 :root {
   font-family: "Noto Sans Bengali", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -34,7 +34,7 @@ a:hover { color: var(--deep); }
 .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--orange); }
-.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; background: var(--orange); color: #fff; font-weight: 900; font-size: 1.5rem; box-shadow: 0 6px 16px rgba(217, 83, 0, .22); transition: transform .18s ease; }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; background: var(--orange); color: #fff; font-weight: 800; font-size: 1.5rem; box-shadow: 0 6px 16px rgba(217, 83, 0, .22); transition: transform .18s ease; }
 .brand:hover .brand-mark { transform: rotate(-4deg) scale(1.04); }
 .brand strong, .brand small { display: block; line-height: 1.25; }
 .brand strong { letter-spacing: .12em; font-size: 1.05rem; color: var(--orange); }
@@ -118,6 +118,10 @@ body.menu-open .floating-whatsapp { display: none; }
 
 /* --- Other Sections & Cards --- */
 .disclaimer-strip { padding: 14px 17px; border-radius: 12px; background: #FFF3D4; border: 1px solid #F5D78E; color: var(--deep); font-size: .88rem; margin: 20px 0; }
+
+/* Performance: defer rendering work for below-the-fold content */
+.section, .guides-grid, .site-footer, .sidebar { content-visibility: auto; contain-intrinsic-size: 1px 500px; }
+.hero, .site-header { content-visibility: visible; }
 .section { margin: 34px 0; }
 .section h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; color: var(--deep); letter-spacing: -.035em; margin: 0 0 12px; }
 .section h3 { color: var(--deep); margin: 0 0 7px; }
@@ -133,11 +137,11 @@ body.menu-open .floating-whatsapp { display: none; }
 
 .amount-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .amount-card { background: var(--cream); }
-.amount { display: block; font-size: 2rem; font-weight: 900; color: var(--orange); margin: 8px 0; }
+.amount { display: block; font-size: 2rem; font-weight: 800; color: var(--orange); margin: 8px 0; }
 
 .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; counter-reset: steps; }
 .step-card { counter-increment: steps; }
-.step-card:before { content: counter(steps); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--deep); font-weight: 900; margin-bottom: 12px; }
+.step-card:before { content: counter(steps); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--deep); font-weight: 800; margin-bottom: 12px; }
 
 .callout { padding: 18px 20px; background: #FFF8F3; border-left: 4px solid var(--orange); border-radius: 0 12px 12px 0; margin: 22px 0; }
 .callout strong { display: block; color: var(--deep); margin-bottom: 4px; }
@@ -162,7 +166,7 @@ body.menu-open .floating-whatsapp { display: none; }
 
 /* --- Status Page & Badges --- */
 .faq-item { margin: 12px 0; }
-.faq-item summary { cursor: pointer; font-weight: 750; color: var(--deep); }
+.faq-item summary { cursor: pointer; font-weight: 700; color: var(--deep); }
 .faq-item p { margin-bottom: 0; padding: 8px 0 0; }
 .contact-list { display: grid; gap: 10px; }
 .contact-list a { font-weight: 700; }
@@ -205,7 +209,7 @@ body.menu-open .floating-whatsapp { display: none; }
 .ad-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(138, 43, 0, 0.1); border-color: var(--orange); }
 .ad-pdf { background: linear-gradient(180deg, #FFF8F3, #ffffff); }
 .ad-ome { background: linear-gradient(180deg, #F0F7FF, #ffffff); }
-.ad-icon { display: grid; place-items: center; height: 42px; min-width: 42px; padding: 0 10px; width: max-content; border-radius: 10px; background: var(--orange); color: white; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.05em; margin-bottom: 4px; }
+.ad-icon { display: grid; place-items: center; height: 42px; min-width: 42px; padding: 0 10px; width: max-content; border-radius: 10px; background: var(--orange); color: white; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 4px; }
 .ad-ome .ad-icon { background: #2365ce; }
 .ad-kicker { font-size: 0.65rem; letter-spacing: 0.08em; font-weight: 800; color: var(--muted); text-transform: uppercase; }
 .ad-card strong { font-size: 1.05rem; color: var(--deep); line-height: 1.3; margin-top: 2px; }

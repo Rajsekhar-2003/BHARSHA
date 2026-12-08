@@ -8,6 +8,39 @@ export const site = {
   helpline: '6292248888', email: 'bharsha.yss@gmail.com',
   office: 'N.S. Building (6th floor), 1, K.S. Roy Road, Kolkata 700001'
 };
+export const keywords = {
+  en: [
+    'BHARSHA Scheme 2027',
+    'West Bengal BHARSHA Scheme',
+    'BHARSHA Portal',
+    'Vorsa Scheme',
+    'Varsha Scheme',
+    'Bhorsha Scheme',
+    'Bharsha Scheme',
+    'Yuvashakti Scheme',
+    'Yuva Shakti Scheme',
+    'BHARSHA Scheme eligibility',
+    'BHARSHA Scheme age limit',
+    'BHARSHA Scheme online apply',
+    'BHARSHA Scheme benefits',
+    'BHARSHA Scheme amount',
+    'BHARSHA Scheme documents required',
+    'BHARSHA Scheme application status',
+    'Graduation amount 2000',
+    'Madhyamik pass amount 1500',
+  ],
+  bn: [
+    'ভরসা প্রকল্প ২০২৭',
+    'ভরসা - যুব শক্তি',
+    'যুব শক্তি',
+    'পশ্চিমবঙ্গ ভরসা প্রকল্প',
+    'ভরসা প্রকল্পের যোগ্যতা',
+    'ভরসা (Yuvashakti)প্রকল্পের সুবিধা',
+    'ভরসা (Yuvashakti)প্রকল্পে আবেদন',
+    'ভরসা প্রকল্পের স্ট্যাটাস',
+    'ভরসা প্রকল্পের নথি',
+  ],
+};
 export const eligibility = [
  ['পশ্চিমবঙ্গের স্থায়ী বাসিন্দা','আপনাকে পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে।'],
  ['বয়স ২১ থেকে ৪৫ বছর','১ জানুয়ারি ২০২৭ অনুযায়ী বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।'],
