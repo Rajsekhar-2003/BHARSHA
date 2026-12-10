@@ -1,0 +1,1083 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+
+const pageTitle = 'Yuba Sathi Bharosa Scheme Verification List 2026';
+const pageHeading = 'Yuba Sathi Bharosa Scheme Verification List 2026';
+const pageDescription =
+  'Find the Yuba Sathi Bharosa Scheme verification list, district-wise PDF links, required documents and verification camp details. Verify with official offices.';
+const pageKeywords = [
+  // Primary English keywords
+  'Yuba Sathi Bharosa Scheme verification list',
+  'Bharosa scheme verification list 2026',
+  'Yuvashakti verification list',
+  'Bharosa scheme PDF list',
+  'district wise verification list West Bengal',
+  'Bharsha verification list',
+  'Bharosa scheme verification camp',
+  'verification documents Bharosa scheme',
+  'Yuvashakti beneficiary list PDF',
+
+  // Bengali keywords
+  'যুবশক্তি ভরসা প্রকল্প ভেরিফিকেশন তালিকা',
+  'ভরসা প্রকল্প ভেরিফিকেশন লিস্ট',
+  'যুব শক্তি ভেরিফিকেশন লিস্ট',
+  'ভরসা প্রকল্প PDF তালিকা',
+  'জেলা ভিত্তিক ভেরিফিকেশন তালিকা',
+  'ভরসা প্রকল্প ভেরিফিকেশন নথিপত্র',
+
+  // Roman Bengali and spelling variations
+  'bharsa prakalpa',
+  'jubo shakti',
+  'yuva shakti',
+  'bharosa scheme list',
+  'bharasa scheme',
+  'bhorsa scheme',
+  'bhorsha scheme',
+  'vorsa scheme list',
+  'vorsa scheme',
+  'varsha scheme',
+  'varsha scheme status check',
+  'bharsa',
+  'bharsa wb gov in',
+  'bharsa verification list',
+  'bhasha scheme'
+];
+
+const publishedIso = '2026-12-10T10:00:00+05:30';
+const modifiedIso = '2026-12-10T10:00:00+05:30';
+const publishedDate = '10 December 2026';
+
+const canonicalUrl = `${site.url}/en/bharosa-scheme-verification-list/`;
+const socialImage = `${site.url}${site.ogImage}`;
+
+type PdfLink = { label: string; href: string };
+type District = { name: string; links: PdfLink[]; note: string };
+
+const districts: District[] = [
+  {
+    name: 'Darjeeling',
+    links: [
+      {
+        label: 'Phansidewa beneficiary list',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_DARJEELING_FANSIDEOA.pdf',
+      },
+    ],
+    note: 'For other blocks, contact your local government office.',
+  },
+  { name: 'Kalimpong', links: [], note: 'Contact your local Panchayat or BDO office.' },
+  { name: 'Jalpaiguri', links: [], note: 'Contact your local Panchayat or BDO office.' },
+  {
+    name: 'Cooch Behar',
+    links: [
+      {
+        label: 'Mathabhanga-I, Pachagarh',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_PACHAGARH.pdf',
+      },
+    ],
+    note: 'For other blocks, contact your local government office.',
+  },
+  {
+    name: 'Alipurduar',
+    links: [
+      {
+        label: 'Alipurduar district list',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Md360news-Alipurduar-compressed.pdf',
+      },
+    ],
+    note: 'Check the district and block name before downloading.',
+  },
+  { name: 'Uttar Dinajpur', links: [], note: 'Contact your local Panchayat or BDO office.' },
+  {
+    name: 'Dakshin Dinajpur',
+    links: [
+      {
+        label: 'Balurghat, Danga',
+        href: 'https://drive.google.com/file/d/1F4MgYsrjFPjGaUWWuslkAZQUR52iAbm6/view',
+      },
+    ],
+    note: 'The Google Drive link is hosted by a third party.',
+  },
+  { name: 'Howrah', links: [], note: 'Contact your local Municipality or Ward office.' },
+  { name: 'Hooghly', links: [], note: 'Contact your local Municipality or Panchayat office.' },
+  { name: 'Kolkata', links: [], note: 'Contact your nearest Corporation or Ward office.' },
+  {
+    name: 'Birbhum',
+    links: [
+      {
+        label: 'Nalhati-I, Kaitha-II',
+        href: 'https://files.yubashakti.co.in/pdf/birbhum-yuvasathi-list.pdf',
+      },
+    ],
+    note: 'Confirm that the block name matches your area.',
+  },
+  {
+    name: 'North 24 Parganas',
+    links: [
+      {
+        label: 'Bagda Block, Helencha GP (1,267 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/uttar-24-parganas-list-2.pdf',
+      },
+    ],
+    note: 'Only the listed block and Gram Panchayat are covered.',
+  },
+  {
+    name: 'South 24 Parganas',
+    links: [],
+    note: 'Contact your local Municipality or Panchayat office.',
+  },
+  {
+    name: 'Murshidabad',
+    links: [
+      {
+        label: 'Murshidabad district list',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad.pdf',
+      },
+      {
+        label: 'Murshidabad list 1 (alternative copy)',
+        href: 'https://drive.google.com/file/d/15hfDURvFXj1x_F7YFh5gWvpl2cBR1OLY/view',
+      },
+      {
+        label: 'Farakka',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad-farakka.pdf',
+      },
+      {
+        label: 'Farakka (alternative copy)',
+        href: 'https://drive.google.com/file/d/1zyip9EdShLL0ke44wPfrC0kr6Kdzww1v/view',
+      },
+      {
+        label: 'Bendamga',
+        href: 'https://files.yubashakti.co.in/pdf/bendamga-yuvasathi-list.pdf',
+      },
+      {
+        label: 'Bendamanga (alternative copy)',
+        href: 'https://drive.google.com/file/d/1lldN2gWhUP34fBbxHoRKid86sVeggI6g/view',
+      },
+      {
+        label: 'Suti-I Block, Nurpur (1,952 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad-suti-nurpur-list.pdf',
+      },
+    ],
+    note: 'Seven separate links — check the block name before opening.',
+  },
+  {
+    name: 'Nadia',
+    links: [
+      {
+        label: 'Shantipur',
+        href: 'https://files.yubashakti.co.in/pdf/nadia-shantipur.pdf',
+      },
+      {
+        label: 'Shantipur, Arbandi-I (alternative copy)',
+        href: 'https://drive.google.com/file/d/1Bq-OieUiUuw6X_WVtcVVvwE0ITdbQKFM/view',
+      },
+    ],
+    note: 'Two separate links — check the block and Gram Panchayat name.',
+  },
+  { name: 'Malda', links: [], note: 'Contact your local Panchayat or BDO office.' },
+  {
+    name: 'Paschim Bardhaman',
+    links: [],
+    note: 'Contact your local Municipality or BDO office.',
+  },
+  {
+    name: 'Purba Bardhaman',
+    links: [
+      {
+        label: 'Mandalgram GP',
+        href: 'https://drive.google.com/file/d/1UrWFWiTO1IQQLo-I0JYviRFr-cGXJqhr/view',
+      },
+      {
+        label: 'Purba Bardhaman list 2',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Md360website-compressed.pdf',
+      },
+    ],
+    note: 'Confirm the block and Gram Panchayat before opening.',
+  },
+  {
+    name: 'Paschim Medinipur',
+    links: [
+      {
+        label: 'Makli (1,172 entries) and Garbeta-II',
+        href: 'https://files.yubashakti.co.in/pdf/paschim-medinipur-list.pdf',
+      },
+    ],
+    note: 'Check whether your block or Gram Panchayat is included.',
+  },
+  {
+    name: 'Purba Medinipur',
+    links: [
+      {
+        label: 'Egra-II Block, Basudebpur GP (1,217 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/purba-medinipur-list.pdf',
+      },
+      {
+        label: 'Mahammadpur-II',
+        href: 'https://drive.google.com/file/d/1eKQoN7_bL5_IlZf2r1mS3QXF8xlNInD0/view',
+      },
+    ],
+    note: 'Two separate links — check the block and Gram Panchayat name.',
+  },
+  {
+    name: 'Purulia',
+    links: [
+      {
+        label: 'Manbazar-I Block, Bamnijhira GP (925 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-list-1.pdf',
+      },
+      {
+        label: 'Manbazar-I Block, Chandra-Pairachali GP (1,150 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-list-2.pdf',
+      },
+      {
+        label: 'Purulia district list',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-bharsha.pdf',
+      },
+      {
+        label: 'Purulia additional list (alternative copy)',
+        href: 'https://drive.google.com/file/d/15RINvP6c2LQOLgbiTGy-RF5qNPBKpLDR/view',
+      },
+    ],
+    note: 'Several lists and alternative copies — match your block and GP.',
+  },
+  {
+    name: 'Bankura',
+    links: [
+      {
+        label: 'Bankura-II Block, Purandarpur GP (1,292 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-list-7.pdf',
+      },
+      {
+        label: 'Gopalpur, Moshiara and Baharamuri (combined list)',
+        href: 'https://files.yubashakti.co.in/pdf/bankura.pdf',
+      },
+      {
+        label: 'Gopalpur',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-gopalpur-list.pdf',
+      },
+      {
+        label: 'Moshiara',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-moshiara-list.pdf',
+      },
+      {
+        label: 'Baharamuri',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-baharamuri-list.pdf',
+      },
+      {
+        label: 'Ranga and Maliyan',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-ranga-maliyan-list.pdf',
+      },
+    ],
+    note: 'Six separate links — open the one for your Gram Panchayat.',
+  },
+  {
+    name: 'Jhargram',
+    links: [
+      {
+        label: 'Nayagram Block, Baligeria (963 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-baligeria-list.pdf',
+      },
+      {
+        label: 'Baligeria (alternative copy)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram.pdf',
+      },
+      {
+        label: 'Nayagram Block, Barakhakri (715 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-barakhakri-list.pdf',
+      },
+      {
+        label: 'Binpur-I Block, Sijua (862 entries)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-sijua-list.pdf',
+      },
+    ],
+    note: 'Four separate links — check the block and Gram Panchayat name.',
+  },
+];
+
+const firstPdfLink = districts.find((district) => district.links.length > 0)?.links[0];
+
+const documentGroups = [
+  {
+    title: "Applicant's personal documents",
+    items: [
+      'Aadhaar card',
+      'Voter ID card (EPIC)',
+      'PAN card',
+      'Recent passport-size photographs',
+      'Educational mark sheets and certificates',
+      'Caste certificate, if applicable',
+    ],
+  },
+  {
+    title: "Father's documents",
+    items: ["Father's Aadhaar card", "Father's PAN card", "Father's Voter ID card"],
+  },
+  {
+    title: "Mother's documents",
+    items: ["Mother's Aadhaar card", "Mother's PAN card", "Mother's Voter ID card"],
+  },
+  {
+    title: 'For married applicants',
+    items: ["Husband's or wife's Aadhaar card", "Husband's or wife's PAN card"],
+  },
+  {
+    title: 'Other documents',
+    items: [
+      'Self-declaration form. The original information says this may be provided by the Panchayat or Ward office. Confirm its availability in advance.',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does having my name on the verification list guarantee financial assistance?',
+    a: 'No. The presence of your name on a verification list does not guarantee final approval. The decision depends on eligibility, document verification and the outcome of the official verification process.',
+  },
+  {
+    q: 'Where can I check the verification camp dates?',
+    a: 'Contact your local Gram Panchayat, Municipality, Ward office or the concerned BDO office for information about verification camp dates and locations.',
+  },
+  {
+    q: 'Which documents should I carry for verification?',
+    a: 'The document list on this page is a preparation guide. Confirm the documents required in your particular case through the official guidelines or the verification camp authorities.',
+  },
+  {
+    q: 'My name is missing from the PDF. What should I do?',
+    a: 'First, confirm that you checked the correct area-wise list. Then contact your local Panchayat, Municipality or BDO office with your application details.',
+  },
+  {
+    q: 'Is bharsa.in an official government website?',
+    a: 'No. bharsa.in is an independent informational website and is not an official website of the Government of West Bengal. For official information, visit bharsha.wb.gov.in.',
+  },
+  {
+    q: 'What should I do if a PDF download link is not working?',
+    a: 'Try opening the link in a new browser tab. If it still does not work, contact the concerned local government office to ask about the list. Never treat advertisements or pop-ups as official government instructions.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageHeading,
+  description: pageDescription,
+  inLanguage: 'en-IN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: socialImage,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    name: 'Bharsha | ভরসা',
+    url: site.url,
+  },
+  about: {
+    '@type': 'GovernmentService',
+    name: 'Yuvashakti Bharosa Scheme (Bharsha Scheme)',
+    serviceType: 'Financial Assistance',
+    areaServed: {
+      '@type': 'State',
+      name: 'West Bengal',
+    },
+  },
+  keywords: pageKeywords.join(', '),
+  ...(firstPdfLink
+    ? {
+        associatedMedia: {
+          '@type': 'MediaObject',
+          name: `${firstPdfLink.label} — verification list PDF`,
+          contentUrl: firstPdfLink.href,
+          encodingFormat: 'application/pdf',
+        },
+      }
+    : {}),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang="en"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  imageAlt="Yuvashakti Bharosa Scheme verification list PDFs"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb">
+    <a href="/en/">Home</a> / <a href="/en/latest-updates/">Latest Updates</a> / Verification list
+  </p>
+
+  <span class="eyebrow">Latest information · {publishedDate}</span>
+  <h1 class="page-title">{pageHeading}</h1>
+  <p class="article-meta">
+    Published: {publishedDate} · Last updated: {publishedDate} · bharsa.in
+  </p>
+
+  <p class="lead">
+    If you are looking for the <strong>Yuvashakti Bharosa Scheme Verification List</strong>, this page
+    brings together available district and block-wise list links, the documents you may need before
+    verification, and information about where to check verification camp details.
+  </p>
+
+  <div class="alert alert-warn" role="note">
+    <span class="alert-icon" aria-hidden="true">⚠️</span>
+    <div>
+      <strong>Important information and disclaimer</strong>
+      <p>
+        This is not an official government website. bharsa.in cannot guarantee that every PDF link
+        on this page was published or authorised by an official government source. Before treating
+        any PDF as a final government verification list, confirm its authenticity through your local
+        Gram Panchayat, Municipality, BDO office or the official government portal. Having your name
+        on a list does not guarantee approval or receipt of financial assistance.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Verify information through the official portal</strong>
+    <p>
+      For the latest scheme rules, notifications, application updates and status information, use
+      the official government portal.
+    </p>
+    <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
+      Official portal: bharsha.wb.gov.in ↗
+    </a>
+  </div>
+
+  <section class="pdf-spotlight" aria-labelledby="pdf-spotlight-title">
+    <div class="pdf-spotlight-icon" aria-hidden="true">
+      <span class="pdf-file-corner">PDF</span>
+      <span class="pdf-file-lines"></span>
+    </div>
+    <div class="pdf-spotlight-body">
+      <h2 id="pdf-spotlight-title">Verification list PDFs — view and read</h2>
+      <p>
+        The district-wise verification lists are provided as <strong>PDF files</strong>. These PDFs
+        are documents you open and read (or download) to search for a name. They are not web pages,
+        so your browser or phone may show a PDF viewer or a download prompt.
+      </p>
+      <div class="pdf-actions">
+        <a class="button" href="#district-list">Browse all district PDF lists ↓</a>
+        {firstPdfLink && (
+          <a
+            class="button secondary pdf-open-button"
+            href={firstPdfLink.href}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label={`Open ${firstPdfLink.label} — PDF verification list (opens in a new tab)`}
+          >
+            <span class="pdf-chip" aria-hidden="true">PDF</span>
+            Open {firstPdfLink.label} ↗
+          </a>
+        )}
+      </div>
+      <p class="small-note">
+        PDF files open in a new tab and may be hosted by a third party. Confirm the district and
+        block before reading, and do not share personal information from a list.
+      </p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Table of contents</div>
+    <ol>
+      <li><a href="#verification">Who may be included in verification</a></li>
+      <li><a href="#camp">How to check camp dates and locations</a></li>
+      <li><a href="#documents">Required documents</a></li>
+      <li><a href="#district-list">District-wise verification list PDFs</a></li>
+      <li><a href="#check-name">How to find your name in the PDF</a></li>
+      <li><a href="#not-found">What to do if your name is missing</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+  <section id="verification" class="section article-section">
+    <h2>1. Who may be included in the verification process?</h2>
+    <p>
+      According to the preliminary information used for this article, verification may involve
+      certain categories of applicants who previously applied under the Yuvasathi Scheme. The latest
+      official government guidelines and notifications issued by the local administration will be
+      considered final.
+    </p>
+    <ul class="checklist">
+      <li>Applicants who previously applied online under the Yuvasathi Scheme and received financial assistance.</li>
+      <li>Applicants who submitted an online application but did not receive financial assistance.</li>
+      <li>Applicants who submitted offline application forms and whose details were later registered online.</li>
+    </ul>
+    <div class="callout">
+      <strong>Please note</strong>
+      <p>
+        These categories are based on the preliminary information available for this article. To
+        confirm whether verification is mandatory in your case, contact your local government office
+        or check the officially published notification.
+      </p>
+    </div>
+  </section>
+
+  <section id="camp" class="section article-section">
+    <h2>2. How to check verification camp dates and locations</h2>
+    <p>
+      To find the verification camp date, time and location for your area, contact your local Gram
+      Panchayat office, Municipality or Ward office. You may also contact the concerned Block
+      Development Officer (BDO) office if necessary.
+    </p>
+    <ul class="checklist">
+      <li>Note down the verification camp date and time.</li>
+      <li>Confirm in advance which original documents and photocopies you need to bring.</li>
+      <li>If anyone asks you to pay a fee, verify whether it is officially authorised and request a valid receipt.</li>
+      <li>Never share your OTP, bank PIN or password with unknown individuals or unauthorised websites.</li>
+    </ul>
+    <div class="alert alert-warn" role="note">
+      <span class="alert-icon" aria-hidden="true">⚠️</span>
+      <div>
+        <strong>Important information about camp schedules</strong>
+        <p>
+          This page does not confirm any specific verification camp date or location. Always follow
+          notifications issued by your local administration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents" class="section article-section">
+    <h2>3. What documents may be required for verification?</h2>
+    <p>
+      The documents mentioned in the original information are organised below into categories. This
+      is a preparatory checklist only and does not mean that every document is compulsory for every
+      applicant. Before attending a verification camp, confirm the final requirements through the
+      official guidelines or the concerned government office. See also our
+      <a href="/en/documents/">documents checklist page</a>.
+    </p>
+    <div class="document-grid">
+      {documentGroups.map((group) => (
+        <article class="document-card">
+          <h3>{group.title}</h3>
+          <ul class="checklist">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="small-note">
+      Tip: carry photocopies along with your original documents. Before submitting anything, confirm
+      how many copies are required and whether the originals must be shown for verification.
+    </p>
+  </section>
+
+  <section id="district-list" class="section article-section">
+    <h2>4. District-wise Yuvashakti Bharosa Scheme verification list PDFs</h2>
+    <p>
+      The table below lists the district-wise and area-wise <strong>PDF verification lists</strong>
+      currently available to us. The lists cover selected blocks, Gram Panchayats and local areas;
+      they do not represent every area in all 23 districts. More links may be added as information
+      becomes available. Some links lead to third-party websites or Google Drive files, and the
+      availability of a link does not mean the document is officially verified or represents the
+      latest government list.
+    </p>
+
+    <div class="alert alert-danger" role="note">
+      <span class="alert-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong>Verify before opening or sharing PDF files</strong>
+        <p>
+          PDF files may contain personal information. Do not republish or share information from
+          these lists without confirming the source, publication authorisation and relevance to the
+          concerned area. If a link does not work or appears suspicious, contact your local
+          government office.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="table-scroll"
+      role="region"
+      aria-label="District-wise verification list PDF links and status"
+      tabindex="0"
+    >
+      <table>
+        <caption class="sr-only">
+          District-wise PDF verification lists for the Yuvashakti Bharosa Scheme in West Bengal
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">No.</th>
+            <th scope="col">District</th>
+            <th scope="col">PDF verification list links / status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {districts.map((district, index) => (
+            <tr>
+              <td data-label="No.">{index + 1}</td>
+              <td data-label="District"><strong>{district.name}</strong></td>
+              <td data-label="PDF links / status">
+                {district.links.length > 0 ? (
+                  <>
+                    <span class="badge badge-ok">PDF list available</span>
+                    <div class="pdf-links">
+                      {district.links.map((link) => (
+                        <a
+                          class="pdf-link"
+                          href={link.href}
+                          target="_blank"
+                          rel="nofollow noopener noreferrer"
+                          title={`${link.label} — PDF verification list`}
+                          aria-label={`${link.label} — PDF verification list (opens in a new tab)`}
+                        >
+                          <span class="pdf-chip" aria-hidden="true">PDF</span>
+                          <span>{link.label}</span>
+                          <span class="pdf-open-mark" aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                    <p class="district-note">{district.note}</p>
+                  </>
+                ) : (
+                  <>
+                    <span class="badge badge-neutral">No link in the original information</span>
+                    <p class="district-note">{district.note}</p>
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small-note">
+      The PDF links above were supplied as area-wise references. Their government authorisation,
+      file contents, beneficiary counts and current availability have not been independently
+      verified. Check each PDF individually and confirm its authenticity with the concerned Gram
+      Panchayat, Municipality or BDO office before relying on or sharing its information. Counts
+      shown beside some links are the figures supplied with the list and should not be treated as
+      official totals unless confirmed by the authorities. External links are marked
+      <strong>nofollow</strong>.
+    </p>
+  </section>
+
+  <section id="check-name" class="section article-section">
+    <h2>5. How to find your name in the verification PDF list</h2>
+    <ol class="checklist">
+      <li>First, identify your district and confirm the relevant block or Gram Panchayat.</li>
+      <li>Open the PDF for the correct area. It is normal not to find your name in a list belonging to another area.</li>
+      <li>If the PDF supports searching, use your name or relevant application details to find your entry.</li>
+      <li>Carefully check your name, spelling and other details. More than one person may have the same or a similar name.</li>
+      <li>Even if your name appears in the list, contact your local government office to confirm the next steps.</li>
+    </ol>
+    <div class="callout">
+      <strong>Protect your personal information</strong>
+      <p>
+        Never publish your Aadhaar number, PAN number, phone number or complete personal documents
+        in public comments or on social media.
+      </p>
+    </div>
+  </section>
+
+  <section id="not-found" class="section article-section">
+    <h2>6. What should you do if your name is not on the list?</h2>
+    <ul class="checklist">
+      <li>Make sure you have checked the correct list for your block, Gram Panchayat or Ward.</li>
+      <li>Contact your nearest Gram Panchayat, Municipality or Ward office.</li>
+      <li>If necessary, visit the concerned BDO office to verify your application details or previously submitted documents.</li>
+      <li>Carry your application receipt, registration number or any documents related to your previous application, if available.</li>
+      <li>Follow the instructions published on the official government portal or in official notifications.</li>
+    </ul>
+    <p>
+      Do not assume that your application has been rejected simply because your name is missing from
+      an online list. Contact the concerned government office to obtain accurate information about
+      your application status.
+    </p>
+  </section>
+
+  <section id="faq" class="section article-section">
+    <h2>7. Frequently asked questions (FAQ)</h2>
+    {faqs.map((faq, index) => (
+      <details class="faq-item">
+        <summary>Question {index + 1}: {faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section article-section">
+    <h2>Related Bharsha Scheme guides</h2>
+    <div class="guides-grid">
+      <a href="/en/eligibility/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">✅</span>
+        <div>
+          <h3>Eligibility criteria</h3>
+          <p>Check the age limit, education and residence conditions.</p>
+        </div>
+      </a>
+      <a href="/en/documents/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">📄</span>
+        <div>
+          <h3>Required documents</h3>
+          <p>See which papers to prepare before verification or application.</p>
+        </div>
+      </a>
+      <a href="/en/status-check/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">🔍</span>
+        <div>
+          <h3>Application status</h3>
+          <p>Learn how to check your application and payment status online.</p>
+        </div>
+      </a>
+      <a href="/en/latest-updates/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">📰</span>
+        <div>
+          <h3>Latest updates</h3>
+          <p>Read recent notices, deadlines and verification information.</p>
+        </div>
+      </a>
+      <a href="/bharosa-scheme-verification-list/" class="guide-card" lang="bn" hreflang="bn-IN">
+        <span class="guide-icon" aria-hidden="true">🇧🇩</span>
+        <div>
+          <h3>বাংলা সংস্করণ</h3>
+          <p>এই পৃষ্ঠার বাংলা সংস্করণ দেখুন।</p>
+        </div>
+      </a>
+      <a href="/bharosa-scheme-2027-complete-guide/" class="guide-card" lang="bn" hreflang="bn-IN">
+        <span class="guide-icon" aria-hidden="true">🧭</span>
+        <div>
+          <h3>সম্পূর্ণ নির্দেশিকা ২০২৭</h3>
+          <p>ভরসা প্রকল্পের সম্পূর্ণ বাংলা নির্দেশিকা পড়ুন।</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="disclaimer-box">
+    <strong>Disclaimer:</strong>
+    This page has been created for general informational purposes only. We do not guarantee that all
+    the information, document requirements, verification camp details or external PDF links provided
+    here have been officially verified by the Government of West Bengal. Final decisions regarding
+    scheme eligibility, applications, verification, beneficiary lists and financial assistance are
+    made by the relevant government departments. Always verify information through official
+    government notifications or the concerned government office before making any decisions.
+    bharsa.in is an independent informational website and is not affiliated with any government
+    department or official government portal.
+  </div>
+
+  <div class="last-updated">
+    <strong>Last updated:</strong> {publishedDate}. Please verify and update this page whenever any
+    links or information change.
+    <br />
+    <a class="back-top" href="#top">↑ Back to top</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-meta {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: -4px 0 20px;
+  }
+
+  .article-section h2 {
+    scroll-margin-top: 120px;
+  }
+
+  .pdf-spotlight {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 26px 0;
+    padding: 22px 24px;
+    border: 1px solid #f0c7a8;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff8f2 0%, #fff 100%);
+    box-shadow: 0 6px 18px rgba(138, 43, 0, 0.06);
+  }
+
+  .pdf-spotlight h2 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+  }
+
+  .pdf-spotlight p {
+    margin: 0 0 12px;
+  }
+
+  .pdf-spotlight-icon {
+    position: relative;
+    flex: 0 0 74px;
+    height: 92px;
+    border: 2px solid #c93b2e;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(201, 59, 46, 0.16);
+  }
+
+  .pdf-file-corner {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    padding: 4px 9px;
+    border-radius: 6px 0 8px 0;
+    background: #c93b2e;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .pdf-file-lines {
+    position: absolute;
+    right: 12px;
+    bottom: 16px;
+    left: 12px;
+    height: 34px;
+    border-top: 3px solid #e7b8b3;
+    border-bottom: 3px solid #e7b8b3;
+  }
+
+  .pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 10px;
+  }
+
+  .pdf-chip {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #c93b2e;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .pdf-open-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdf-open-mark {
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+
+  .toc {
+    margin: 24px 0;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.04);
+  }
+
+  .toc-title {
+    font-weight: 800;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 36px;
+  }
+
+  .toc li {
+    break-inside: avoid;
+    padding: 3px 0;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--deep);
+    text-decoration: underline;
+  }
+
+  .document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .document-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.03);
+  }
+
+  .document-card h3 {
+    margin-top: 0;
+  }
+
+  .document-card .checklist {
+    margin-bottom: 0;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll table {
+    min-width: 720px;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .table-scroll:focus-visible {
+    outline: 3px solid rgba(217, 83, 0, 0.35);
+    outline-offset: 3px;
+  }
+
+  .pdf-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 11px;
+    border: 1px solid #f0c7a8;
+    border-radius: 8px;
+    background: #fffaf6;
+    color: #8a2b00;
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .pdf-link:hover {
+    border-color: #d95300;
+    background: #fff3e8;
+    text-decoration: underline;
+  }
+
+  .district-note {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .badge {
+    margin-bottom: 2px;
+  }
+
+  .disclaimer-box {
+    margin-top: 30px;
+    padding: 19px;
+    background: #fff8e8;
+    border-left: 4px solid #d99a22;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--deep);
+  }
+
+  .last-updated {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .back-top {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 700px) {
+    .toc ol {
+      columns: 1;
+    }
+
+    .document-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pdf-spotlight {
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .pdf-spotlight-icon {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 72px;
+    }
+
+    .pdf-link {
+      width: 100%;
+    }
+  }
+</style>

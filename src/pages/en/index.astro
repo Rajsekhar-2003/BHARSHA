@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site, benefitsEn, eligibilityEn } from '../../data';
+import { site, benefitsEn } from '../../data';
 
 // -------------------------------------------------------------------
 // SEO: PAGE TITLE, DESCRIPTION, KEYWORDS
 // -------------------------------------------------------------------
 const pageTitle =
-  'Bharsha Scheme 2027(যুব শক্তি): Eligibility, Benefits & Apply';
+  'Bharsha Scheme 2027 (West Bengal Youth Scheme): Eligibility, Benefits & Apply';
 const pageDescription =
   'Bharsha Scheme (West Bengal Youth Scheme) 2027: ₹1,500–₹2,000 monthly DBT, age 21–45, eligibility, documents and application steps.';
 
@@ -43,6 +43,12 @@ const guides = [
     icon: '📄',
     title: 'Required documents',
     desc: 'List of mandatory papers like Aadhaar, bank details, and educational certificates.',
+  },
+  {
+    href: '/en/bharosa-scheme-verification-list/',
+    icon: '📑',
+    title: 'Verification list PDFs',
+    desc: 'Open district and block-wise verification list PDFs and check camp information.',
   },
   {
     href: '/en/status-check/',
@@ -104,7 +110,7 @@ const faqs = [
   },
   {
     q: 'How do I apply for the Bharsha Scheme?',
-    a: 'The official application window and online form are published by the Department of Youth Services & Sports on the official portal. Applications are then verified, recommended by a designated officer, and monthly payment is credited via DBT.',
+    a: 'The official application window and online form are published by the Department of Youth Services & Sports on the official portal. As of December 2026, the new application window has not been announced — only re-verification of existing Yuva Sathi beneficiaries is currently in progress. Applications are then verified, recommended by a designated officer, and monthly payment is credited via DBT.',
   },
   {
     q: 'How do I check my Bharsha Scheme application status?',
@@ -122,7 +128,7 @@ const faqs = [
 const jsonLdService = {
   '@context': 'https://schema.org',
   '@type': 'GovernmentService',
-  '@id': `${site.url}#scheme`,
+  '@id': `${site.url}/en/bharsha-scheme-2027/#scheme`,
   name: 'Bharsha Scheme (West Bengal Youth Scheme)',
   alternateName: [
     'ভরসা',
@@ -148,6 +154,7 @@ const jsonLdService = {
   provider: {
     '@type': 'GovernmentOrganization',
     name: 'Department of Youth Services & Sports, Government of West Bengal',
+    url: site.officialUrl,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'N.S. Building (6th floor), 1, K.S. Roy Road',
@@ -186,6 +193,8 @@ const jsonLdFAQ = {
   lang="en"
   title={pageTitle}
   description={pageDescription}
+  ogType="article"
+  imageAlt="Bharsha Scheme 2027 — West Bengal Youth Scheme overview"
 >
   <!-- ============================================================
        EXTRA SEO HEAD TAGS (Open Graph, Twitter, JSON-LD, canonical)
@@ -193,6 +202,9 @@ const jsonLdFAQ = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
+    <meta property="og:image" content={`${site.url}${site.ogImage}`} />
+    <meta name="twitter:image" content={`${site.url}${site.ogImage}`} />
+    <meta name="twitter:card" content="summary_large_image" />
   </Fragment>
 
   <!-- ============================================================
@@ -221,6 +233,7 @@ const jsonLdFAQ = {
         href={site.officialUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Official Bharsha portal (opens in new tab)"
       >
         Official portal ↗
       </a>
@@ -230,7 +243,7 @@ const jsonLdFAQ = {
   <!-- ============================================================
        DISCLAIMER
        ============================================================ -->
-  <div class="disclaimer-strip">
+  <div class="disclaimer-strip" role="note">
     <strong>Important:</strong> This is an independent information website, not a government
     website. Verify the current application status directly with the official portal.
   </div>
@@ -294,7 +307,7 @@ const jsonLdFAQ = {
     </div>
     <p class="small-note">
       *Age as on 1 January 2027, according to the official scheme notification (No.
-      1277/DYS/1S-03/2026, dated 25.11.2026).
+      1277/DYS/IS-03/2026, dated 25.11.2026). The scheme becomes effective 1 January 2027.
     </p>
   </section>
 
@@ -409,6 +422,10 @@ const jsonLdFAQ = {
           Submit your details through the official Bharsha portal. The application window is
           announced by the Department of Youth Services &amp; Sports.
         </p>
+        <p class="small-note">
+          As of December 2026, the new application window has not been announced. Only
+          re-verification of existing Yuva Sathi beneficiaries is currently in progress.
+        </p>
       </article>
       <article class="info-card">
         <h3>Step 2 — Application verification</h3>
@@ -493,7 +510,8 @@ const jsonLdFAQ = {
         <p class="small-note" style="margin: 0;">
           Check the official government portal for the latest application status, form
           availability, deadlines and fees. You can also view the official gazette / notification
-          PDF (No. 1277/DYS/1S-03/2026, dated 25.11.2026).
+          PDF (No. 1277/DYS/IS-03/2026, dated 25.11.2026). As of December 2026, the new
+          application window has not yet been announced.
         </p>
       </div>
       <a
@@ -501,8 +519,9 @@ const jsonLdFAQ = {
         href={site.officialUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Visit official Bharsha portal (opens in new tab)"
       >
-        Apply Online ↗
+        Visit official portal ↗
       </a>
     </div>
   </section>

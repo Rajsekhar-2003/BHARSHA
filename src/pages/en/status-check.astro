@@ -1,32 +1,44 @@
+
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data';
 
-// FAQ Data for both HTML rendering and SEO Schema
+// FAQ content used for both visible HTML and JSON-LD
 const faqs = [
   {
-    q: "Can I check my Bharsha application status on this website?",
-    a: "No. This site does not accept applications or personal information. You must use only the official government portal to check your status securely."
+    q: "Can I check my Bharsha application status online?",
+    a: "As of December 2026, a public applicant status tracker or citizen login has not been announced on the official Bharsha portal. The available official login is intended for government officials. Check the official portal for future announcements."
   },
   {
-    q: "How long does a status update take?",
-    a: "Verification timelines may vary depending on the volume of applications. Check the official government website periodically for the latest updates."
+    q: "Can I check my age and monthly assistance amount?",
+    a: "Yes. Use the Quick Age and Amount Check facility on the official portal, if available. Enter your date of birth and select your highest educational qualification to see the eligibility result based on 1 January 2027."
   },
   {
-    q: "What should I do if I do not receive the OTP?",
-    a: "Ensure the mobile number you are entering is the one linked to your Aadhaar and application. Check your network connection. Never share your OTP with anyone."
+    q: "How can I find out whether my documents have been verified?",
+    a: "Contact your local Gram Panchayat, Municipality or Block Development Officer (BDO) office for information about the verification process in your area. Follow official notices and instructions."
   },
   {
-    q: "Why was my Bharsha application rejected?",
-    a: "Common reasons include incorrect documents, a bank account not linked to Aadhaar, or not meeting the age/education criteria. Contact the official helpline for the exact reason."
+    q: "Is the Official Login meant for applicants?",
+    a: "No. The Official Login facility is intended for authorised government officials. Applicants should not try to use staff login credentials or unofficial websites to check their application."
+  },
+  {
+    q: "What should I do if I do not receive an OTP?",
+    a: "A public applicant OTP-based status tracking facility has not been announced. If such a facility is introduced later, follow the instructions published on the official government portal. Never share an OTP with anyone."
+  },
+  {
+    q: "When will I receive the DBT payment?",
+    a: "Financial assistance is subject to eligibility verification and final approval. The scheme notification provides for direct bank transfers monthly or at regular intervals. Do not assume that checking eligibility means your application has been approved or payment has been released."
+  },
+  {
+    q: "Where can I ask questions about the Bharsha Scheme?",
+    a: "You can contact the Department of Youth Services & Sports through the official helpdesk at 6292248888 or bharsha.yss@gmail.com. You may also contact your local BDO or Municipality office for local verification-related information."
   }
 ];
 
-// Generate JSON-LD Schema
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": faqs.map(faq => ({
+  "mainEntity": faqs.map((faq) => ({
     "@type": "Question",
     "name": faq.q,
     "acceptedAnswer": {
@@ -36,117 +48,326 @@ const faqSchema = {
   }))
 };
 ---
-<BaseLayout 
-  lang="en" 
-  title="Bharsha Status Check 2027: Application & DBT" 
-  description="Learn how to check your Bharsha Scheme application status online and track DBT payments. Use only the official government portal."
->
-  <!-- Injecting FAQ Schema for Google Rich Snippets -->
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
 
-  <p class="breadcrumb"><a href="/en/">Home</a> / Application Status</p>
-  
-  <h1 class="page-title">Bharsha Scheme Application Status Check</h1>
-  
-  <p class="lead">
-    Once you have submitted your application, you can track its progress online. Use this guide to understand how to check your status safely and what the different status codes mean for your DBT payment.
+<BaseLayout
+  lang="en"
+  title="Bharsha Scheme Status Check 2027 | Application & Verification"
+  description="Check the latest Bharsha Scheme application status information for West Bengal. Learn about the public status tracker, eligibility checker, document verification and DBT payments."
+>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')}
+    slot="head"
+  ></script>
+
+  <p class="breadcrumb">
+    <a href="/en/">Home</a> / Application Status
   </p>
 
-  <!-- Security Warning -->
-  <div class="alert alert-danger">
-    <span class="alert-icon" aria-hidden="true">⚠</span>
-    <div>
-      <strong>Security Warning: Do not share personal information</strong>
-      <p>Do not enter an application number, OTP, PIN, Aadhaar, bank account, or any other personal information on <em>this</em> website. Use only the official government portal for status checks.</p>
-    </div>
-  </div>
+  <h1 class="page-title">Bharsha Scheme Application Status Check 2027</h1>
 
-  <!-- Step by Step Guide -->
-  <section class="section status-steps">
-    <div class="section-head">
-      <h2>How to check your status online</h2>
-      <p>Follow these steps to check your application status securely on the official portal.</p>
-    </div>
-    <div class="steps">
-      <article class="step-card">
-        <h3>Visit the official portal</h3>
-        <p>Open the official Bharsha government website using the button below. Always verify the URL starts with <strong>gov.in</strong>.</p>
-      </article>
-      <article class="step-card">
-        <h3>Find the status section</h3>
-        <p>On the portal homepage or menu, look for the "Application Status" or "Track Application" button.</p>
-      </article>
-      <article class="step-card">
-        <h3>Enter required details</h3>
-        <p>Enter your application/registration number and the required OTP <em>only</em> on the official government portal.</p>
-      </article>
-      <article class="step-card">
-        <h3>View the result</h3>
-        <p>Read the status shown on the screen. If your application is approved, check when the DBT payment will be credited.</p>
-      </article>
-    </div>
-  </section>
+  <p class="lead">
+    Want to know whether your Yuvashakti Bharosa Scheme application has been
+    verified or approved? This guide explains the currently available
+    checking facilities, the verification process and how to get official
+    updates without sharing your personal information on unofficial websites.
+  </p>
 
-  <!-- Status Meanings -->
+  <!-- Current portal status -->
   <section class="section">
-    <div class="section-head">
-      <h2>Understanding your application status</h2>
-      <p>When you check the portal, your application will typically show one of the following three statuses:</p>
-    </div>
-    <div class="status-grid">
-      <article class="status-card">
-        <span class="badge badge-ok">✓ OK / Approved</span>
-        <h3>Approved</h3>
-        <p>The application has been verified and approved as eligible. Your bank account will receive the DBT payment as per the schedule.</p>
-      </article>
-      <article class="status-card">
-        <span class="badge badge-pending">⏳ Pending</span>
-        <h3>Pending</h3>
-        <p>The application is currently under verification by the department. Keep checking the portal for the next update.</p>
-      </article>
-      <article class="status-card">
-        <span class="badge badge-reject">✕ Rejected / Ineligible</span>
-        <h3>Rejected</h3>
-        <p>The application was rejected or marked ineligible. Review your documents or contact the official helpline for the specific reason.</p>
-      </article>
+    <div class="alert alert-info">
+      <span class="alert-icon" aria-hidden="true">ℹ</span>
+      <div>
+        <strong>Important: Public Application Status Tracker Not Yet Available</strong>
+        <p>
+          As of December 2026, a separate public application status tracker
+          or citizen login has not been announced on the official Bharsha
+          portal. The available Official Login is intended for authorised
+          government officials, not general applicants.
+        </p>
+        <p>
+          You can use the portal's eligibility information and available
+          age-and-amount checking facility. For application verification
+          updates, contact your local government office.
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- Official CTA -->
   <div class="status-cta">
     <div>
-      <strong>Check your status on the official portal</strong>
-      <p class="small-note" style="margin: 0;">Access the latest instructions and services on the government website.</p>
+      <strong>Visit the Official Bharsha Government Portal</strong>
+      <p class="small-note" style="margin: 0;">
+        Check official notifications, eligibility information and the latest
+        government instructions.
+      </p>
     </div>
-    <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer">Visit official portal ↗</a>
+    <a
+      class="button"
+      href={site.officialUrl || "https://bharsha.wb.gov.in/"}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Visit Official Portal ↗
+    </a>
   </div>
 
-  <!-- Why Rejected Section (SEO booster) -->
-  <section class="section">
-    <h2>Why might an application be rejected?</h2>
-    <p>If your status shows "Rejected," it is usually due to one of the following reasons. Double-check these before contacting support:</p>
-    <ul class="checklist">
-      <li><strong>Bank Account Issue:</strong> Your bank account is not Aadhaar-seeded or is a joint account. Check our <a href="/en/benefits/">Benefits page</a> for bank rules.</li>
-      <li><strong>Incorrect Documents:</strong> The educational certificate or residence proof uploaded was blurry or invalid. See the <a href="/en/documents/">Documents checklist</a>.</li>
-      <li><strong>Eligibility Failure:</strong> You did not meet the age limit or family limit rules. Read the <a href="/en/eligibility/">Eligibility criteria</a> again.</li>
-    </ul>
+  <!-- Eligibility checker -->
+  <section class="section status-steps">
+    <div class="section-head">
+      <h2>How to Check Your Age and Monthly Assistance Amount</h2>
+      <p>
+        The official portal provides an age and amount checking facility.
+        Follow these steps to understand your eligibility based on
+        1 January 2027.
+      </p>
+    </div>
+
+    <div class="steps">
+      <article class="step-card">
+        <h3>1. Visit the Official Website</h3>
+        <p>
+          Open the official West Bengal Bharsha portal:
+          <a
+            href={site.officialUrl || "https://bharsha.wb.gov.in/"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            bharsha.wb.gov.in
+          </a>.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>2. Find the Quick Check Option</h3>
+        <p>
+          Look for the <strong>Quick Age and Amount Check</strong> option
+          on the portal.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>3. Enter Your Date of Birth</h3>
+        <p>
+          Select your date of birth using the calendar. Choose the correct
+          year, month and date.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>4. Select Your Qualification</h3>
+        <p>
+          Choose your highest educational qualification from the
+          <strong>Highest Qualification</strong> dropdown menu.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>5. View the Eligibility Result</h3>
+        <p>
+          The checker displays your age as of 1 January 2027 and the
+          applicable monthly assistance category, based on the information
+          entered.
+        </p>
+      </article>
+    </div>
+
+    <div class="alert alert-info">
+      <span class="alert-icon" aria-hidden="true">ℹ</span>
+      <div>
+        <strong>Please Remember</strong>
+        <p>
+          An age-and-amount result is only an eligibility indication.
+          It does not mean that your application has been submitted,
+          verified or approved.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <!-- What to keep ready -->
+  <!-- Verification process -->
   <section class="section">
-    <h2>What to keep ready before checking</h2>
-    <p>Before you sit down to check your status on the government portal, have these items nearby:</p>
-    <ul class="info-list">
-      <li><strong>Application / Registration Number:</strong> Keep the reference number you received during the application process.</li>
-      <li><strong>Mobile Number:</strong> The registered number where the OTP will be sent. Ensure it has network coverage.</li>
-      <li><strong>Aadhaar Card:</strong> Keep it handy in case the portal asks for identity verification.</li>
+    <div class="section-head">
+      <h2>How Does the Bharsha Verification Process Work?</h2>
+      <p>
+        Applications and supporting information are examined by the
+        designated authorities according to the government's verification
+        procedure.
+      </p>
+    </div>
+
+    <div class="steps">
+      <article class="step-card">
+        <h3>Initial Examination</h3>
+        <p>
+          The submitted application details and supporting documents are
+          examined at the preliminary level.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>Local-Level Verification</h3>
+        <p>
+          The designated authorities carry out field-level verification
+          through the relevant administrative offices and local bodies.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>Eligibility Verification</h3>
+        <p>
+          Applicant details are checked against the applicable scheme
+          conditions and supporting records.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>Recommendation and Approval</h3>
+        <p>
+          Eligible applications are recommended by the designated
+          authorities for approval according to the official procedure.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Where to get updates -->
+  <section class="section">
+    <h2>Where Can You Check Your Verification Status?</h2>
+    <p>
+      Since a public online status tracker is not currently available,
+      applicants can seek information through the appropriate local
+      government office.
+    </p>
+
+    <ul class="checklist">
+      <li>
+        <strong>Gram Panchayat:</strong>
+        Contact your local Gram Panchayat office for rural-area
+        verification information and notices.
+      </li>
+      <li>
+        <strong>Municipality:</strong>
+        Applicants living in urban areas can contact their Municipality
+        or relevant municipal office.
+      </li>
+      <li>
+        <strong>BDO Office:</strong>
+        Contact your Block Development Officer's office for
+        block-level verification-related information.
+      </li>
+      <li>
+        <strong>Official Portal:</strong>
+        Check the government website regularly for new announcements,
+        notices and applicant services.
+      </li>
     </ul>
+
+    <p>
+      Always follow official notices issued by the concerned department.
+      Verification arrangements and schedules may differ by location
+      and applicant category.
+    </p>
+  </section>
+
+  <!-- DBT payment -->
+  <section class="section">
+    <h2>How Will You Receive the Bharsha Scheme Payment?</h2>
+    <p>
+      Under the scheme notification, approved financial assistance is
+      transferred directly to the beneficiary's bank account through
+      Direct Benefit Transfer (DBT), monthly or at regular intervals,
+      as applicable.
+    </p>
+
+    <ul class="info-list">
+      <li>
+        <strong>Final Approval:</strong>
+        Eligibility and verification must be completed according to
+        the official procedure.
+      </li>
+      <li>
+        <strong>Bank Account:</strong>
+        Keep your bank account details accurate and check the applicable
+        Aadhaar and bank-seeding requirements.
+      </li>
+      <li>
+        <strong>Payment Updates:</strong>
+        Check your bank passbook, statement or official bank notifications
+        for credited payments.
+      </li>
+    </ul>
+
+    <p>
+      Eligibility checking and application approval are separate processes.
+      A successful eligibility result does not guarantee payment.
+    </p>
+
+    <p>
+      Read more:
+      <a href="/en/benefits/">Bharsha Scheme Benefits</a> |
+      <a href="/en/documents/">Required Documents</a>
+    </p>
+  </section>
+
+  <!-- Rejection and help -->
+  <section class="section">
+    <h2>What Should You Do If There Is a Problem?</h2>
+    <p>
+      If you have questions about your application, documents or
+      verification, contact the concerned government office or the
+      Department of Youth Services &amp; Sports.
+    </p>
+
+    <div class="status-cta">
+      <div>
+        <strong>Official Bharsha Helpdesk</strong>
+        <p class="small-note" style="margin: 0;">
+          Department of Youth Services &amp; Sports, Government of West Bengal
+        </p>
+        <p class="small-note" style="margin: 6px 0 0;">
+          Phone: <a href="tel:6292248888">6292248888</a>
+        </p>
+        <p class="small-note" style="margin: 6px 0 0;">
+          Email:
+          <a href="mailto:bharsha.yss@gmail.com">
+            bharsha.yss@gmail.com
+          </a>
+        </p>
+      </div>
+      <a class="button" href="tel:6292248888">
+        Contact Helpdesk
+      </a>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="section">
+    <div class="alert alert-danger">
+      <span class="alert-icon" aria-hidden="true">⚠</span>
+      <div>
+        <strong>Important Security Warning</strong>
+        <p>
+          This is an independent informational website. We do not have
+          access to government application records and cannot check or
+          change your application status.
+        </p>
+        <p>
+          Never share your Aadhaar number, OTP, bank details, PIN,
+          password or application documents on unofficial websites.
+          Use only the official government portal and authorised
+          government offices.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- FAQs -->
   <section class="section">
-    <h2>Frequently asked questions</h2>
-    {faqs.map(faq => (
+    <h2>Frequently Asked Questions</h2>
+
+    {faqs.map((faq) => (
       <details class="faq-item">
         <summary>{faq.q}</summary>
         <p>{faq.a}</p>
@@ -154,12 +375,35 @@ const faqSchema = {
     ))}
   </section>
 
-  <!-- Info Alert -->
+  <!-- Related pages -->
+  <section class="section">
+    <h2>Related Bharsha Scheme Guides</h2>
+    <ul class="info-list">
+      <li>
+        <a href="/en/eligibility/">Bharsha Scheme Eligibility Criteria</a>
+      </li>
+      <li>
+        <a href="/en/benefits/">Bharsha Scheme Benefits and Monthly Amount</a>
+      </li>
+      <li>
+        <a href="/en/documents/">Documents Required for Bharsha Scheme</a>
+      </li>
+      <li>
+        <a href="/en/latest-updates/">Latest Bharsha Scheme Updates</a>
+      </li>
+    </ul>
+  </section>
+
   <div class="alert alert-info">
     <span class="alert-icon" aria-hidden="true">ℹ</span>
     <div>
-      <strong>Remember</strong>
-      <p>This is an independent information website. Do not share personal information on any site other than the official government portal.</p>
+      <strong>Information Update</strong>
+      <p>
+        Portal facilities, verification instructions and application
+        services may change. Always confirm the latest information
+        through the official Bharsha government portal or the
+        Department of Youth Services &amp; Sports.
+      </p>
     </div>
   </div>
 

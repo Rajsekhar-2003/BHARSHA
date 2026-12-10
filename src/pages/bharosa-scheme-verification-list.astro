@@ -7,28 +7,63 @@ const pageDescription =
   'যুবশক্তি(Yuba Sathi) ভরসা প্রকল্পের ভেরিফিকেশন তালিকা, জেলা ও ব্লকভিত্তিক PDF লিঙ্ক, প্রয়োজনীয় নথিপত্র এবং ক্যাম্পের তথ্য দেখুন। সরকারি অফিসে যাচাই করুন।';
 
 const pageKeywords = [
+  // Primary Bengali keywords
   'যুবশক্তি ভরসা প্রকল্প ভেরিফিকেশন তালিকা',
-  'ভরসা প্রকল্প ভেরিফিকেশন তালিকা ২০২৬',
+  'ভরসা প্রকল্প ভেরিফিকেশন তালিকা',
+  'ভরসা প্রকল্প ভেরিফিকেশন লিস্ট',
   'যুবশক্তি ভেরিফিকেশন লিস্ট',
+  'যুব শক্তি ভেরিফিকেশন তালিকা',
   'ভরসা প্রকল্প PDF তালিকা',
-  'জেলা ভিত্তিক ভেরিফিকেশন তালিকা',
-  'ভরসা প্রকল্প ক্যাম্প',
-  'Yuba Sathi verification list',
-  'ভেরিফিকেশন নথিপত্র',
-  'Bharosa scheme verification list',
-  'Bharsha verification list',
-  'Yuvashakti verification list West Bengal',
-];
+  'ভরসা প্রকল্প জেলা ভিত্তিক তালিকা',
+  'ভরসা প্রকল্প ব্লক ভিত্তিক তালিকা',
+  'ভরসা প্রকল্প গ্রাম পঞ্চায়েত তালিকা',
+  'ভরসা প্রকল্প ভেরিফিকেশন নথিপত্র',
+  'ভরসা প্রকল্প ক্যাম্পের তালিকা',
+  'ভরসা প্রকল্প আবেদন যাচাই তালিকা',
 
+  // English keywords
+  'Bharosa scheme verification list',
+  'Bharosa scheme list West Bengal',
+  'Yuvashakti verification list West Bengal',
+  'Yuva Shakti verification list',
+  'Bharsha scheme verification list',
+  'West Bengal verification list 2026',
+  'Bharosa scheme PDF list',
+  'District wise verification list West Bengal',
+  'Block wise verification list West Bengal',
+  'Gram Panchayat verification list',
+  'Bharosa scheme document verification',
+  'Bharosa scheme beneficiary list',
+
+  // Roman Bengali and common search variations
+  'bharsa prakalpa',
+  'bharsa scheme',
+  'bharsa verification list',
+  'bharsa wb gov in',
+  'bharosa scheme list',
+  'bharasa scheme',
+  'bhorsha scheme',
+  'vorsa scheme list',
+  'vorsa scheme',
+  'varsha scheme',
+  'varsha scheme status check',
+  'jubo shakti',
+  'yuva shakti',
+  'jubo shakti verification list',
+  'bharsa prakalpa verification list',
+  'bharosa prakalpa list'
+];
 const publishedIso = '2026-12-10T10:00:00+05:30';
-const modifiedIso = '2026-12-10T10:00:00+05:30';
+const modifiedIso = '2026-12-11T01:00:00+05:30';
 const publishedDate = '১০ ডিসেম্বর ২০২৬';
+const modifiedDate = '১১ ডিসেম্বর ২০২৬';
 
 const canonicalUrl = `${site.url}/bharosa-scheme-verification-list/`;
 const socialImage = `${site.url}${site.ogImage}`;
 
 type PdfLink = { label: string; href: string };
 type District = { name: string; links: PdfLink[]; note: string };
+
 
 const districts: District[] = [
   {
@@ -39,10 +74,18 @@ const districts: District[] = [
         href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_DARJEELING_FANSIDEOA.pdf',
       },
     ],
-    note: 'অন্যান্য ব্লকের জন্য স্থানীয় অফিসে খোঁজ নিন।',
+    note: 'অন্যান্য ব্লকের জন্য স্থানীয় সরকারি অফিসে যোগাযোগ করুন।',
   },
-  { name: 'কালিম্পং', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
-  { name: 'জলপাইগুড়ি', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'কালিম্পং',
+    links: [],
+    note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।',
+  },
+  {
+    name: 'জলপাইগুড়ি',
+    links: [],
+    note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।',
+  },
   {
     name: 'কোচবিহার',
     links: [
@@ -51,19 +94,23 @@ const districts: District[] = [
         href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_PACHAGARH.pdf',
       },
     ],
-    note: 'অন্যান্য ব্লকের জন্য স্থানীয় অফিসে খোঁজ নিন।',
+    note: 'অন্যান্য ব্লকের জন্য স্থানীয় সরকারি অফিসে যোগাযোগ করুন।',
   },
   {
     name: 'আলিপুরদুয়ার',
     links: [
       {
-        label: 'PDF ডাউনলোড',
+        label: 'PDF: আলিপুরদুয়ার জেলার তালিকা',
         href: 'https://md360news.com/wp-content/uploads/2026/12/Md360news-Alipurduar-compressed.pdf',
       },
     ],
     note: 'ডাউনলোডের আগে জেলা ও ব্লকের নাম মিলিয়ে নিন।',
   },
-  { name: 'উত্তর দিনাজপুর', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'উত্তর দিনাজপুর',
+    links: [],
+    note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।',
+  },
   {
     name: 'দক্ষিণ দিনাজপুর',
     links: [
@@ -72,62 +119,106 @@ const districts: District[] = [
         href: 'https://drive.google.com/file/d/1F4MgYsrjFPjGaUWWuslkAZQUR52iAbm6/view',
       },
     ],
-    note: 'Google Drive লিঙ্কটি তৃতীয় পক্ষের।',
+    note: 'Google Drive লিঙ্কটি তৃতীয় পক্ষের মাধ্যমে হোস্ট করা হয়েছে।',
   },
-  { name: 'হাওড়া', links: [], note: 'স্থানীয় পুরসভা বা ওয়ার্ড অফিসে যোগাযোগ করুন।' },
-  { name: 'হুগলি', links: [], note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।' },
-  { name: 'কলকাতা', links: [], note: 'নিকটস্থ কর্পোরেশন বা ওয়ার্ড অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'হাওড়া',
+    links: [],
+    note: 'স্থানীয় পুরসভা বা ওয়ার্ড অফিসে যোগাযোগ করুন।',
+  },
+  {
+    name: 'হুগলি',
+    links: [],
+    note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।',
+  },
+  {
+    name: 'কলকাতা',
+    links: [],
+    note: 'নিকটস্থ কর্পোরেশন বা ওয়ার্ড অফিসে যোগাযোগ করুন।',
+  },
   {
     name: 'বীরভূম',
     links: [
       {
-        label: 'PDF: নলহাটি-I, কাইথা-II',
+        label: 'PDF: নলহাটি-I, কৈথা-II',
         href: 'https://files.yubashakti.co.in/pdf/birbhum-yuvasathi-list.pdf',
       },
     ],
-    note: 'তালিকাটি যাচাই করে নিন।',
+    note: 'তালিকায় আপনার ব্লকের নাম রয়েছে কি না যাচাই করুন।',
   },
   {
     name: 'উত্তর ২৪ পরগনা',
     links: [
       {
-        label: 'PDF: বাগদা, হেলেঞ্চা',
+        label: 'PDF: বাগদা ব্লক, হেলেঞ্চা GP (১,২৬৭টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/uttar-24-parganas-list-2.pdf',
       },
     ],
-    note: 'তালিকাটি যাচাই করে নিন।',
+    note: 'এই তালিকায় শুধুমাত্র উল্লেখিত ব্লক ও গ্রাম পঞ্চায়েত অন্তর্ভুক্ত রয়েছে।',
   },
-  { name: 'দক্ষিণ ২৪ পরগনা', links: [], note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'দক্ষিণ ২৪ পরগনা',
+    links: [],
+    note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।',
+  },
   {
     name: 'মুর্শিদাবাদ',
     links: [
       {
-        label: 'PDF: তালিকা ১',
+        label: 'PDF: মুর্শিদাবাদ জেলার তালিকা',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad.pdf',
+      },
+      {
+        label: 'PDF: মুর্শিদাবাদ তালিকা ১ (বিকল্প কপি)',
         href: 'https://drive.google.com/file/d/15hfDURvFXj1x_F7YFh5gWvpl2cBR1OLY/view',
       },
       {
         label: 'PDF: ফরাক্কা',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad-farakka.pdf',
+      },
+      {
+        label: 'PDF: ফরাক্কা (বিকল্প কপি)',
         href: 'https://drive.google.com/file/d/1zyip9EdShLL0ke44wPfrC0kr6Kdzww1v/view',
       },
       {
         label: 'PDF: বেণ্ডামঙ্গা',
+        href: 'https://files.yubashakti.co.in/pdf/bendamga-yuvasathi-list.pdf',
+      },
+      {
+        label: 'PDF: বেণ্ডামঙ্গা (বিকল্প কপি)',
         href: 'https://drive.google.com/file/d/1lldN2gWhUP34fBbxHoRKid86sVeggI6g/view',
       },
+      {
+        label: 'PDF: সুতি-I ব্লক, নূরপুর (১,৯৫২টি এন্ট্রি)',
+        href: 'https://files.yubashakti.co.in/pdf/murshidabad-suti-nurpur-list.pdf',
+      },
     ],
-    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+    note: 'মোট ৭টি আলাদা লিঙ্ক রয়েছে। খোলার আগে নিজের ব্লকের নাম মিলিয়ে নিন।',
   },
   {
     name: 'নদিয়া',
     links: [
       {
-        label: 'PDF: শান্তিপুর, আরবান্দি-I',
+        label: 'PDF: শান্তিপুর',
+        href: 'https://files.yubashakti.co.in/pdf/nadia-shantipur.pdf',
+      },
+      {
+        label: 'PDF: শান্তিপুর, আরবান্দি-I (বিকল্প কপি)',
         href: 'https://drive.google.com/file/d/1Bq-OieUiUuw6X_WVtcVVvwE0ITdbQKFM/view',
       },
     ],
-    note: 'Google Drive লিঙ্কটি তৃতীয় পক্ষের।',
+    note: 'দুটি আলাদা লিঙ্ক রয়েছে। ব্লক ও গ্রাম পঞ্চায়েতের নাম মিলিয়ে নিন।',
   },
-  { name: 'মালদা', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
-  { name: 'পশ্চিম বর্ধমান', links: [], note: 'স্থানীয় পুরসভা বা BDO অফিসে যোগাযোগ করুন।' },
+    {
+    name: 'মালদা',
+    links: [],
+    note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।',
+  },
+  {
+    name: 'পশ্চিম বর্ধমান',
+    links: [],
+    note: 'স্থানীয় পুরসভা বা BDO অফিসে যোগাযোগ করুন।',
+  },
   {
     name: 'পূর্ব বর্ধমান',
     links: [
@@ -136,59 +227,71 @@ const districts: District[] = [
         href: 'https://drive.google.com/file/d/1UrWFWiTO1IQQLo-I0JYviRFr-cGXJqhr/view',
       },
       {
-        label: 'PDF: তালিকা ২',
+        label: 'PDF: পূর্ব বর্ধমান তালিকা ২',
         href: 'https://md360news.com/wp-content/uploads/2026/12/Md360website-compressed.pdf',
       },
     ],
-    note: 'দুটি আলাদা লিঙ্ক—সঠিক এলাকা মিলিয়ে নিন।',
+    note: 'খোলার আগে নিজের ব্লক ও গ্রাম পঞ্চায়েতের নাম মিলিয়ে নিন।',
   },
   {
     name: 'পশ্চিম মেদিনীপুর',
     links: [
       {
-        label: 'PDF: গড়বেতা-II, মাকলি',
+        label: 'PDF: মাকলি (১,১৭২টি এন্ট্রি) ও গড়বেতা-II',
         href: 'https://files.yubashakti.co.in/pdf/paschim-medinipur-list.pdf',
       },
     ],
-    note: 'তালিকাটি যাচাই করে নিন।',
+    note: 'আপনার ব্লক বা গ্রাম পঞ্চায়েত এই তালিকায় অন্তর্ভুক্ত রয়েছে কি না যাচাই করুন।',
   },
   {
     name: 'পূর্ব মেদিনীপুর',
     links: [
       {
-        label: 'PDF: এগরা-II, বসুদেবপুর',
+        label: 'PDF: এগরা-II ব্লক, বসুদেবপুর GP (১,২১৭টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/purba-medinipur-list.pdf',
       },
       {
         label: 'PDF: মহম্মদপুর-II',
-        href: 'https://drive.google.com/file/d/1eKQoN7_bL5_IlZf2r1mS3QXF8xlNInD0/view?usp=sharing',
+        href: 'https://drive.google.com/file/d/1eKQoN7_bL5_IlZf2r1mS3QXF8xlNInD0/view',
       },
     ],
-    note: 'দুটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+    note: 'দুটি আলাদা লিঙ্ক রয়েছে। ব্লক ও গ্রাম পঞ্চায়েতের নাম মিলিয়ে নিন।',
   },
   {
     name: 'পুরুলিয়া',
     links: [
       {
-        label: 'PDF: মানবাজার-I, বামনিমাঝিহিরা',
+        label: 'PDF: মানবাজার-I ব্লক, বামনিমাঝিহিরা GP (৯২৫টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/purulia-list-1.pdf',
       },
       {
-        label: 'PDF: চন্দ্র-পাইরাচালি',
+        label: 'PDF: মানবাজার-I ব্লক, চন্দ্র-পাইরাচালি GP (১,১৫০টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/purulia-list-2.pdf',
       },
       {
-        label: 'PDF: তালিকা ৩',
+        label: 'PDF: পুরুলিয়া জেলার তালিকা',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-bharsha.pdf',
+      },
+      {
+        label: 'PDF: পুরুলিয়ার অতিরিক্ত তালিকা (বিকল্প কপি)',
         href: 'https://drive.google.com/file/d/15RINvP6c2LQOLgbiTGy-RF5qNPBKpLDR/view',
       },
     ],
-    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+    note: 'মোট ৪টি লিঙ্ক রয়েছে। নিজের ব্লক ও গ্রাম পঞ্চায়েত অনুযায়ী সঠিক তালিকা খুলুন।',
   },
   {
     name: 'বাঁকুড়া',
     links: [
       {
-        label: 'PDF: হিড়বাঁধ, গোপালপুর',
+        label: 'PDF: বাঁকুড়া-II ব্লক, পুরন্দরপুর GP (১,২৯২টি এন্ট্রি)',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-list-7.pdf',
+      },
+      {
+        label: 'PDF: গোপালপুর, মসিয়াড়া ও বাহারামুড়ি (সম্মিলিত তালিকা)',
+        href: 'https://files.yubashakti.co.in/pdf/bankura.pdf',
+      },
+      {
+        label: 'PDF: গোপালপুর',
         href: 'https://files.yubashakti.co.in/pdf/bankura-gopalpur-list.pdf',
       },
       {
@@ -199,24 +302,84 @@ const districts: District[] = [
         label: 'PDF: বাহারামুড়ি',
         href: 'https://files.yubashakti.co.in/pdf/bankura-baharamuri-list.pdf',
       },
+      {
+        label: 'PDF: রাঙা ও মালিয়ান',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-ranga-maliyan-list.pdf',
+      },
     ],
-    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+    note: 'মোট ৬টি লিঙ্ক রয়েছে। নিজের গ্রাম পঞ্চায়েত অনুযায়ী সঠিক PDF খুলুন।',
   },
   {
     name: 'ঝাড়গ্রাম',
     links: [
       {
-        label: 'PDF: নয়াগ্রাম, বালিগেড়িয়া',
+        label: 'PDF: নয়াগ্রাম ব্লক, বালিগেড়িয়া (৯৬৩টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/jhargram-baligeria-list.pdf',
       },
       {
-        label: 'PDF: বারাখাকরি',
+        label: 'PDF: বালিগেড়িয়া (বিকল্প কপি)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram.pdf',
+      },
+      {
+        label: 'PDF: নয়াগ্রাম ব্লক, বারাখাকরি (৭১৫টি এন্ট্রি)',
         href: 'https://files.yubashakti.co.in/pdf/jhargram-barakhakri-list.pdf',
       },
+      {
+        label: 'PDF: বিনপুর-I ব্লক, সিজুয়া (৮৬২টি এন্ট্রি)',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-sijua-list.pdf',
+      },
     ],
-    note: 'দুটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+    note: 'মোট ৪টি লিঙ্ক রয়েছে। ব্লক ও গ্রাম পঞ্চায়েতের নাম মিলিয়ে নিন।',
   },
 ];
+
+const firstPdfLink = districts.find(
+  (district) => district.links.length > 0
+)?.links[0];
+
+const documentGroups = [
+  {
+    title: 'আবেদনকারীর ব্যক্তিগত নথিপত্র',
+    items: [
+      'আধার কার্ড',
+      'ভোটার কার্ড (EPIC)',
+      'প্যান কার্ড',
+      'সাম্প্রতিক পাসপোর্ট সাইজের ছবি',
+      'শিক্ষাগত মার্কশিট ও শংসাপত্র',
+      'জাতিগত শংসাপত্র (প্রযোজ্য ক্ষেত্রে)',
+    ],
+  },
+  {
+    title: 'বাবার প্রয়োজনীয় নথিপত্র',
+    items: [
+      'বাবার আধার কার্ড',
+      'বাবার প্যান কার্ড',
+      'বাবার ভোটার কার্ড',
+    ],
+  },
+  {
+    title: 'মায়ের প্রয়োজনীয় নথিপত্র',
+    items: [
+      'মায়ের আধার কার্ড',
+      'মায়ের প্যান কার্ড',
+      'মায়ের ভোটার কার্ড',
+    ],
+  },
+  {
+    title: 'বিবাহিত আবেদনকারীদের জন্য',
+    items: [
+      'স্বামী বা স্ত্রীর আধার কার্ড',
+      'স্বামী বা স্ত্রীর প্যান কার্ড',
+    ],
+  },
+  {
+    title: 'অন্যান্য প্রয়োজনীয় নথিপত্র',
+    items: [
+      'স্ব-ঘোষণাপত্র (Self-Declaration Form)। প্রাপ্ত তথ্য অনুযায়ী, এটি পঞ্চায়েত বা ওয়ার্ড অফিস থেকে পাওয়া যেতে পারে। আগে থেকে এর প্রাপ্যতা নিশ্চিত করে নিন।',
+    ],
+  },
+];
+
 
 const faqs = [
   {
@@ -314,7 +477,7 @@ const faqSchema = {
   title={pageTitle}
   description={pageDescription}
   keywords={pageKeywords}
-  hasEnglish={false}
+  hasEnglish={true}
   ogType="article"
   publishedTime={publishedIso}
   modifiedTime={modifiedIso}
@@ -330,7 +493,7 @@ const faqSchema = {
   <span class="eyebrow">সর্বশেষ তথ্য · {publishedDate}</span>
   <h1 class="page-title">যুবশক্তি ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬</h1>
   <p class="article-meta">
-    প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {publishedDate} · bharsa.in
+    প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {modifiedDate} · bharsa.in
   </p>
 
   <p class="lead">
@@ -362,6 +525,40 @@ const faqSchema = {
     </a>
   </div>
 
+  <section class="pdf-spotlight" aria-labelledby="pdf-spotlight-title">
+    <div class="pdf-spotlight-icon" aria-hidden="true">
+      <span class="pdf-file-corner">PDF</span>
+      <span class="pdf-file-lines"></span>
+    </div>
+    <div class="pdf-spotlight-body">
+      <h2 id="pdf-spotlight-title">ভেরিফিকেশন তালিকা PDF — দেখুন ও পড়ুন</h2>
+      <p>
+        জেলাভিত্তিক ভেরিফিকেশন তালিকা <strong>PDF ফাইল</strong> আকারে দেওয়া হয়েছে। এই PDFগুলি
+        খুলে নাম খোঁজা বা পড়ার জন্য ব্যবহার করা হয়। এগুলি ওয়েবপেজ নয়—ব্রাউজার বা ফোনে PDF ভিউয়ার
+        অথবা ডাউনলোডের অপশন দেখাতে পারে।
+      </p>
+      <div class="pdf-actions">
+        <a class="button" href="#district-list">সব জেলার PDF তালিকা দেখুন ↓</a>
+        {firstPdfLink && (
+          <a
+            class="button secondary pdf-open-button"
+            href={firstPdfLink.href}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label={`${firstPdfLink.label.replace(/^PDF:\s*/, '')} — PDF ভেরিফিকেশন তালিকা (নতুন ট্যাবে খুলবে)`}
+          >
+            <span class="pdf-chip" aria-hidden="true">PDF</span>
+            {firstPdfLink.label.replace(/^PDF:\s*/, '')} খুলুন ↗
+          </a>
+        )}
+      </div>
+      <p class="small-note">
+        PDF ফাইলগুলি নতুন ট্যাবে খুলবে এবং তৃতীয় পক্ষের ওয়েবসাইটে hosted থাকতে পারে। পড়ার আগে
+        জেলা ও ব্লকের নাম মিলিয়ে নিন এবং তালিকা থেকে ব্যক্তিগত তথ্য শেয়ার করবেন না।
+      </p>
+    </div>
+  </section>
+
   <nav class="toc" aria-label="এই পাতার বিষয়বস্তু">
     <div class="toc-title">এই পাতায় যা থাকছে</div>
     <ol>
@@ -378,7 +575,7 @@ const faqSchema = {
   <section id="verification" class="section article-section">
     <h2>১. কাদের ভেরিফিকেশন করা হতে পারে?</h2>
     <p>
-      মূল লেখায় দেওয়া তথ্য অনুযায়ী, আগে যুবসাথী প্রকল্পে আবেদন করা কয়েক ধরনের আবেদনকারীর তথ্য
+      উপলব্ধ তথ্য অনুযায়ী, আগে যুবসাথী প্রকল্পে আবেদন করা কয়েক ধরনের আবেদনকারীর তথ্য
       যাচাইয়ের কথা বলা হয়েছে। তবে এই শ্রেণিগুলির ক্ষেত্রে বর্তমান সরকারি নির্দেশিকা ও স্থানীয়
       প্রশাসনের বিজ্ঞপ্তিই চূড়ান্ত বলে গণ্য হবে।
     </p>
@@ -424,49 +621,22 @@ const faqSchema = {
   <section id="documents" class="section article-section">
     <h2>৩. ভেরিফিকেশনের জন্য কী কী নথিপত্র লাগতে পারে?</h2>
     <p>
-      মূল লেখায় উল্লেখ করা নথিগুলিকে নিচে বিভাগ অনুযায়ী সাজানো হয়েছে। এগুলি একটি
+      প্রস্তুতির জন্য উল্লেখিত নথিগুলিকে নিচে বিভাগ অনুযায়ী সাজানো হয়েছে। এগুলি একটি
       প্রস্তুতিমূলক তালিকা—সব আবেদনকারীর ক্ষেত্রে সব নথি বাধ্যতামূলক, এমন দাবি করা হচ্ছে না।
       ক্যাম্পে যাওয়ার আগে সরকারি নির্দেশিকা বা সংশ্লিষ্ট অফিস থেকে চূড়ান্ত তালিকা জেনে নিন।
     </p>
 
     <div class="document-grid">
-      <article class="document-card">
-        <h3>আবেদনকারীর নিজের নথি</h3>
-        <ul class="checklist">
-          <li>আধার কার্ড</li>
-          <li>ভোটার কার্ড</li>
-          <li>প্যান কার্ড</li>
-          <li>পাসপোর্ট সাইজের ছবি</li>
-          <li>শিক্ষাগত যোগ্যতার মার্কশিট ও শংসাপত্র</li>
-          <li>জাতিগত শংসাপত্র (প্রযোজ্য হলে)</li>
-        </ul>
-      </article>
-
-      <article class="document-card">
-        <h3>পিতা-মাতার নথি</h3>
-        <ul class="checklist">
-          <li>পিতার আধার, প্যান ও ভোটার কার্ড</li>
-          <li>মাতার আধার, প্যান ও ভোটার কার্ড</li>
-        </ul>
-      </article>
-
-      <article class="document-card">
-        <h3>বিবাহিত আবেদনকারীর ক্ষেত্রে</h3>
-        <ul class="checklist">
-          <li>স্বামী বা স্ত্রীর আধার কার্ড</li>
-          <li>স্বামী বা স্ত্রীর প্যান কার্ড</li>
-        </ul>
-      </article>
-
-      <article class="document-card">
-        <h3>অন্যান্য</h3>
-        <ul class="checklist">
-          <li>
-            স্বঘোষণাপত্র—মূল লেখায় বলা হয়েছে, এটি পঞ্চায়েত বা ওয়ার্ড অফিস থেকে দেওয়া হতে পারে।
-            আগে সংশ্লিষ্ট অফিসে নিশ্চিত করুন।
-          </li>
-        </ul>
-      </article>
+      {documentGroups.map((group) => (
+        <article class="document-card">
+          <h3>{group.title}</h3>
+          <ul class="checklist">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
 
     <p class="small-note">
@@ -478,7 +648,7 @@ const faqSchema = {
   <section id="district-list" class="section article-section">
     <h2>৪. জেলা অনুযায়ী ভেরিফিকেশন তালিকার লিঙ্ক</h2>
     <p>
-      নিচে মূল সরবরাহ করা HTML-এ থাকা জেলা ও PDF লিঙ্কগুলি সাজিয়ে রাখা হয়েছে। প্রতিটি লিঙ্কে
+      নিচে জেলা ও PDF লিঙ্কগুলি সাজিয়ে রাখা হয়েছে। প্রতিটি লিঙ্কে
       ক্লিক করার আগে মনে রাখবেন—এগুলি তৃতীয় পক্ষের ওয়েবসাইট বা Google Drive-এ থাকা ফাইল হতে
       পারে। লিঙ্ক থাকা মানেই সেটি সরকারি ভাবে যাচাইকৃত বা সর্বশেষ তালিকা, এমন নয়।
     </p>
@@ -502,7 +672,7 @@ const faqSchema = {
           <tr>
             <th scope="col">ক্রম</th>
             <th scope="col">জেলা</th>
-            <th scope="col">মূল HTML-এ দেওয়া লিঙ্ক / অবস্থা</th>
+            <th scope="col">এই পৃষ্ঠায় দেওয়া লিঙ্ক / অবস্থা</th>
           </tr>
         </thead>
         <tbody>
@@ -516,8 +686,17 @@ const faqSchema = {
                     <span class="badge badge-ok">PDF লিঙ্ক আছে</span>
                     <div class="pdf-links">
                       {district.links.map((link) => (
-                        <a href={link.href} target="_blank" rel="nofollow noopener noreferrer">
-                          {link.label} ↗
+                        <a
+                          class="pdf-link"
+                          href={link.href}
+                          target="_blank"
+                          rel="nofollow noopener noreferrer"
+                          title={`${link.label.replace(/^PDF:\s*/, '')} — PDF ভেরিফিকেশন তালিকা`}
+                          aria-label={`${link.label.replace(/^PDF:\s*/, '')} — PDF ভেরিফিকেশন তালিকা (নতুন ট্যাবে খুলবে)`}
+                        >
+                          <span class="pdf-chip" aria-hidden="true">PDF</span>
+                          <span>{link.label.replace(/^PDF:\s*/, '')}</span>
+                          <span class="pdf-open-mark" aria-hidden="true">↗</span>
                         </a>
                       ))}
                     </div>
@@ -525,7 +704,7 @@ const faqSchema = {
                   </>
                 ) : (
                   <>
-                    <span class="badge badge-neutral">মূল লেখায় লিঙ্ক নেই</span>
+                    <span class="badge badge-neutral">এই পৃষ্ঠায় PDF লিঙ্ক দেওয়া নেই</span>
                     <p class="district-note">{district.note}</p>
                   </>
                 )}
@@ -537,7 +716,7 @@ const faqSchema = {
     </div>
 
     <p class="small-note">
-      তালিকার লিঙ্কগুলি মূল HTML-এ সরবরাহ করা হয়েছিল। এই সংস্করণে লিঙ্কগুলির সরকারি অনুমোদন,
+      তালিকার লিঙ্কগুলি এই পৃষ্ঠায় সংকলিত হয়েছে। এই সংস্করণে লিঙ্কগুলির সরকারি অনুমোদন,
       ফাইলের বিষয়বস্তু বা বর্তমানে সচল থাকা স্বাধীনভাবে নিশ্চিত করা হয়নি। প্রকাশের আগে প্রতিটি
       PDF আলাদাভাবে পরীক্ষা করুন। বাহ্যিক লিঙ্কগুলি <strong>nofollow</strong> হিসাবে চিহ্নিত।
     </p>
@@ -617,6 +796,13 @@ const faqSchema = {
           <p>ভাতা, যোগ্যতা, ১৫টি নথি ও ভেরিফিকেশন প্রক্রিয়া একসাথে দেখুন।</p>
         </div>
       </a>
+      <a href="/en/bharosa-scheme-verification-list/" class="guide-card" lang="en" hreflang="en-IN">
+        <span class="guide-icon" aria-hidden="true">🌐</span>
+        <div>
+          <h3>English version</h3>
+          <p>Read this verification list page in English.</p>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -630,7 +816,7 @@ const faqSchema = {
   </div>
 
   <div class="last-updated">
-    <strong>তথ্য হালনাগাদ:</strong> {publishedDate}। কোনও লিঙ্ক বা তথ্য পরিবর্তিত হলে যাচাই করে
+    <strong>তথ্য হালনাগাদ:</strong> {modifiedDate}। কোনও লিঙ্ক বা তথ্য পরিবর্তিত হলে যাচাই করে
     এই পেজ আপডেট করুন।
     <br />
     <a class="back-top" href="#top">↑ পৃষ্ঠার উপরে ফিরে যান</a>
@@ -728,15 +914,117 @@ const faqSchema = {
     outline-offset: 3px;
   }
 
+  .pdf-spotlight {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 26px 0;
+    padding: 22px 24px;
+    border: 1px solid #f0c7a8;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff8f2 0%, #fff 100%);
+    box-shadow: 0 6px 18px rgba(138, 43, 0, 0.06);
+  }
+
+  .pdf-spotlight h2 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+  }
+
+  .pdf-spotlight p {
+    margin: 0 0 12px;
+  }
+
+  .pdf-spotlight-icon {
+    position: relative;
+    flex: 0 0 74px;
+    height: 92px;
+    border: 2px solid #c93b2e;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(201, 59, 46, 0.16);
+  }
+
+  .pdf-file-corner {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    padding: 4px 9px;
+    border-radius: 6px 0 8px 0;
+    background: #c93b2e;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .pdf-file-lines {
+    position: absolute;
+    right: 12px;
+    bottom: 16px;
+    left: 12px;
+    height: 34px;
+    border-top: 3px solid #e7b8b3;
+    border-bottom: 3px solid #e7b8b3;
+  }
+
+  .pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 10px;
+  }
+
+  .pdf-chip {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #c93b2e;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .pdf-open-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdf-open-mark {
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+
   .pdf-links {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin-top: 8px;
   }
 
-  .pdf-links a {
+  .pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 11px;
+    border: 1px solid #f0c7a8;
+    border-radius: 8px;
+    background: #fffaf6;
+    color: #8a2b00;
     font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .pdf-link:hover {
+    border-color: #d95300;
+    background: #fff3e8;
+    text-decoration: underline;
   }
 
   .district-note {
@@ -792,6 +1080,21 @@ const faqSchema = {
 
     .document-grid {
       grid-template-columns: 1fr;
+    }
+
+    .pdf-spotlight {
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .pdf-spotlight-icon {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 72px;
+    }
+
+    .pdf-link {
+      width: 100%;
     }
   }
 </style>

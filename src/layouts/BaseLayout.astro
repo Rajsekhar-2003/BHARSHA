@@ -294,6 +294,11 @@ const safeJson = (data: unknown) =>
             {nav.map((item) => (
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
             ))}
+            {isEn && (
+              <a href="/en/bharosa-scheme-verification-list/" aria-current={isActive('/en/bharosa-scheme-verification-list/') ? 'page' : undefined}>
+                Verification list
+              </a>
+            )}
             {!isEn && (
               <a href="/bharosa-scheme-verification-list/" aria-current={isActive('/bharosa-scheme-verification-list/') ? 'page' : undefined}>
                 ভেরিফিকেশন তালিকা
@@ -331,7 +336,7 @@ const safeJson = (data: unknown) =>
           <strong>{isEn ? 'Explore' : 'আরও জানুন'}</strong>
           {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
           <a href={isEn ? '/en/important-rules/' : '/important-rules/'}>{isEn ? 'Important rules' : 'গুরুত্বপূর্ণ নিয়ম'}</a>
-          <a href="/bharosa-scheme-verification-list/">{isEn ? 'Verification list (Bengali)' : 'ভেরিফিকেশন তালিকা'}</a>
+          <a href={isEn ? '/en/bharosa-scheme-verification-list/' : '/bharosa-scheme-verification-list/'}>{isEn ? 'Verification list (PDF)' : 'ভেরিফিকেশন তালিকা'}</a>
           <a href="/bharosa-scheme-2027-complete-guide/">{isEn ? 'Complete guide 2027 (Bengali)' : 'সম্পূর্ণ নির্দেশিকা ২০২৭'}</a>
           <a href={isEn ? '/en/latest-updates/' : '/latest-updates/'}>{isEn ? 'Latest updates' : 'সর্বশেষ আপডেট'}</a>
           <a href={isEn ? '/en/disclaimer/' : '/disclaimer/'}>{isEn ? 'Disclaimer' : 'দাবিত্যাগ'}</a>
