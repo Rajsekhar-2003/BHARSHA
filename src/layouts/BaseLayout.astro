@@ -10,7 +10,12 @@ interface Props {
   lang?: 'bn' | 'en';
   noindex?: boolean;
   image?: string;
+  imageAlt?: string;
   keywords?: string[];
+  hasEnglish?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -20,7 +25,12 @@ const {
   lang = 'bn',
   noindex = false,
   image,
+  imageAlt,
   keywords: customKeywords,
+  hasEnglish = true,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 // English translations for the nav menu
@@ -174,7 +184,10 @@ const safeJson = (data: unknown) =>
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+<<<<<<< HEAD
     
+=======
+>>>>>>> a1c2b56 (Update Bharosa website)
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywordList} />
@@ -182,18 +195,18 @@ const safeJson = (data: unknown) =>
     <meta name="author" content="Bharsha Information Guide" />
     <meta name="application-name" content="Bharsha" />
     <link rel="canonical" href={canonical} />
-    {!noindex && <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />}
-    {!noindex && <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />}
+    {!noindex && hasEnglish && <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />}
+    {!noindex && hasEnglish && <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />}
+    {!noindex && hasEnglish && <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     <meta name="googlebot" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     <meta name="bingbot" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
 
     <!-- Social Media Meta -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={isEn ? 'en_IN' : 'bn_IN'} />
-    <meta property="og:locale:alternate" content={isEn ? 'bn_IN' : 'en_IN'} />
+    {hasEnglish && <meta property="og:locale:alternate" content={isEn ? 'bn_IN' : 'en_IN'} />}
     <meta property="og:site_name" content="Bharsha | ভরসা" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -203,13 +216,16 @@ const safeJson = (data: unknown) =>
     {ogImageUrl && <meta property="og:image:type" content="image/png" />}
     {ogImageUrl && <meta property="og:image:width" content="1200" />}
     {ogImageUrl && <meta property="og:image:height" content="630" />}
-    {ogImageUrl && <meta property="og:image:alt" content={pageTitle} />}
+    {ogImageUrl && <meta property="og:image:alt" content={imageAlt ?? pageTitle} />}
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {ogType === 'article' && <meta property="article:author" content="Bharsha" />}
 
     <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
-    {ogImageUrl && <meta name="twitter:image:alt" content={pageTitle} />}
+    {ogImageUrl && <meta name="twitter:image:alt" content={imageAlt ?? pageTitle} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -250,8 +266,12 @@ const safeJson = (data: unknown) =>
           
           <div class="language-switch" role="group" aria-label={langLabel}>
             <a href={bnPath} lang="bn" hreflang="bn-IN" aria-current={!isEn ? 'page' : undefined}>বাংলা</a>
-            <span aria-hidden="true">|</span>
-            <a href={enPath} lang="en" hreflang="en-IN" aria-current={isEn ? 'page' : undefined}>English</a>
+            {hasEnglish && (
+              <>
+                <span aria-hidden="true">|</span>
+                <a href={enPath} lang="en" hreflang="en-IN" aria-current={isEn ? 'page' : undefined}>English</a>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -278,6 +298,11 @@ const safeJson = (data: unknown) =>
             {nav.map((item) => (
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
             ))}
+            {!isEn && (
+              <a href="/bharosa-scheme-verification-list/" aria-current={isActive('/bharosa-scheme-verification-list/') ? 'page' : undefined}>
+                ভেরিফিকেশন তালিকা
+              </a>
+            )}
             <a class="nav-apply" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
               {portalLabel} ↗
             </a>
@@ -310,6 +335,8 @@ const safeJson = (data: unknown) =>
           <strong>{isEn ? 'Explore' : 'আরও জানুন'}</strong>
           {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
           <a href={isEn ? '/en/important-rules/' : '/important-rules/'}>{isEn ? 'Important rules' : 'গুরুত্বপূর্ণ নিয়ম'}</a>
+          <a href="/bharosa-scheme-verification-list/">{isEn ? 'Verification list (Bengali)' : 'ভেরিফিকেশন তালিকা'}</a>
+          <a href="/bharosa-scheme-2027-complete-guide/">{isEn ? 'Complete guide 2027 (Bengali)' : 'সম্পূর্ণ নির্দেশিকা ২০২৭'}</a>
           <a href={isEn ? '/en/latest-updates/' : '/latest-updates/'}>{isEn ? 'Latest updates' : 'সর্বশেষ আপডেট'}</a>
           <a href={isEn ? '/en/disclaimer/' : '/disclaimer/'}>{isEn ? 'Disclaimer' : 'দাবিত্যাগ'}</a>
           <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy policy' : 'গোপনীয়তা নীতি'}</a>

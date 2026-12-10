@@ -1,0 +1,537 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
+
+const pageTitle = 'ভরসা প্রকল্প ২০২৭: কারা পাবেন, কী কী নথি লাগবে?';
+const pageHeading = 'ভরসা প্রকল্প ২০২৭: কারা পাবেন, কী কী নথি লাগবে? সম্পূর্ণ নির্দেশিকা';
+const pageDescription =
+  'ভরসা প্রকল্প ২০২৭-এ কারা পাবেন, স্নাতকদের ₹২,০০০ ও নন-গ্র্যাজুয়েটদের ₹১,৫০০ ভাতা, ১৫টি নথি, বাদ পড়ার শর্ত ও ভেরিফিকেশন প্রক্রিয়া জানুন।';
+
+const pageKeywords = [
+  'ভরসা প্রকল্প ২০২৭',
+  'BHARSHA scheme eligibility',
+  'ভরসা প্রকল্প কারা পাবেন',
+  'ভরসা প্রকল্প নথি',
+  'Bharosa Scheme documents',
+  'yuvashakti bharosa scheme',
+  'bharosa scheme 2000 1500',
+  'bharosa scheme verification',
+  'ভরসা প্রকল্প আবেদন',
+  'Yuba Sathi scheme 2027',
+  'Yuba Sathi bharosa scheme',
+  'ভরসা প্রকল্প সম্পূর্ণ নির্দেশিকা',
+];
+
+const publishedIso = '2026-12-10T10:00:00+05:30';
+const modifiedIso = '2026-12-10T10:00:00+05:30';
+const publishedDate = '১০ ডিসেম্বর ২০২৬';
+
+const canonicalUrl = `${site.url}/bharosa-scheme-2027-complete-guide/`;
+const socialImage = `${site.url}${site.ogImage}`;
+
+const documents = [
+  { title: 'আধার কার্ড', detail: 'আবেদনকারী, বাবা-মা এবং প্রযোজ্য ক্ষেত্রে স্বামী/স্ত্রীর আধার।' },
+  { title: 'ভোটার কার্ড (EPIC)', detail: 'আবেদনকারীর ভোটার পরিচয়পত্র ও EPIC নম্বর।' },
+  { title: 'প্যান কার্ড', detail: 'আবেদনকারী এবং প্রযোজ্য ক্ষেত্রে বাবা-মা ও স্বামী/স্ত্রীর প্যান।' },
+  { title: 'নাম ও ঠিকানা', detail: 'আবেদনকারীর নাম ও স্থায়ী বাসস্থানের ঠিকানা।' },
+  { title: 'পারিবারিক তথ্য', detail: 'বাবা-মা এবং স্বামী/স্ত্রীর নাম।' },
+  { title: 'সচল মোবাইল নম্বর', detail: 'সঠিক ও কার্যকর মোবাইল নম্বর।' },
+  { title: 'জন্মতারিখের প্রমাণ', detail: 'জন্মতারিখ ও তার প্রমাণপত্র।' },
+  { title: 'শিক্ষাগত শংসাপত্র', detail: 'মাধ্যমিক বা সমতুল্য সার্টিফিকেট; স্নাতক হলে ডিগ্রি সার্টিফিকেট।' },
+  { title: 'ITI/ভোকেশনাল সার্টিফিকেট', detail: 'প্রযোজ্য ক্ষেত্রে আইটিআই বা বৃত্তিমূলক প্রশিক্ষণের শংসাপত্র।' },
+  { title: 'ব্যাঙ্কের তথ্য', detail: 'অ্যাকাউন্ট নম্বর, ব্যাঙ্কের নাম, শাখা ও IFSC কোড।' },
+  { title: 'অন্নপূর্ণা স্ট্যাটাস', detail: 'অন্নপূর্ণা যোজনার সুবিধা পাচ্ছেন কি না তার প্রমাণ।' },
+  { title: 'অন্যান্য সুরক্ষা প্রকল্পের প্রমাণ', detail: 'অন্য কোনো সরকারি সামাজিক সুরক্ষা প্রকল্পের সুবিধা পেলে তার নথি।' },
+  { title: 'জাতিগত সার্টিফিকেট', detail: 'প্রযোজ্য ক্ষেত্রে SC/ST/OBC সার্টিফিকেট।' },
+  { title: 'ধর্ম সংক্রান্ত তথ্য', detail: 'প্রয়োজনীয় তথ্য।' },
+  { title: 'পরিবারের আবেদন সংখ্যা', detail: 'একই পরিবার থেকে কতজন আবেদন করেছেন তার হিসাব।' },
+];
+
+const faqs = [
+  {
+    q: 'পশ্চিমবঙ্গের ভরসা প্রকল্পে কারা আবেদন করতে পারবেন?',
+    a: 'পশ্চিমবঙ্গের স্থায়ী বাসিন্দা, শিক্ষিত অথচ কর্মহীন যুবক-যুবতীরা (২১–৪৫ বছর) আবেদন করতে পারবেন। স্নাতক ও অস্নাতক—উভয় শ্রেণির আবেদনকারীরাই যোগ্য।',
+  },
+  {
+    q: 'ভরসা প্রকল্পে আবেদনের জন্য বয়স কত হতে হবে?',
+    a: '২০২৭ সালের ১ জানুয়ারি তারিখ অনুযায়ী আবেদনকারীর বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।',
+  },
+  {
+    q: 'কী কী নথি প্রয়োজন?',
+    a: 'আধার, ভোটার কার্ড, প্যান কার্ড, স্থায়ী ঠিকানা, পারিবারিক তথ্য, সচল মোবাইল নম্বর, ব্যাঙ্ক অ্যাকাউন্টের বিবরণ, শিক্ষাগত শংসাপত্র এবং প্রযোজ্য ক্ষেত্রে SC/ST/OBC সার্টিফিকেট। মোট ১৫টি নথি যাচাই করা হবে।',
+  },
+  {
+    q: 'অন্য সরকারি প্রকল্পের সুবিধা পেলে কি আবেদন করা যাবে?',
+    a: 'অন্নপূর্ণা বা অন্য সামাজিক সুরক্ষা প্রকল্পের সুবিধাভোগীরা সাধারণভাবে ভরসা প্রকল্পের আর্থিক সাহায্য পাবেন না। তবে ‘মানবিক’ প্রকল্পের প্রতিবন্ধী পেনশনপ্রাপকদের ক্ষেত্রে ব্যতিক্রম রয়েছে।',
+  },
+  {
+    q: 'সুবিধা কত বছর পর্যন্ত পাওয়া যাবে?',
+    a: 'কর্মহীন হিসেবে সর্বাধিক পাঁচ বছর এই প্রকল্পের সুবিধা পাওয়া যাবে। তবে চাকরি পেলে যোগ্যতা পুনরায় যাচাই করা হবে।',
+  },
+  {
+    q: 'চাকরি পেলে কি সাহায্য বন্ধ হয়ে যাবে?',
+    a: 'হ্যাঁ। প্রকল্পের সুবিধা যাতে শুধুমাত্র যোগ্য বেকার যুবক-যুবতীরাই পান, তার জন্য নিয়মিত তথ্য যাচাইয়ের ব্যবস্থা রাখা হয়েছে। কেউ চাকরি পেলে সংশ্লিষ্ট দফতরের মাধ্যমে তথ্য যাচাই করে সুবিধা বন্ধ করা হবে।',
+  },
+];
+
+const bnNumber = (value: number) =>
+  String(value).replace(/\d/g, (digit) => '০১২৩৪৫৬৭৮৯'[Number(digit)]);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageHeading,
+  description: pageDescription,
+  inLanguage: 'bn-IN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: socialImage,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    name: 'Bharsha | ভরসা',
+    url: site.url,
+  },
+  about: {
+    '@type': 'GovernmentService',
+    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
+    serviceType: 'Financial Assistance',
+    areaServed: {
+      '@type': 'State',
+      name: 'West Bengal',
+    },
+  },
+  keywords: pageKeywords.join(', '),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang="bn"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  hasEnglish={false}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  imageAlt="ভরসা প্রকল্প ২০২৭ সম্পূর্ণ নির্দেশিকা"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb"><a href="/">হোম</a> / <a href="/latest-updates/">সর্বশেষ আপডেট</a> / সম্পূর্ণ নির্দেশিকা</p>
+
+  <span class="eyebrow">সর্বশেষ আপডেট · {publishedDate}</span>
+  <h1 class="page-title">{pageHeading}</h1>
+  <p class="article-meta">
+    প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {publishedDate} · bharsa.in
+  </p>
+
+  <p class="lead">
+    রাজ্যের কর্মহীন যুবক-যুবতীদের জন্য ‘ভরসা’ (BHARSHA) প্রকল্প চালু করেছে রাজ্য সরকার।
+    <strong>২০২৭ সালের ১ জানুয়ারি</strong> থেকে এই প্রকল্পের সুবিধা পাবেন আবেদনকারীরা।
+    উপভোক্তাদের জন্য ইতিমধ্যেই স্ট্যান্ডার্ড অপারেটিং প্রসিডিওর (SOP) প্রকাশ করেছে রাজ্যের
+    যুব কল্যাণ ও ক্রীড়া দপ্তর।
+  </p>
+  <p>
+    স্নাতক এবং অস্নাতক—দুই শ্রেণির আবেদনকারীরাই এই প্রকল্পের আওতায় আসতে পারবেন। তবে ২০২৭ সালের
+    ১ জানুয়ারি তারিখে আবেদনকারীর বয়স <strong>২১ থেকে ৪৫ বছরের</strong> মধ্যে হতে হবে। এই প্রকল্পের
+    সুবিধা পেতে কী কী যোগ্যতা প্রয়োজন, কী নথি লাগবে এবং কারা বাদ পড়বেন—জেনে নিন বিস্তারিত।
+  </p>
+
+  <div class="callout">
+    <strong>📌 অফিসিয়াল ওয়েবসাইট</strong>
+    <p>
+      <a href={site.officialUrl} target="_blank" rel="noopener noreferrer">bharsha.wb.gov.in</a><br />
+      <strong>অ্যাপ:</strong> ‘BHARSHA’ নামে অ্যাপ ডাউনলোড করা যাবে।<br />
+      <strong>আবেদন শুরু:</strong> প্রকাশের সময়ে অনলাইন বা অফলাইন আবেদন প্রক্রিয়া শুরু হয়নি।
+    </p>
+  </div>
+
+  <div class="alert alert-warn" role="note">
+    <span class="alert-icon" aria-hidden="true">⚠️</span>
+    <div>
+      <strong>তথ্য যাচাই করুন</strong>
+      <p>
+        এই গাইডের ভাতার মেয়াদ, পারিবারিক আয়ের সীমা এবং ভবিষ্যতে ভাতা বৃদ্ধি সংক্রান্ত কিছু তথ্য
+        প্রাথমিক বা সংবাদভিত্তিক। সরকারি বিজ্ঞপ্তি, গেজেট বা পোর্টালে চূড়ান্ত তথ্য যাচাই করুন।
+      </p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="এই পাতার বিষয়বস্তু">
+    <div class="toc-title">এই পাতায় যা থাকছে</div>
+    <ol>
+      <li><a href="#amount">কত টাকা পাওয়া যাবে</a></li>
+      <li><a href="#eligibility">কারা আবেদন করতে পারবেন</a></li>
+      <li><a href="#exclusion">কারা সুবিধা পাবেন না</a></li>
+      <li><a href="#documents">ভেরিফিকেশনের ১৫টি নথি</a></li>
+      <li><a href="#verification">ভেরিফিকেশন প্রক্রিয়া</a></li>
+      <li><a href="#faq">সাধারণ জিজ্ঞাসা</a></li>
+    </ol>
+  </nav>
+
+  <section id="amount" class="section article-section">
+    <h2>১. ভরসা প্রকল্পে কত টাকা পাওয়া যাবে?</h2>
+    <p>
+      সরকারি নির্দেশিকা অনুযায়ী, প্রথম ১৫ মাসের জন্য নিম্নলিখিত হারে মাসিক ভাতা প্রদান করা হবে।
+      একটি পরিবার থেকে সর্বাধিক <strong>দু’জন</strong> এই সুবিধা পেতে পারবেন।
+    </p>
+
+    <div class="table-scroll" role="region" aria-label="ভরসা প্রকল্পের মাসিক ভাতার হার" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">শ্রেণি</th>
+            <th scope="col">মাসিক ভাতা (প্রথম ১৫ মাস)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="শ্রেণি">স্নাতক (Graduate) ও ভোকেশনাল/ITI প্রশিক্ষণপ্রাপ্ত</td>
+            <td data-label="মাসিক ভাতা"><strong>২,০০০ টাকা</strong></td>
+          </tr>
+          <tr>
+            <td data-label="শ্রেণি">নন-গ্র্যাজুয়েট (কমপক্ষে মাধ্যমিক উত্তীর্ণ)</td>
+            <td data-label="মাসিক ভাতা"><strong>১,৫০০ টাকা</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      প্রথম কিস্তির টাকা <strong>ফেব্রুয়ারি ২০২৭</strong>-এর দ্বিতীয় সপ্তাহ নাগাদ অ্যাকাউন্টে ঢোকার
+      সম্ভাবনা রয়েছে। এপ্রিল ২০২৮ থেকে স্নাতকদের ভাতা <strong>৩,০০০ টাকা</strong> পর্যন্ত বাড়ানোর
+      ঘোষণা রয়েছে বলে প্রদত্ত তথ্যে উল্লেখ আছে।
+    </p>
+    <p><a href="/benefits/">ভাতা ও পেমেন্ট সম্পর্কে বিস্তারিত দেখুন →</a></p>
+  </section>
+
+  <section id="eligibility" class="section article-section">
+    <h2>২. যোগ্যতা: কারা আবেদন করতে পারবেন?</h2>
+    <ul class="checklist">
+      <li><strong>বয়স:</strong> ১ জানুয়ারি ২০২৭ তারিখ অনুযায়ী ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।</li>
+      <li><strong>শিক্ষাগত যোগ্যতা:</strong> কমপক্ষে মাধ্যমিক বা সমতুল্য উত্তীর্ণ হতে হবে। স্নাতক ডিগ্রিধারীদের অগ্রাধিকার।</li>
+      <li><strong>বাসস্থান:</strong> পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে।</li>
+      <li><strong>কর্মহীনতা:</strong> আবেদনকারী বর্তমানে বেকার থাকতে হবে; কোনো স্থায়ী চাকরি বা কর্মসংস্থানের সঙ্গে যুক্ত থাকা চলবে না।</li>
+      <li><strong>পারিবারিক আয়:</strong> পরিবারের মাসিক আয় ১ লক্ষ টাকার মধ্যে হতে হবে বলে প্রদত্ত তথ্যে উল্লেখ আছে।</li>
+      <li><strong>ভোটার তালিকা:</strong> ভোটার তালিকায় নাম থাকতে হবে।</li>
+      <li><strong>পরিবার প্রতি সীমা:</strong> একই পরিবার থেকে সর্বাধিক দু’জন আবেদন করতে পারবেন।</li>
+    </ul>
+    <div class="callout">
+      <strong>নোট</strong>
+      <p>
+        পারিবারিক আয়ের সীমা ও অন্যান্য শর্তের চূড়ান্ত ব্যাখ্যার জন্য সরকারি বিজ্ঞপ্তি দেখুন।
+        আমাদের <a href="/eligibility/">যোগ্যতা পৃষ্ঠায়</a> শর্তগুলি বিস্তারিতভাবে সাজানো আছে;
+        সেখানে পারিবারিক আয়ের সীমা সম্পর্কে প্রদত্ত তথ্য ভিন্ন হতে পারে।
+      </p>
+    </div>
+  </section>
+
+  <section id="exclusion" class="section article-section">
+    <h2>৩. কারা ভরসা প্রকল্পের সুবিধা পাবেন না?</h2>
+    <div class="alert alert-danger">
+      <span class="alert-icon" aria-hidden="true">❌</span>
+      <div>
+        <strong>বাদ পড়ার শর্ত</strong>
+        <ul class="checklist" style="margin-bottom: 0;">
+          <li><strong>অন্নপূর্ণা যোজনার</strong> সুবিধাভোগীরা সাধারণভাবে ভরসা প্রকল্পের জন্য যোগ্য নন।</li>
+          <li>রাজ্যের অন্য কোনো <strong>সামাজিক সুরক্ষা প্রকল্পের</strong> আর্থিক সহায়তা পেলে ভরসা প্রকল্পের টাকা পাওয়া যাবে না।</li>
+          <li><strong>স্থায়ী চাকরি</strong> থাকলে যোগ্য নন।</li>
+        </ul>
+      </div>
+    </div>
+    <p>
+      <strong>ব্যতিক্রম:</strong> ‘মানবিক’ প্রকল্পের মতো প্রতিবন্ধী পেনশনপ্রাপকদের ক্ষেত্রে শিথিলতা
+      রাখা হয়েছে বলে প্রদত্ত তথ্যে উল্লেখ আছে।
+    </p>
+  </section>
+
+  <section id="documents" class="section article-section">
+    <h2>৪. ভেরিফিকেশনের জন্য ১৫টি নথি</h2>
+    <p>
+      সরকারি নির্দেশিকা অনুযায়ী, উপভোক্তা নির্বাচনে মোট <strong>১৫ ধরনের নথি ও তথ্য</strong> যাচাই
+      করা হবে। বিস্তারিত তালিকা আমাদের <a href="/documents/">প্রয়োজনীয় নথিপত্র পৃষ্ঠায়</a>ও দেখুন।
+    </p>
+
+    <div class="document-grid">
+      {documents.map((document, index) => (
+        <article class="document-card">
+          <h3><span class="doc-number">{bnNumber(index + 1)}.</span> {document.title}</h3>
+          <p>{document.detail}</p>
+        </article>
+      ))}
+    </div>
+
+    <p>
+      এছাড়াও <strong>স্বঘোষণাপত্র</strong> (পঞ্চায়েত/ওয়ার্ড থেকে দেওয়া হবে) এবং
+      <strong>SIR ২০২৬-এ নাম থাকার প্রমাণ</strong> জমা দিতে হতে পারে।
+    </p>
+  </section>
+
+  <section id="verification" class="section article-section">
+    <h2>৫. ভেরিফিকেশন প্রক্রিয়া: কীভাবে যাচাই হবে?</h2>
+    <p>
+      পুরনো যুবসাথী প্রকল্পের আবেদনকারীদের তথ্য নতুন করে যাচাই করা হচ্ছে। যাচাই প্রক্রিয়াটি
+      সম্পূর্ণ নির্দেশিকা অনুযায়ী পরিচালিত হবে। জেলা ও ব্লকভিত্তিক তালিকার লিঙ্ক
+      <a href="/bharosa-scheme-verification-list/">ভেরিফিকেশন তালিকা পৃষ্ঠায়</a> দেখুন।
+    </p>
+
+    <h3>গ্রাম পঞ্চায়েত এলাকায়</h3>
+    <ul class="checklist">
+      <li>পঞ্চায়েত-ভিত্তিক উপভোক্তাদের তথ্য নির্দিষ্ট মোবাইল অ্যাপে দেওয়া হবে।</li>
+      <li>ব্লক ডেভেলপমেন্ট অফিসার (BDO) নিশ্চিত করবেন যাতে প্রতিটি গ্রাম পঞ্চায়েত তাদের এলাকার তথ্য দেখতে পারে।</li>
+      <li>প্রতিটি পঞ্চায়েত অফিসে যাচাইয়ের জন্য টেবিল থাকবে; প্রতিটি টেবিলে অন্তত দু’জন কর্মী থাকবেন (একজন অ্যাপ পরিচালনায়, অন্যজন সহায়ক)।</li>
+    </ul>
+
+    <h3>পুরসভা ও পুরনিগম এলাকায়</h3>
+    <ul class="checklist">
+      <li>ওয়ার্ড-ভিত্তিক তথ্য যাচাই করা হবে।</li>
+      <li>প্রতিটি ওয়ার্ড অফিসে যাচাইয়ের ব্যবস্থা থাকবে; প্রতিটি টেবিলে অন্তত দু’জন আশা কর্মী বা উপযুক্ত কর্মী থাকবেন।</li>
+      <li>পুর কমিশনার নিশ্চিত করবেন যাতে প্রতিটি ওয়ার্ড তাদের এলাকার উপভোক্তাদের তথ্য যাচাই করতে পারে।</li>
+    </ul>
+
+    <h3>আবেদনকারীর উপস্থিতি ও পরিকাঠামো</h3>
+    <ul class="checklist">
+      <li>যাচাইয়ের আগে আবেদনকারীকে ফোনে বা অন্য মাধ্যমে জানানো হবে।</li>
+      <li><strong>যাচাই প্রক্রিয়া চলাকালীন আবেদনকারীর সশরীরে উপস্থিত থাকা বাধ্যতামূলক।</strong></li>
+      <li>টেবিল, চেয়ার, ইন্টারনেট সংযোগ, মোবাইল চার্জিং, পানীয় জল ও শৌচাগারের ব্যবস্থা থাকবে।</li>
+      <li>প্রতিটি যাচাই শিবিরকে প্রতিদিন <strong>বিকেল ৫টার মধ্যে</strong> রিপোর্ট জমা দিতে হবে।</li>
+    </ul>
+
+    <h3>কোথায় নাম যাচাই করবেন?</h3>
+    <ul class="checklist">
+      <li>নিজের এলাকার <strong>গ্রাম পঞ্চায়েত অফিস</strong>।</li>
+      <li>সংশ্লিষ্ট <strong>ব্লক উন্নয়ন আধিকারিকের (BDO) অফিস</strong>।</li>
+      <li><strong>পুরসভা বা ওয়ার্ড অফিস</strong>।</li>
+      <li>নির্দিষ্ট <strong>ভেরিফিকেশন ক্যাম্প</strong>।</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="section article-section">
+    <h2>৬. সাধারণ জিজ্ঞাসা (FAQ)</h2>
+    {faqs.map((faq, index) => (
+      <details class="faq-item">
+        <summary>প্রশ্ন {bnNumber(index + 1)}: {faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section article-section">
+    <h2>সম্পর্কিত ভরসা প্রকল্পের নির্দেশিকা</h2>
+    <div class="guides-grid">
+      <a href="/eligibility/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">✅</span>
+        <div>
+          <h3>যোগ্যতা ও বয়সসীমা</h3>
+          <p>সাতটি শর্ত, বয়স গণনা ও ভোটার তালিকার নিয়ম জানুন।</p>
+        </div>
+      </a>
+      <a href="/benefits/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">💰</span>
+        <div>
+          <h3>মাসিক ভাতা</h3>
+          <p>স্নাতক ও নন-গ্র্যাজুয়েটদের ভাতার পরিমাণ দেখুন।</p>
+        </div>
+      </a>
+      <a href="/documents/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">📄</span>
+        <div>
+          <h3>প্রয়োজনীয় নথিপত্র</h3>
+          <p>আবেদনের আগে কোন কাগজপত্র প্রস্তুত রাখবেন তা জানুন।</p>
+        </div>
+      </a>
+      <a href="/bharosa-scheme-verification-list/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">📑</span>
+        <div>
+          <h3>ভেরিফিকেশন তালিকা</h3>
+          <p>জেলা ও ব্লকভিত্তিক তালিকার লিঙ্ক ও অবস্থা দেখুন।</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="disclaimer-box">
+    <strong>⚠️ দাবিত্যাগ (Disclaimer):</strong>
+    এই পোস্টে দেওয়া তথ্য সাধারণ জ্ঞানের জন্য এবং সরকারি নির্দেশিকা ও সংবাদ প্রতিবেদনের ভিত্তিতে
+    তৈরি। প্রকল্পের চূড়ান্ত যোগ্যতা, নথির তালিকা, ভাতার পরিমাণ ও তারিখের জন্য অবশ্যই
+    <a href={site.officialUrl} target="_blank" rel="noopener noreferrer">bharsha.wb.gov.in</a>
+    বা সরকারি নোটিফিকেশন দেখুন। <strong>bharsa.in</strong> কোনো সরকারি ওয়েবসাইট নয়।
+  </div>
+
+  <div class="last-updated">
+    <strong>তথ্য হালনাগাদ:</strong> {publishedDate}। কোনও তথ্য পরিবর্তিত হলে যাচাই করে এই পেজ
+    আপডেট করুন।
+    <br />
+    <a class="back-top" href="#top">↑ পৃষ্ঠার উপরে ফিরে যান</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-meta {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: -4px 0 20px;
+  }
+
+  .article-section h2 {
+    scroll-margin-top: 120px;
+  }
+
+  .toc {
+    margin: 24px 0;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.04);
+  }
+
+  .toc-title {
+    font-weight: 800;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 36px;
+  }
+
+  .toc li {
+    break-inside: avoid;
+    padding: 3px 0;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--deep);
+    text-decoration: underline;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll table {
+    min-width: 560px;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .table-scroll:focus-visible {
+    outline: 3px solid rgba(217, 83, 0, 0.35);
+    outline-offset: 3px;
+  }
+
+  .document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .document-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.03);
+  }
+
+  .document-card h3 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+  }
+
+  .document-card p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .doc-number {
+    color: var(--orange);
+    font-weight: 800;
+  }
+
+  .disclaimer-box {
+    margin-top: 30px;
+    padding: 19px;
+    background: #fff8e8;
+    border-left: 4px solid #d99a22;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--deep);
+  }
+
+  .last-updated {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .back-top {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 700px) {
+    .toc ol {
+      columns: 1;
+    }
+
+    .document-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

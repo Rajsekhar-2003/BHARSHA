@@ -1,0 +1,797 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
+
+const pageTitle = 'Yuba Sathi ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬';
+const pageDescription =
+  'যুবশক্তি(Yuba Sathi) ভরসা প্রকল্পের ভেরিফিকেশন তালিকা, জেলা ও ব্লকভিত্তিক PDF লিঙ্ক, প্রয়োজনীয় নথিপত্র এবং ক্যাম্পের তথ্য দেখুন। সরকারি অফিসে যাচাই করুন।';
+
+const pageKeywords = [
+  'যুবশক্তি ভরসা প্রকল্প ভেরিফিকেশন তালিকা',
+  'ভরসা প্রকল্প ভেরিফিকেশন তালিকা ২০২৬',
+  'যুবশক্তি ভেরিফিকেশন লিস্ট',
+  'ভরসা প্রকল্প PDF তালিকা',
+  'জেলা ভিত্তিক ভেরিফিকেশন তালিকা',
+  'ভরসা প্রকল্প ক্যাম্প',
+  'Yuba Sathi verification list',
+  'ভেরিফিকেশন নথিপত্র',
+  'Bharosa scheme verification list',
+  'Bharsha verification list',
+  'Yuvashakti verification list West Bengal',
+];
+
+const publishedIso = '2026-12-10T10:00:00+05:30';
+const modifiedIso = '2026-12-10T10:00:00+05:30';
+const publishedDate = '১০ ডিসেম্বর ২০২৬';
+
+const canonicalUrl = `${site.url}/bharosa-scheme-verification-list/`;
+const socialImage = `${site.url}${site.ogImage}`;
+
+type PdfLink = { label: string; href: string };
+type District = { name: string; links: PdfLink[]; note: string };
+
+const districts: District[] = [
+  {
+    name: 'দার্জিলিং',
+    links: [
+      {
+        label: 'PDF: ফাঁসিদেওয়া',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_DARJEELING_FANSIDEOA.pdf',
+      },
+    ],
+    note: 'অন্যান্য ব্লকের জন্য স্থানীয় অফিসে খোঁজ নিন।',
+  },
+  { name: 'কালিম্পং', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  { name: 'জলপাইগুড়ি', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'কোচবিহার',
+    links: [
+      {
+        label: 'PDF: মাথাভাঙা-I, পাচাগড়',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Beneficiary_List_PACHAGARH.pdf',
+      },
+    ],
+    note: 'অন্যান্য ব্লকের জন্য স্থানীয় অফিসে খোঁজ নিন।',
+  },
+  {
+    name: 'আলিপুরদুয়ার',
+    links: [
+      {
+        label: 'PDF ডাউনলোড',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Md360news-Alipurduar-compressed.pdf',
+      },
+    ],
+    note: 'ডাউনলোডের আগে জেলা ও ব্লকের নাম মিলিয়ে নিন।',
+  },
+  { name: 'উত্তর দিনাজপুর', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'দক্ষিণ দিনাজপুর',
+    links: [
+      {
+        label: 'PDF: বালুরঘাট, ডাঙ্গা',
+        href: 'https://drive.google.com/file/d/1F4MgYsrjFPjGaUWWuslkAZQUR52iAbm6/view',
+      },
+    ],
+    note: 'Google Drive লিঙ্কটি তৃতীয় পক্ষের।',
+  },
+  { name: 'হাওড়া', links: [], note: 'স্থানীয় পুরসভা বা ওয়ার্ড অফিসে যোগাযোগ করুন।' },
+  { name: 'হুগলি', links: [], note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।' },
+  { name: 'কলকাতা', links: [], note: 'নিকটস্থ কর্পোরেশন বা ওয়ার্ড অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'বীরভূম',
+    links: [
+      {
+        label: 'PDF: নলহাটি-I, কাইথা-II',
+        href: 'https://files.yubashakti.co.in/pdf/birbhum-yuvasathi-list.pdf',
+      },
+    ],
+    note: 'তালিকাটি যাচাই করে নিন।',
+  },
+  {
+    name: 'উত্তর ২৪ পরগনা',
+    links: [
+      {
+        label: 'PDF: বাগদা, হেলেঞ্চা',
+        href: 'https://files.yubashakti.co.in/pdf/uttar-24-parganas-list-2.pdf',
+      },
+    ],
+    note: 'তালিকাটি যাচাই করে নিন।',
+  },
+  { name: 'দক্ষিণ ২৪ পরগনা', links: [], note: 'স্থানীয় পুরসভা বা পঞ্চায়েত অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'মুর্শিদাবাদ',
+    links: [
+      {
+        label: 'PDF: তালিকা ১',
+        href: 'https://drive.google.com/file/d/15hfDURvFXj1x_F7YFh5gWvpl2cBR1OLY/view',
+      },
+      {
+        label: 'PDF: ফরাক্কা',
+        href: 'https://drive.google.com/file/d/1zyip9EdShLL0ke44wPfrC0kr6Kdzww1v/view',
+      },
+      {
+        label: 'PDF: বেণ্ডামঙ্গা',
+        href: 'https://drive.google.com/file/d/1lldN2gWhUP34fBbxHoRKid86sVeggI6g/view',
+      },
+    ],
+    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+  },
+  {
+    name: 'নদিয়া',
+    links: [
+      {
+        label: 'PDF: শান্তিপুর, আরবান্দি-I',
+        href: 'https://drive.google.com/file/d/1Bq-OieUiUuw6X_WVtcVVvwE0ITdbQKFM/view',
+      },
+    ],
+    note: 'Google Drive লিঙ্কটি তৃতীয় পক্ষের।',
+  },
+  { name: 'মালদা', links: [], note: 'স্থানীয় পঞ্চায়েত বা BDO অফিসে যোগাযোগ করুন।' },
+  { name: 'পশ্চিম বর্ধমান', links: [], note: 'স্থানীয় পুরসভা বা BDO অফিসে যোগাযোগ করুন।' },
+  {
+    name: 'পূর্ব বর্ধমান',
+    links: [
+      {
+        label: 'PDF: মণ্ডলগ্রাম GP',
+        href: 'https://drive.google.com/file/d/1UrWFWiTO1IQQLo-I0JYviRFr-cGXJqhr/view',
+      },
+      {
+        label: 'PDF: তালিকা ২',
+        href: 'https://md360news.com/wp-content/uploads/2026/12/Md360website-compressed.pdf',
+      },
+    ],
+    note: 'দুটি আলাদা লিঙ্ক—সঠিক এলাকা মিলিয়ে নিন।',
+  },
+  {
+    name: 'পশ্চিম মেদিনীপুর',
+    links: [
+      {
+        label: 'PDF: গড়বেতা-II, মাকলি',
+        href: 'https://files.yubashakti.co.in/pdf/paschim-medinipur-list.pdf',
+      },
+    ],
+    note: 'তালিকাটি যাচাই করে নিন।',
+  },
+  {
+    name: 'পূর্ব মেদিনীপুর',
+    links: [
+      {
+        label: 'PDF: এগরা-II, বসুদেবপুর',
+        href: 'https://files.yubashakti.co.in/pdf/purba-medinipur-list.pdf',
+      },
+      {
+        label: 'PDF: মহম্মদপুর-II',
+        href: 'https://drive.google.com/file/d/1eKQoN7_bL5_IlZf2r1mS3QXF8xlNInD0/view?usp=sharing',
+      },
+    ],
+    note: 'দুটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+  },
+  {
+    name: 'পুরুলিয়া',
+    links: [
+      {
+        label: 'PDF: মানবাজার-I, বামনিমাঝিহিরা',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-list-1.pdf',
+      },
+      {
+        label: 'PDF: চন্দ্র-পাইরাচালি',
+        href: 'https://files.yubashakti.co.in/pdf/purulia-list-2.pdf',
+      },
+      {
+        label: 'PDF: তালিকা ৩',
+        href: 'https://drive.google.com/file/d/15RINvP6c2LQOLgbiTGy-RF5qNPBKpLDR/view',
+      },
+    ],
+    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+  },
+  {
+    name: 'বাঁকুড়া',
+    links: [
+      {
+        label: 'PDF: হিড়বাঁধ, গোপালপুর',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-gopalpur-list.pdf',
+      },
+      {
+        label: 'PDF: মসিয়াড়া',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-moshiara-list.pdf',
+      },
+      {
+        label: 'PDF: বাহারামুড়ি',
+        href: 'https://files.yubashakti.co.in/pdf/bankura-baharamuri-list.pdf',
+      },
+    ],
+    note: 'তিনটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+  },
+  {
+    name: 'ঝাড়গ্রাম',
+    links: [
+      {
+        label: 'PDF: নয়াগ্রাম, বালিগেড়িয়া',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-baligeria-list.pdf',
+      },
+      {
+        label: 'PDF: বারাখাকরি',
+        href: 'https://files.yubashakti.co.in/pdf/jhargram-barakhakri-list.pdf',
+      },
+    ],
+    note: 'দুটি আলাদা লিঙ্ক—সঠিক ব্লক মিলিয়ে নিন।',
+  },
+];
+
+const faqs = [
+  {
+    q: 'ভেরিফিকেশন তালিকায় নাম থাকলেই কি ভাতা পাওয়া যাবে?',
+    a: 'না। তালিকায় নাম থাকা চূড়ান্ত অনুমোদনের প্রমাণ নয়। যোগ্যতা, নথিপত্র এবং সরকারি যাচাইয়ের ফলের ভিত্তিতে সিদ্ধান্ত নেওয়া হবে।',
+  },
+  {
+    q: 'ভেরিফিকেশন ক্যাম্পের তারিখ কোথায় জানব?',
+    a: 'নিজের এলাকার গ্রাম পঞ্চায়েত, পুরসভা, ওয়ার্ড অফিস বা সংশ্লিষ্ট BDO অফিসে যোগাযোগ করুন।',
+  },
+  {
+    q: 'কোন কোন নথি সঙ্গে রাখতে হবে?',
+    a: 'এই পাতার নথির তালিকাটি প্রস্তুতির সহায়ক। আপনার ক্ষেত্রে কোন নথি বাধ্যতামূলক, তা সরকারি নির্দেশিকা বা ক্যাম্প কর্তৃপক্ষের কাছ থেকে নিশ্চিত করুন।',
+  },
+  {
+    q: 'PDF-এ আমার নাম নেই। এখন কী করব?',
+    a: 'সঠিক এলাকার তালিকা দেখেছেন কি না যাচাই করুন। তারপর স্থানীয় পঞ্চায়েত, পুরসভা বা BDO অফিসে আবেদন-সংক্রান্ত তথ্য নিয়ে যোগাযোগ করুন।',
+  },
+  {
+    q: 'bharsa.in কি সরকারি ওয়েবসাইট?',
+    a: 'না। bharsa.in একটি স্বতন্ত্র তথ্যভিত্তিক ওয়েবসাইট; এটি পশ্চিমবঙ্গ সরকারের সরকারি ওয়েবসাইট নয়। সরকারি তথ্যের জন্য bharsha.wb.gov.in পোর্টাল দেখুন।',
+  },
+  {
+    q: 'PDF ডাউনলোড করতে সমস্যা হলে কী করব?',
+    a: 'লিঙ্কটি নতুন ট্যাবে খুলে দেখুন। তবুও না খুললে সংশ্লিষ্ট এলাকার সরকারি অফিসে তালিকা সম্পর্কে খোঁজ নিন। কোনও বিজ্ঞাপন বা পপ-আপকে সরকারি নির্দেশ বলে ধরে নেবেন না।',
+  },
+];
+
+const bnNumber = (value: number) =>
+  String(value).replace(/\d/g, (digit) => '০১২৩৪৫৬৭৮৯'[Number(digit)]);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageTitle,
+  description: pageDescription,
+  inLanguage: 'bn-IN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: socialImage,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    name: 'Bharsha | ভরসা',
+    url: site.url,
+  },
+  about: {
+    '@type': 'GovernmentService',
+    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
+    serviceType: 'Financial Assistance',
+    areaServed: {
+      '@type': 'State',
+      name: 'West Bengal',
+    },
+  },
+  keywords: pageKeywords.join(', '),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang="bn"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  hasEnglish={false}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  imageAlt="যুবশক্তি ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb"><a href="/">হোম</a> / <a href="/latest-updates/">সর্বশেষ আপডেট</a> / ভেরিফিকেশন তালিকা</p>
+
+  <span class="eyebrow">সর্বশেষ তথ্য · {publishedDate}</span>
+  <h1 class="page-title">যুবশক্তি ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬</h1>
+  <p class="article-meta">
+    প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {publishedDate} · bharsa.in
+  </p>
+
+  <p class="lead">
+    <strong>যুবশক্তি ভরসা প্রকল্পের ভেরিফিকেশন তালিকা</strong> সম্পর্কে জানতে চাইলে এই পাতায় জেলা ও
+    ব্লকভিত্তিক তালিকার লিঙ্কের অবস্থা, ভেরিফিকেশনের আগে যে নথিগুলি প্রস্তুত রাখতে পারেন এবং
+    ক্যাম্পের তথ্য কোথায় জানতে হবে—সেগুলি এক জায়গায় সাজানো হয়েছে।
+  </p>
+
+  <div class="alert alert-warn" role="note">
+    <span class="alert-icon" aria-hidden="true">⚠️</span>
+    <div>
+      <strong>গুরুত্বপূর্ণ তথ্য ও সতর্কতা</strong>
+      <p>
+        এই পেজটি সরকারি ওয়েবসাইট নয়। এখানে দেওয়া PDF লিঙ্কগুলির সবকটি সরকারি উৎস থেকে প্রকাশিত
+        বা অনুমোদিত—এমন নিশ্চয়তা bharsa.in দিতে পারছে না। কোনও PDF-কে চূড়ান্ত সরকারি তালিকা ধরে
+        নেওয়ার আগে সংশ্লিষ্ট গ্রাম পঞ্চায়েত, পুরসভা, BDO অফিস বা সরকারি পোর্টালে যাচাই করুন।
+        তালিকায় নাম থাকলেই ভাতা পাওয়ার নিশ্চয়তা তৈরি হয় না।
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>সরকারি তথ্য যাচাই করুন</strong>
+    <p>
+      প্রকল্পের সর্বশেষ নিয়ম, বিজ্ঞপ্তি, আবেদন বা স্ট্যাটাস সংক্রান্ত তথ্যের জন্য সরকারি পোর্টাল দেখুন।
+    </p>
+    <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
+      সরকারি পোর্টাল bharsha.wb.gov.in ↗
+    </a>
+  </div>
+
+  <nav class="toc" aria-label="এই পাতার বিষয়বস্তু">
+    <div class="toc-title">এই পাতায় যা থাকছে</div>
+    <ol>
+      <li><a href="#verification">কারা ভেরিফিকেশনের আওতায় আসতে পারেন</a></li>
+      <li><a href="#camp">ক্যাম্পের তারিখ ও স্থান জানবেন কীভাবে</a></li>
+      <li><a href="#documents">প্রয়োজনীয় নথিপত্র</a></li>
+      <li><a href="#district-list">জেলাভিত্তিক তালিকার লিঙ্ক</a></li>
+      <li><a href="#check-name">তালিকায় নাম খুঁজবেন কীভাবে</a></li>
+      <li><a href="#not-found">নাম না থাকলে কী করবেন</a></li>
+      <li><a href="#faq">সাধারণ প্রশ্নোত্তর</a></li>
+    </ol>
+  </nav>
+
+  <section id="verification" class="section article-section">
+    <h2>১. কাদের ভেরিফিকেশন করা হতে পারে?</h2>
+    <p>
+      মূল লেখায় দেওয়া তথ্য অনুযায়ী, আগে যুবসাথী প্রকল্পে আবেদন করা কয়েক ধরনের আবেদনকারীর তথ্য
+      যাচাইয়ের কথা বলা হয়েছে। তবে এই শ্রেণিগুলির ক্ষেত্রে বর্তমান সরকারি নির্দেশিকা ও স্থানীয়
+      প্রশাসনের বিজ্ঞপ্তিই চূড়ান্ত বলে গণ্য হবে।
+    </p>
+    <ul class="checklist">
+      <li>যাঁরা আগে অনলাইনে যুবসাথী প্রকল্পে আবেদন করেছিলেন এবং ভাতা পেয়েছিলেন।</li>
+      <li>যাঁরা অনলাইনে আবেদন করেছিলেন, কিন্তু ভাতা পাননি।</li>
+      <li>যাঁরা অফলাইনে ফর্ম জমা দিয়েছিলেন এবং পরে সেই তথ্য অনলাইনে নথিভুক্ত হয়েছিল।</li>
+    </ul>
+    <div class="callout">
+      <strong>মনে রাখবেন</strong>
+      <p>
+        উপরের তালিকাটি এই আর্টিকেলের প্রাথমিক তথ্যের ভিত্তিতে সাজানো। আপনার ক্ষেত্রে ভেরিফিকেশন
+        বাধ্যতামূলক কি না, তা স্থানীয় সরকারি অফিস বা প্রকাশিত বিজ্ঞপ্তি থেকে নিশ্চিত করুন।
+      </p>
+    </div>
+  </section>
+
+  <section id="camp" class="section article-section">
+    <h2>২. ভেরিফিকেশন ক্যাম্প কবে ও কোথায় হবে?</h2>
+    <p>
+      আপনার এলাকার ক্যাম্পের তারিখ, সময় ও স্থান জানতে স্থানীয় গ্রাম পঞ্চায়েত অফিস, পুরসভা বা
+      ওয়ার্ড অফিসে যোগাযোগ করুন। প্রয়োজন হলে সংশ্লিষ্ট ব্লক উন্নয়ন আধিকারিকের (BDO) অফিসেও
+      খোঁজ নিতে পারেন।
+    </p>
+    <ul class="checklist">
+      <li>ক্যাম্পের তারিখ ও সময় লিখে রাখুন।</li>
+      <li>কোন কোন নথির মূল কপি ও ফটোকপি লাগবে, আগে জেনে নিন।</li>
+      <li>কোনও ফি চাওয়া হলে তার সরকারি নির্দেশ বা রসিদ সম্পর্কে নিশ্চিত হন।</li>
+      <li>অপরিচিত ব্যক্তি বা অননুমোদিত ওয়েবসাইটে OTP, ব্যাংক PIN বা পাসওয়ার্ড দেবেন না।</li>
+    </ul>
+    <div class="alert alert-warn" role="note">
+      <span class="alert-icon" aria-hidden="true">📅</span>
+      <div>
+        <strong>ক্যাম্পের সময়সূচি সম্পর্কে</strong>
+        <p>
+          এই পেজে কোনও নির্দিষ্ট ক্যাম্পের তারিখ বা স্থান নিশ্চিত করে জানানো হচ্ছে না। স্থানীয়
+          প্রশাসনের বিজ্ঞপ্তিই অনুসরণ করুন।
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents" class="section article-section">
+    <h2>৩. ভেরিফিকেশনের জন্য কী কী নথিপত্র লাগতে পারে?</h2>
+    <p>
+      মূল লেখায় উল্লেখ করা নথিগুলিকে নিচে বিভাগ অনুযায়ী সাজানো হয়েছে। এগুলি একটি
+      প্রস্তুতিমূলক তালিকা—সব আবেদনকারীর ক্ষেত্রে সব নথি বাধ্যতামূলক, এমন দাবি করা হচ্ছে না।
+      ক্যাম্পে যাওয়ার আগে সরকারি নির্দেশিকা বা সংশ্লিষ্ট অফিস থেকে চূড়ান্ত তালিকা জেনে নিন।
+    </p>
+
+    <div class="document-grid">
+      <article class="document-card">
+        <h3>আবেদনকারীর নিজের নথি</h3>
+        <ul class="checklist">
+          <li>আধার কার্ড</li>
+          <li>ভোটার কার্ড</li>
+          <li>প্যান কার্ড</li>
+          <li>পাসপোর্ট সাইজের ছবি</li>
+          <li>শিক্ষাগত যোগ্যতার মার্কশিট ও শংসাপত্র</li>
+          <li>জাতিগত শংসাপত্র (প্রযোজ্য হলে)</li>
+        </ul>
+      </article>
+
+      <article class="document-card">
+        <h3>পিতা-মাতার নথি</h3>
+        <ul class="checklist">
+          <li>পিতার আধার, প্যান ও ভোটার কার্ড</li>
+          <li>মাতার আধার, প্যান ও ভোটার কার্ড</li>
+        </ul>
+      </article>
+
+      <article class="document-card">
+        <h3>বিবাহিত আবেদনকারীর ক্ষেত্রে</h3>
+        <ul class="checklist">
+          <li>স্বামী বা স্ত্রীর আধার কার্ড</li>
+          <li>স্বামী বা স্ত্রীর প্যান কার্ড</li>
+        </ul>
+      </article>
+
+      <article class="document-card">
+        <h3>অন্যান্য</h3>
+        <ul class="checklist">
+          <li>
+            স্বঘোষণাপত্র—মূল লেখায় বলা হয়েছে, এটি পঞ্চায়েত বা ওয়ার্ড অফিস থেকে দেওয়া হতে পারে।
+            আগে সংশ্লিষ্ট অফিসে নিশ্চিত করুন।
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="small-note">
+      পরামর্শ: মূল নথির পাশাপাশি ফটোকপি সঙ্গে রাখুন। তবে জমা দেওয়ার আগে কোন নথির কত কপি
+      প্রয়োজন এবং মূল কপি দেখাতে হবে কি না, তা ক্যাম্পের নির্দেশিকা থেকে নিশ্চিত করুন।
+    </p>
+  </section>
+
+  <section id="district-list" class="section article-section">
+    <h2>৪. জেলা অনুযায়ী ভেরিফিকেশন তালিকার লিঙ্ক</h2>
+    <p>
+      নিচে মূল সরবরাহ করা HTML-এ থাকা জেলা ও PDF লিঙ্কগুলি সাজিয়ে রাখা হয়েছে। প্রতিটি লিঙ্কে
+      ক্লিক করার আগে মনে রাখবেন—এগুলি তৃতীয় পক্ষের ওয়েবসাইট বা Google Drive-এ থাকা ফাইল হতে
+      পারে। লিঙ্ক থাকা মানেই সেটি সরকারি ভাবে যাচাইকৃত বা সর্বশেষ তালিকা, এমন নয়।
+    </p>
+
+    <div class="alert alert-warn" role="note">
+      <span class="alert-icon" aria-hidden="true">🔒</span>
+      <div>
+        <strong>PDF ব্যবহারের আগে যাচাই করুন</strong>
+        <p>
+          PDF-এ ব্যক্তিগত তথ্য থাকতে পারে। তালিকাটি প্রকাশের অনুমতি, উৎস এবং সংশ্লিষ্ট এলাকার
+          সঙ্গে মিল নিশ্চিত না করে ডাউনলোড করা তথ্য পুনরায় প্রকাশ বা শেয়ার করবেন না। কোনও লিঙ্ক
+          কাজ না করলে বা সন্দেহজনক মনে হলে স্থানীয় সরকারি অফিসে যোগাযোগ করুন।
+        </p>
+      </div>
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="জেলা অনুযায়ী ভেরিফিকেশন তালিকার লিঙ্ক" tabindex="0">
+      <table>
+        <caption class="sr-only">পশ্চিমবঙ্গের জেলা অনুযায়ী ভেরিফিকেশন তালিকার PDF লিঙ্ক ও অবস্থা</caption>
+        <thead>
+          <tr>
+            <th scope="col">ক্রম</th>
+            <th scope="col">জেলা</th>
+            <th scope="col">মূল HTML-এ দেওয়া লিঙ্ক / অবস্থা</th>
+          </tr>
+        </thead>
+        <tbody>
+          {districts.map((district, index) => (
+            <tr>
+              <td data-label="ক্রম">{bnNumber(index + 1)}</td>
+              <td data-label="জেলা"><strong>{district.name}</strong></td>
+              <td data-label="লিঙ্ক / অবস্থা">
+                {district.links.length > 0 ? (
+                  <>
+                    <span class="badge badge-ok">PDF লিঙ্ক আছে</span>
+                    <div class="pdf-links">
+                      {district.links.map((link) => (
+                        <a href={link.href} target="_blank" rel="nofollow noopener noreferrer">
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                    <p class="district-note">{district.note}</p>
+                  </>
+                ) : (
+                  <>
+                    <span class="badge badge-neutral">মূল লেখায় লিঙ্ক নেই</span>
+                    <p class="district-note">{district.note}</p>
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small-note">
+      তালিকার লিঙ্কগুলি মূল HTML-এ সরবরাহ করা হয়েছিল। এই সংস্করণে লিঙ্কগুলির সরকারি অনুমোদন,
+      ফাইলের বিষয়বস্তু বা বর্তমানে সচল থাকা স্বাধীনভাবে নিশ্চিত করা হয়নি। প্রকাশের আগে প্রতিটি
+      PDF আলাদাভাবে পরীক্ষা করুন। বাহ্যিক লিঙ্কগুলি <strong>nofollow</strong> হিসাবে চিহ্নিত।
+    </p>
+  </section>
+
+  <section id="check-name" class="section article-section">
+    <h2>৫. PDF তালিকায় নিজের নাম কীভাবে খুঁজবেন?</h2>
+    <ol class="checklist">
+      <li>প্রথমে আপনার জেলা এবং সংশ্লিষ্ট ব্লক বা পঞ্চায়েতের নাম মিলিয়ে নিন।</li>
+      <li>সঠিক এলাকার PDF খুলুন। অন্য এলাকার তালিকায় নাম না পাওয়া স্বাভাবিক।</li>
+      <li>PDF-এ সার্চ করার সুবিধা থাকলে নিজের নাম বা আবেদন-সংক্রান্ত তথ্য দিয়ে খুঁজুন।</li>
+      <li>নাম, বানান ও অন্যান্য বিবরণ মিলিয়ে দেখুন। একই বা কাছাকাছি নামের একাধিক ব্যক্তি থাকতে পারেন।</li>
+      <li>তালিকায় নাম পেলেও স্থানীয় অফিসে যোগাযোগ করে পরবর্তী ধাপ নিশ্চিত করুন।</li>
+    </ol>
+    <div class="callout">
+      <strong>গোপনীয়তার কথা</strong>
+      <p>
+        নিজের বা অন্য কারও আধার নম্বর, প্যান নম্বর, ফোন নম্বর বা সম্পূর্ণ ব্যক্তিগত নথি প্রকাশ্যে
+        মন্তব্যে পোস্ট করবেন না।
+      </p>
+    </div>
+  </section>
+
+  <section id="not-found" class="section article-section">
+    <h2>৬. তালিকায় নাম না থাকলে কী করবেন?</h2>
+    <ul class="checklist">
+      <li>আপনার এলাকার সঠিক ব্লক, গ্রাম পঞ্চায়েত বা ওয়ার্ডের তালিকা দেখেছেন কি না নিশ্চিত করুন।</li>
+      <li>নিকটবর্তী গ্রাম পঞ্চায়েত, পুরসভা বা ওয়ার্ড অফিসে যোগাযোগ করুন।</li>
+      <li>প্রয়োজনে সংশ্লিষ্ট BDO অফিসে গিয়ে আবেদন বা পুরনো জমা দেওয়া নথির তথ্য যাচাই করুন।</li>
+      <li>আবেদনের রসিদ, রেজিস্ট্রেশন নম্বর বা পুরনো আবেদন-সংক্রান্ত কাগজ থাকলে সঙ্গে রাখুন।</li>
+      <li>সরকারি পোর্টাল বা বিজ্ঞপ্তিতে দেওয়া নির্দেশ অনুসরণ করুন।</li>
+    </ul>
+    <p>
+      শুধু অনলাইনে তালিকায় নাম না পাওয়ার কারণে আবেদন বাতিল হয়েছে—এমন সিদ্ধান্তে পৌঁছবেন না।
+      সংশ্লিষ্ট সরকারি অফিস থেকে নিশ্চিত তথ্য নিন।
+    </p>
+  </section>
+
+  <section id="faq" class="section article-section">
+    <h2>৭. সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+    {faqs.map((faq, index) => (
+      <details class="faq-item">
+        <summary>প্রশ্ন {bnNumber(index + 1)}: {faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section article-section">
+    <h2>সম্পর্কিত ভরসা প্রকল্পের নির্দেশিকা</h2>
+    <div class="guides-grid">
+      <a href="/eligibility/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">✅</span>
+        <div>
+          <h3>যোগ্যতার শর্ত</h3>
+          <p>বয়সসীমা, শিক্ষাগত যোগ্যতা ও বাসিন্দার শর্ত যাচাই করুন।</p>
+        </div>
+      </a>
+      <a href="/documents/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">📄</span>
+        <div>
+          <h3>প্রয়োজনীয় নথিপত্র</h3>
+          <p>আবেদনের আগে কোন কাগজপত্র প্রস্তুত রাখবেন তা জানুন।</p>
+        </div>
+      </a>
+      <a href="/status-check/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">🔍</span>
+        <div>
+          <h3>আবেদনের স্ট্যাটাস</h3>
+          <p>অনলাইনে আবেদন ও পেমেন্টের অবস্থা কীভাবে দেখবেন জানুন।</p>
+        </div>
+      </a>
+      <a href="/bharosa-scheme-2027-complete-guide/" class="guide-card">
+        <span class="guide-icon" aria-hidden="true">🧭</span>
+        <div>
+          <h3>সম্পূর্ণ নির্দেশিকা ২০২৭</h3>
+          <p>ভাতা, যোগ্যতা, ১৫টি নথি ও ভেরিফিকেশন প্রক্রিয়া একসাথে দেখুন।</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="disclaimer-box">
+    <strong>দাবিত্যাগ (Disclaimer):</strong>
+    এই পেজটি শুধুমাত্র সাধারণ তথ্যের উদ্দেশ্যে তৈরি। এখানে দেওয়া তথ্য, নথির তালিকা, ক্যাম্প
+    সংক্রান্ত বিবরণ এবং বাহ্যিক PDF লিঙ্কের সবকটি সরকারি ভাবে যাচাইকৃত—এমন নিশ্চয়তা দেওয়া হচ্ছে
+    না। প্রকল্পের যোগ্যতা, আবেদন, ভেরিফিকেশন, তালিকা ও আর্থিক সুবিধা সংক্রান্ত চূড়ান্ত সিদ্ধান্ত
+    পশ্চিমবঙ্গ সরকারের সংশ্লিষ্ট দপ্তরের। কোনও সিদ্ধান্ত নেওয়ার আগে সরকারি বিজ্ঞপ্তি বা সংশ্লিষ্ট
+    অফিস থেকে তথ্য যাচাই করুন। bharsa.in কোনও সরকারি দপ্তর বা সরকারি পোর্টালের সঙ্গে যুক্ত নয়।
+  </div>
+
+  <div class="last-updated">
+    <strong>তথ্য হালনাগাদ:</strong> {publishedDate}। কোনও লিঙ্ক বা তথ্য পরিবর্তিত হলে যাচাই করে
+    এই পেজ আপডেট করুন।
+    <br />
+    <a class="back-top" href="#top">↑ পৃষ্ঠার উপরে ফিরে যান</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-meta {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: -4px 0 20px;
+  }
+
+  .article-section h2 {
+    scroll-margin-top: 120px;
+  }
+
+  .toc {
+    margin: 24px 0;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.04);
+  }
+
+  .toc-title {
+    font-weight: 800;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 36px;
+  }
+
+  .toc li {
+    break-inside: avoid;
+    padding: 3px 0;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--deep);
+    text-decoration: underline;
+  }
+
+  .document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .document-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(138, 43, 0, 0.03);
+  }
+
+  .document-card h3 {
+    margin-top: 0;
+  }
+
+  .document-card .checklist {
+    margin-bottom: 0;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 20px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll table {
+    min-width: 720px;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .table-scroll:focus-visible {
+    outline: 3px solid rgba(217, 83, 0, 0.35);
+    outline-offset: 3px;
+  }
+
+  .pdf-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pdf-links a {
+    font-weight: 700;
+  }
+
+  .district-note {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .badge {
+    margin-bottom: 2px;
+  }
+
+  .disclaimer-box {
+    margin-top: 30px;
+    padding: 19px;
+    background: #fff8e8;
+    border-left: 4px solid #d99a22;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--deep);
+  }
+
+  .last-updated {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .back-top {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 700px) {
+    .toc ol {
+      columns: 1;
+    }
+
+    .document-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
