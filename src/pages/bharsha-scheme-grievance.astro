@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
+
+const pageTitle = 'ভরসা প্রকল্প ২০২৭: টাকা না পেলে অনলাইনে অভিযোগ করুন';
+const pageHeading =
+  'ভরসা প্রকল্প ২০২৭: আগে অনলাইনে আবেদন করেও টাকা পাননি? এবার অভিযোগ জানান অনলাইনে';
+const pageDescription =
+  'ভরসা প্রকল্প ২০২৭-এ আগে অনলাইনে আবেদন করেও টাকা না পেলে CMO grievance portal-এ অভিযোগ জানানোর নিয়ম, প্রয়োজনীয় নথি, অফলাইন আবেদনকারীদের করণীয় ও সতর্কতা জানুন।';
+
+const pageKeywords = [
+  'ভরসা প্রকল্পে টাকা না পেলে',
+  'ভরসা প্রকল্প পেমেন্ট সমস্যা',
+  'ভরসা প্রকল্প অভিযোগ',
+  'ভরসা প্রকল্প grievance',
+  'ভরসা প্রকল্প টাকা আসেনি',
+  'ভরসা প্রকল্প পেমেন্ট হয়নি',
+  'ভরসা প্রকল্প অভিযোগ জমা',
+  'CMO grievance portal',
+  'cmo.wb.gov.in grievance',
+  'Bharsha Scheme payment not received',
+  'Bharsha Scheme grievance',
+  'Bharsha Scheme complaint',
+  'Bharosa Scheme payment problem',
+  'Bharsa Scheme grievance portal',
+];
+
+const publishedIso = '2026-12-12T10:00:00+05:30';
+const modifiedIso = '2026-12-12T10:00:00+05:30';
+const publishedDate = '১২ ডিসেম্বর ২০২৬';
+const modifiedDate = '১২ ডিসেম্বর ২০২৬';
+
+const canonicalUrl = `${site.url}/bharsha-scheme-grievance/`;
+const grievanceUrl = 'https://cmo.wb.gov.in/landing/raise-grievance';
+
+const faqs = [
+  {
+    q: 'ভরসা প্রকল্পে আবেদনের পর টাকা না এলে কোথায় অভিযোগ করব?',
+    a: 'প্রদত্ত তথ্য অনুযায়ী, পশ্চিমবঙ্গ মুখ্যমন্ত্রীর দপ্তরের (CMO) অভিযোগ পোর্টালে অনলাইনে অভিযোগ জমা দেওয়া যেতে পারে। পোর্টালে গিয়ে প্রয়োজনীয় তথ্য দিয়ে অভিযোগ জমা দিন এবং অভিযোগ নম্বর বা রেফারেন্স নম্বর সংরক্ষণ করুন।',
+  },
+  {
+    q: 'অভিযোগ জমা দিলে টাকা পাওয়ার নিশ্চয়তা আছে?',
+    a: 'না। অভিযোগ জমা দেওয়া মানে পেমেন্ট অনুমোদন নয়। আপনার আবেদন ও নথি সরকারিভাবে যাচাই হওয়ার পর সংশ্লিষ্ট কর্তৃপক্ষের সিদ্ধান্ত অনুযায়ী পরবর্তী পদক্ষেপ নেওয়া হবে।',
+  },
+  {
+    q: 'আমি অফলাইনে আবেদন করেছি—আবার নতুন করে আবেদন করতে হবে?',
+    a: 'প্রদত্ত তথ্য অনুযায়ী অফলাইন আবেদনকারীদের আতঙ্কিত হওয়ার বা অপ্রয়োজনে নতুন করে আবেদন করার দরকার নেই। অফলাইনে জমা দেওয়া আবেদনের তথ্য ধাপে ধাপে সরকারি প্রক্রিয়ায় পোর্টালে আপডেট হতে পারে, তবে এতে কিছুটা সময় লাগতে পারে।',
+  },
+  {
+    q: 'অভিযোগ জমা দেওয়ার পর কী সংরক্ষণ করা উচিত?',
+    a: 'অভিযোগ জমা দেওয়ার পর পাওয়া রেফারেন্স নম্বর বা স্বীকৃতি নম্বর (Acknowledgement Number) অবশ্যই সংরক্ষণ করুন। ভবিষ্যতে অবস্থা জানতে বা পুনরায় যোগাযোগ করতে এটি কাজে লাগতে পারে।',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageHeading,
+  description: pageDescription,
+  inLanguage: 'bn-IN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: `${site.url}${site.ogImage}`,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsha (ভরসা)',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    name: 'Bharsha | ভরসা',
+    url: site.url,
+  },
+  about: {
+    '@type': 'GovernmentService',
+    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
+    serviceType: 'Financial Assistance',
+    areaServed: {
+      '@type': 'State',
+      name: 'West Bengal',
+    },
+  },
+  keywords: pageKeywords.join(', '),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang="bn"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  hasEnglish={true}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  imageAlt="ভরসা প্রকল্পে টাকা না পেলে অভিযোগ জমা দেওয়ার নির্দেশিকা"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb"><a href="/">হোম</a> / <a href="/latest-updates/">সর্বশেষ আপডেট</a> / অভিযোগ জমা</p>
+
+  <span class="eyebrow">গুরুত্বপূর্ণ আপডেট · {publishedDate}</span>
+  <h1 class="page-title">{pageHeading}</h1>
+  <p class="small-note">প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {modifiedDate} · bharsa.in</p>
+
+  <p class="lead">
+    যেসব আবেদনকারী আগে থেকেই <strong>ভরসা প্রকল্পে অনলাইনে আবেদন করেছিলেন</strong>, কিন্তু
+    এখনও পর্যন্ত তাঁদের ব্যাঙ্ক অ্যাকাউন্টে আর্থিক সহায়তার টাকা জমা পড়েনি, তাঁদের জন্য
+    গুরুত্বপূর্ণ আপডেট। এখন তাঁরা পশ্চিমবঙ্গ সরকারের মুখ্যমন্ত্রীর দপ্তরের (CMO)
+    অফিসিয়াল পোর্টালে গিয়ে অনলাইনে অভিযোগ বা Grievance জমা দিতে পারবেন।
+  </p>
+
+  <div class="alert alert-warn" role="note">
+    <span class="alert-icon" aria-hidden="true">⚠️</span>
+    <div>
+      <strong>জরুরি সতর্কতা</strong>
+      <p>
+        শুধুমাত্র সরকারি ওয়েবসাইট ব্যবহার করুন। কারও সঙ্গে OTP, আধার OTP বা ব্যাঙ্কের
+        গোপন তথ্য শেয়ার করবেন না। অভিযোগ জমা দিলেই টাকা পাওয়ার নিশ্চয়তা নেই—আপনার
+        আবেদন যাচাই ও সরকারি সিদ্ধান্তের অধীন।
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>কীভাবে অভিযোগ জানাবেন?</h2>
+    <p>
+      প্রথমে নিচের অফিসিয়াল পোর্টালে প্রবেশ করুন। এরপর পোর্টালে প্রয়োজনীয় তথ্য দিয়ে
+      অভিযোগ জমা দিন। অভিযোগ জানানোর সময় নিজের আবেদন সংক্রান্ত তথ্য এবং
+      <strong>Application ID</strong> সঙ্গে রাখুন।
+    </p>
+
+    <div class="callout">
+      <strong>Grievance Portal</strong>
+      <p>
+        অফিসিয়াল CMO grievance portal-এ গিয়ে “Raise Grievance” অপশন ব্যবহার করে অভিযোগ জমা দিতে পারবেন।
+      </p>
+      <a class="button" href={grievanceUrl} target="_blank" rel="noopener noreferrer">
+        Grievance Portal-এ যান ↗
+      </a>
+    </div>
+
+    <section class="section steps">
+      <article class="step-card">
+        <h3>১. সরকারি পোর্টাল খুলুন</h3>
+        <p>অফিসিয়াল CMO grievance পোর্টালে যান এবং অভিযোগ জমা দেওয়ার অপশন বেছে নিন।</p>
+      </article>
+      <article class="step-card">
+        <h3>২. প্রয়োজনীয় তথ্য দিন</h3>
+        <p>আবেদনকারীর নাম, যোগাযোগের তথ্য, Application ID ও সমস্যার বিবরণ সঠিকভাবে লিখুন।</p>
+      </article>
+      <article class="step-card">
+        <h3>৩. অভিযোগ জমা দিন</h3>
+        <p>পোর্টালে চাওয়া তথ্য দিয়ে অভিযোগ সাবমিট করুন। শুধুমাত্র পোর্টালে চাওয়া নথিই আপলোড করুন।</p>
+      </article>
+      <article class="step-card">
+        <h3>৪. রেফারেন্স নম্বর সংরক্ষণ করুন</h3>
+        <p>সাবমিট করার পর পাওয়া Reference Number বা Acknowledgement Number সংরক্ষণ করুন।</p>
+      </article>
+    </section>
+  </section>
+
+  <section class="section">
+    <h2>কোন কোন নথি প্রস্তুত রাখবেন?</h2>
+    <p>
+      অভিযোগ জমা দেওয়ার সময় প্রয়োজন অনুসারে নিচের নথিগুলি প্রস্তুত রাখুন। পোর্টালে যে
+      নথিগুলি চাওয়া হবে, শুধুমাত্র সেগুলিই আপলোড করবেন।
+    </p>
+    <ul class="checklist">
+      <li>আধার কার্ড (Aadhaar Card)</li>
+      <li>ভোটার কার্ড (Voter ID / EPIC)</li>
+      <li>প্যান কার্ড (PAN Card)</li>
+      <li>সাম্প্রতিক পাসপোর্ট সাইজের ছবি</li>
+      <li>শিক্ষাগত যোগ্যতার মার্কশিট ও সার্টিফিকেট</li>
+      <li>জাতিগত শংসাপত্র (Caste Certificate), যদি প্রযোজ্য হয়</li>
+    </ul>
+    <p class="small-note">
+      <strong>বিশেষ নির্দেশ:</strong> পোর্টালে যে নথিগুলি চাওয়া হবে, শুধুমাত্র সেগুলিই
+      আপলোড করবেন। নিজের Application ID এবং ব্যক্তিগত তথ্য সঠিকভাবে প্রদান করবেন।
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>যাঁরা অফলাইনে আবেদন করেছিলেন, তাঁদের কী করতে হবে?</h2>
+    <p>
+      যেসব আবেদনকারী আগে অফলাইনে আবেদন জমা দিয়েছিলেন, তাঁদের আপাতত নতুন করে আবেদন
+      করার বা অযথা চিন্তা করার প্রয়োজন নেই।
+    </p>
+    <p>
+      প্রাপ্ত তথ্য অনুযায়ী, অফলাইনে জমা দেওয়া আবেদনগুলির তথ্যও পোর্টালে পর্যায়ক্রমে
+      আপডেট হওয়ার কথা। তবে এই প্রক্রিয়ায় কিছুটা সময় লাগতে পারে। তাই অফলাইনে
+      আবেদনকারীদের ধৈর্য ধরার পরামর্শ দেওয়া হচ্ছে।
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>গুরুত্বপূর্ণ সতর্কতা</h2>
+    <ul class="checklist">
+      <li>শুধুমাত্র সরকারি ওয়েবসাইটে অভিযোগ জমা দেবেন।</li>
+      <li>কাউকে OTP, Aadhaar OTP বা ব্যাঙ্কের গোপন তথ্য দেবেন না।</li>
+      <li>অভিযোগ জমা দেওয়ার পর পাওয়া Reference Number বা Acknowledgement সংরক্ষণ করে রাখবেন।</li>
+      <li>অভিযোগ জানানো মানেই টাকা পাওয়ার নিশ্চয়তা নয়। আবেদন যাচাইয়ের পর পরবর্তী সিদ্ধান্ত নেওয়া হবে।</li>
+    </ul>
+  </section>
+
+  <p class="small-note">
+    সর্বশেষ আপডেট পেতে <a href="/latest-updates/">Bharsa.in-এর সঙ্গে যুক্ত থাকুন</a>।
+  </p>
+
+  <section class="section">
+    <h2>সাধারণ জিজ্ঞাসা (FAQ)</h2>
+    {faqs.map((faq) => (
+      <details class="faq-item">
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>সম্পর্কিত নির্দেশিকা</h2>
+    <ul class="info-list">
+      <li><a href="/status-check/">ভরসা প্রকল্পের আবেদন স্ট্যাটাস যাচাই</a></li>
+      <li><a href="/documents/">প্রয়োজনীয় নথিপত্রের চেকলিস্ট</a></li>
+      <li><a href="/bharosa-scheme-verification-list/">জেলা ও ব্লকভিত্তিক ভেরিফিকেশন তালিকা (PDF)</a></li>
+      <li><a href="/bharosa-scheme-2027-complete-guide/">ভরসা প্রকল্প ২০২৭ সম্পূর্ণ নির্দেশিকা</a></li>
+      <li><a href="/help/">হেল্পলাইন ও যোগাযোগের তথ্য</a></li>
+    </ul>
+  </section>
+
+  <div class="callout">
+    <strong>স্বাধীন তথ্যগাইড</strong>
+    <p>
+      bharsa.in পশ্চিমবঙ্গ সরকারের সরকারি ওয়েবসাইট নয় এবং কোনো অভিযোগ গ্রহণ বা নিষ্পত্তি
+      করে না। অভিযোগ, পেমেন্ট ও আবেদনের সর্বশেষ অবস্থার জন্য সরকারি পোর্টাল ও সংশ্লিষ্ট
+      দপ্তরের নির্দেশিকা অনুসরণ করুন।
+    </p>
+    <a class="button" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
+      সরকারি পোর্টাল bharsha.wb.gov.in ↗
+    </a>
+  </div>
+</BaseLayout>

@@ -1,0 +1,408 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data';
+
+const pageTitle = 'Bharsha Scheme Payment Not Received? File Grievance Online';
+
+const pageHeading =
+  'Bharsha Scheme Payment Not Received? Here Is How to Raise a Grievance';
+
+const pageDescription =
+  'Applied for the Bharsha Scheme but have not received payment? Learn how to approach the West Bengal CMO grievance portal, what information to keep ready and what offline applicants should know.';
+
+const pageKeywords = [
+  'Bharsha Scheme payment not received',
+  'Bharsha Scheme grievance',
+  'Bharsha Scheme complaint online',
+  'Bharsha Scheme payment problem',
+  'Bharsha Scheme Application ID',
+  'Bharosa Scheme grievance',
+  'Bharsa Scheme payment issue',
+  'West Bengal CMO grievance portal',
+  'cmo.wb.gov.in raise grievance',
+  'ভরসা প্রকল্পে টাকা না পেলে',
+  'ভরসা প্রকল্প অভিযোগ',
+];
+
+const publishedIso = '2026-12-12T10:00:00+05:30';
+const modifiedIso = '2026-12-12T10:00:00+05:30';
+
+const publishedDate = '12 December 2026';
+const modifiedDate = '12 December 2026';
+
+const canonicalUrl = `${site.url}/en/bharsha-scheme-grievance/`;
+const grievanceUrl = 'https://cmo.wb.gov.in/landing/raise-grievance';
+
+const faqs = [
+  {
+    q: 'I applied for the Bharsha Scheme online but have not received payment. What should I do?',
+    a: 'You can visit the West Bengal Chief Minister’s Office grievance portal to check the available complaint options. If your issue can be submitted through the portal, provide the requested information and save your acknowledgement or reference number.',
+  },
+  {
+    q: 'Is the CMO grievance portal specifically for Bharsha Scheme payment complaints?',
+    a: 'The linked website is the West Bengal Chief Minister’s Office grievance portal. It is not presented here as a dedicated Bharsha Scheme payment portal. Check the available complaint categories and instructions before submitting your grievance.',
+  },
+  {
+    q: 'Does submitting a grievance guarantee Bharsha Scheme payment?',
+    a: 'No. Submitting a grievance does not guarantee payment or approval. Your application remains subject to verification and the decision of the concerned government authority.',
+  },
+  {
+    q: 'I applied for the Bharsha Scheme offline. Should I apply again?',
+    a: 'Do not submit a duplicate application unnecessarily. Keep your application receipt or acknowledgement safe and follow official instructions. The timing and process for updating offline applications should be confirmed through the concerned government department.',
+  },
+  {
+    q: 'Which documents should I keep ready?',
+    a: 'Keep your Application ID and relevant identity and application documents ready. The exact documents required will depend on the grievance form and the instructions displayed on the official portal.',
+  },
+  {
+    q: 'What should I do after submitting a grievance?',
+    a: 'Save your Reference Number or Acknowledgement Number. Keep a copy of your submitted complaint so that you can refer to it when contacting the concerned authority.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageHeading,
+  description: pageDescription,
+  inLanguage: 'en-IN',
+  articleSection: 'Bharsha Scheme Latest Updates',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: `${site.url}${site.ogImage}`,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsa.in Editorial Team',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsa.in',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  about: {
+    '@type': 'Thing',
+    name: 'Bharsha Scheme (ভরসা প্রকল্প)',
+  },
+  keywords: pageKeywords.join(', '),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${site.url}/en/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Latest Updates',
+      item: `${site.url}/en/latest-updates/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Bharsha Scheme Grievance',
+      item: canonicalUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="en"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  hasEnglish={true}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  imageAlt="Bharsha Scheme payment grievance guide"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb">
+    <a href="/en/">Home</a> /
+    <a href="/en/latest-updates/">Latest Updates</a> /
+    Bharsha Scheme Grievance
+  </p>
+
+  <span class="eyebrow">Important Update · {publishedDate}</span>
+
+  <h1 class="page-title">{pageHeading}</h1>
+
+  <p class="small-note">
+    Published: {publishedDate} · Last updated: {modifiedDate} · Bharsa.in
+  </p>
+
+  <p class="lead">
+    Have you already applied for the <strong>Bharsha Scheme</strong>
+    online but have not yet received financial assistance in your
+    bank account?
+
+    Applicants facing payment-related issues can visit the West Bengal
+    Chief Minister's Office (CMO) grievance portal and check the
+    available options for submitting a complaint.
+  </p>
+
+  <div class="alert alert-warn" role="note">
+    <span class="alert-icon" aria-hidden="true">⚠️</span>
+    <div>
+      <strong>Important information</strong>
+      <p>
+        The CMO link below is a government grievance portal, not a
+        dedicated Bharsha Scheme payment portal. Check the available
+        complaint categories before submitting your grievance.
+        Submission does not guarantee payment or approval.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>How to submit a grievance online</h2>
+
+    <p>
+      If your Bharsha Scheme payment has not been received, you can
+      visit the official CMO grievance portal and check whether
+      your issue can be registered there.
+
+      Keep your <strong>Application ID</strong>, contact details
+      and relevant application information ready.
+    </p>
+
+    <div class="callout">
+      <strong>West Bengal CMO Grievance Portal</strong>
+      <p>
+        Visit the official government website to check the available
+        grievance submission options and instructions.
+      </p>
+
+      <a
+        class="button"
+        href={grievanceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open the official West Bengal CMO grievance portal in a new tab"
+      >
+        Visit CMO Grievance Portal ↗
+      </a>
+    </div>
+
+    <div class="section steps">
+      <article class="step-card">
+        <h3>1. Visit the official portal</h3>
+        <p>
+          Open the West Bengal CMO grievance portal and check the
+          available options for raising a complaint.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>2. Provide your details</h3>
+        <p>
+          If the portal accepts your complaint, enter the requested
+          personal and contact information. Keep your Bharsha
+          Scheme Application ID ready.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>3. Explain your issue</h3>
+        <p>
+          Clearly explain that you previously applied for the
+          Bharsha Scheme but have not received the expected
+          financial assistance.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <h3>4. Submit and save the reference number</h3>
+        <p>
+          Submit your complaint and save the Reference Number
+          or Acknowledgement Number, if provided.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Documents to keep ready</h2>
+
+    <p>
+      Before starting the grievance process, keep the following
+      documents available. These are suggested supporting documents,
+      not a confirmed mandatory upload list. Follow the actual
+      requirements displayed on the government portal.
+    </p>
+
+    <ul class="checklist">
+      <li>Aadhaar Card</li>
+      <li>Voter ID Card (EPIC)</li>
+      <li>PAN Card</li>
+      <li>Recent passport-size photographs</li>
+      <li>Educational mark sheets and certificates</li>
+      <li>Caste Certificate (if applicable)</li>
+      <li>Bharsha Scheme Application ID or application acknowledgement</li>
+    </ul>
+
+    <p class="small-note">
+      Upload only the documents specifically requested by the
+      official portal. Never upload unnecessary personal documents
+      to an unofficial website.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Applied for the Bharsha Scheme offline? What should you do?</h2>
+
+    <p>
+      If you previously submitted your Bharsha Scheme application
+      through the offline process, do not panic or submit another
+      application unnecessarily.
+    </p>
+
+    <p>
+      The process and timeline for updating offline applications
+      should be confirmed through official government instructions.
+      We cannot guarantee that every offline application will be
+      automatically updated on the online portal.
+    </p>
+
+    <p>
+      Keep your offline application receipt or acknowledgement safe.
+      If your application details are not available online, contact
+      the concerned department or follow the instructions provided
+      by the relevant government authority.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Important safety guidelines</h2>
+
+    <ul class="checklist">
+      <li>
+        Always use the official West Bengal government website
+        to submit a grievance.
+      </li>
+      <li>
+        Never share your OTP, Aadhaar OTP, bank PIN or other
+        confidential banking information.
+      </li>
+      <li>
+        Never pay an unauthorised agent to guarantee payment
+        or speed up your grievance.
+      </li>
+      <li>
+        Save your Reference Number or Acknowledgement Number
+        after submitting a complaint.
+      </li>
+      <li>
+        Check your application information carefully before
+        submitting the grievance.
+      </li>
+      <li>
+        Remember that a grievance does not guarantee approval
+        or financial assistance.
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Frequently Asked Questions (FAQs)</h2>
+
+    {faqs.map((faq) => (
+      <details class="faq-item">
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>Related Bharsha Scheme Guides</h2>
+
+    <ul class="info-list">
+      <li>
+        <a href="/en/status-check/">
+          How to Check Bharsha Scheme Application Status
+        </a>
+      </li>
+      <li>
+        <a href="/en/documents/">
+          Bharsha Scheme Required Documents Checklist
+        </a>
+      </li>
+      <li>
+        <a href="/en/bharosa-scheme-verification-list/">
+          District-wise Bharsha Scheme Verification Lists
+        </a>
+      </li>
+      <li>
+        <a href="/en/important-rules/">
+          Bharsha Scheme Important Rules and Guidelines
+        </a>
+      </li>
+      <li>
+        <a href="/en/help/">
+          Bharsha Scheme Help Desk and Contact Information
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <div class="callout">
+    <strong>About Bharsa.in</strong>
+
+    <p>
+      Bharsa.in is an independent informational website. It is
+      not affiliated with or operated by the Government of West
+      Bengal. We do not process applications, accept grievances
+      or issue financial assistance.
+
+      For official announcements, application information and
+      government instructions, always refer to the official portal.
+    </p>
+
+    <a
+      class="button"
+      href={site.officialUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Visit Official Bharsha Scheme Website ↗
+    </a>
+  </div>
+</BaseLayout>
