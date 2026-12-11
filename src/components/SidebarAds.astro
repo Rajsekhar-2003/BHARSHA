@@ -1,10 +1,23 @@
 
 ---
 // src/components/SidebarAds.astro
+// Sponsored tools + advertising enquiry section.
+
+const CONTACT_EMAIL = 'maityrajsekhar210@gmail.com';
+
+const MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  'Advertising & Promotion Enquiry - Bharsa.in'
+)}`;
+
+const STATS = {
+  dailyUsers: '3,000+',
+  pageViews: '9,000+',
+};
 ---
 
-<aside class="tool-section" aria-label="Recommended tools">
+<aside class="tool-section" aria-label="Sponsored tools and advertising">
 
+  <!-- Section Heading -->
   <div class="tool-heading">
     <div>
       <span class="tool-eyebrow">USEFUL ONLINE RESOURCES</span>
@@ -17,26 +30,30 @@
   <a
     href="https://justgopdf.com/"
     target="_blank"
-    rel="noopener noreferrer"
+    rel="sponsored noopener noreferrer"
     class="tool-card pdf-card"
+    aria-label="JustGoPDF — PDF tools (opens in a new tab)"
   >
     <div class="tool-top">
       <div class="tool-icon pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
-            stroke="currentColor" stroke-width="1.7"
-            stroke-linejoin="round"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"
-            stroke="currentColor" stroke-width="1.7"
-            stroke-linecap="round"/>
-        </svg>
-      </div>
+  <img
+    src="/apple-touch-icon.png"
+    alt=""
+    width="24"
+    height="24"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
       <span class="tool-category">PDF TOOLS</span>
-      <span class="tool-external">↗</span>
+      <span class="tool-external" aria-hidden="true">↗</span>
     </div>
 
     <span class="tool-brand">JustGoPDF</span>
+
     <h4>PDF tasks, made simple.</h4>
+
     <p>
       Convert images, compress PDF files, merge documents
       and explore free online PDF tools.
@@ -44,7 +61,7 @@
 
     <div class="tool-footer">
       <span>Explore PDF tools</span>
-      <span>→</span>
+      <span aria-hidden="true">→</span>
     </div>
   </a>
 
@@ -52,25 +69,30 @@
   <a
     href="https://omebox.com/"
     target="_blank"
-    rel="noopener noreferrer"
+    rel="sponsored noopener noreferrer"
     class="tool-card ome-card"
+    aria-label="OmeBox — file sharing (opens in a new tab)"
   >
     <div class="tool-top">
-      <div class="tool-icon ome-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="4" width="18" height="16"
-            rx="3" stroke="currentColor" stroke-width="1.7"/>
-          <path d="m8 9 3 3-3 3m5 0h4"
-            stroke="currentColor" stroke-width="1.7"
-            stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <div class="tool-icon pdf-icon" aria-hidden="true">
+  <img
+    src="/omebox_icon.png"
+    alt=""
+    width="24"
+    height="24"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
       <span class="tool-category">FILE SHARING</span>
-      <span class="tool-external">↗</span>
+      <span class="tool-external" aria-hidden="true">↗</span>
     </div>
 
     <span class="tool-brand">OmeBox</span>
+
     <h4>Share anything, instantly.</h4>
+
     <p>
       Share text, code, notes and files through a simple
       link without registration.
@@ -78,12 +100,81 @@
 
     <div class="tool-footer">
       <span>Discover OmeBox</span>
-      <span>→</span>
+      <span aria-hidden="true">→</span>
     </div>
   </a>
 
+  <!-- Advertising Section -->
+  <div class="ad-cta">
+
+    <div class="ad-cta-header">
+      <div class="ad-cta-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M3 11v2a2 2 0 0 0 2 2h2l3 5h3l-2-6 8 3V7l-8 3H5a2 2 0 0 0-2 1Z"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M19 9l2-2m-2 10 2 2"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <span class="ad-cta-eyebrow">ADVERTISE WITH US</span>
+    </div>
+
+    <h4 class="ad-cta-title">
+      Reach More People. Grow Your Business.
+    </h4>
+
+    <p class="ad-cta-description">
+      Want to promote your product, business, website, service
+      or online application? Advertise on Bharsa.in and introduce
+      your offering to our growing audience.
+    </p>
+
+    <!-- Audience Statistics -->
+    <div class="ad-stats">
+
+      <div class="ad-stat">
+        <strong>{STATS.dailyUsers}</strong>
+        <span>Daily Users</span>
+      </div>
+
+      <div class="ad-stat-divider"></div>
+
+      <div class="ad-stat">
+        <strong>{STATS.pageViews}</strong>
+        <span>Daily Page Views</span>
+      </div>
+
+    </div>
+
+    <p class="ad-cta-text">
+      Interested in advertising with us? Get in touch to discuss
+      available advertising opportunities, placements and pricing.
+    </p>
+
+    <a class="ad-cta-button" href={MAILTO}>
+      <span>Contact for Advertising</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <span class="ad-cta-email">
+      {CONTACT_EMAIL}
+    </span>
+
+  </div>
+
+  <!-- Footer Note -->
   <div class="tool-note">
-    <span class="note-symbol">✦</span>
+    <span class="note-symbol" aria-hidden="true">✦</span>
     Discover useful digital services
   </div>
 
@@ -91,14 +182,21 @@
 
 <style>
   .tool-section {
+    --ink: #30251e;
+    --ink-soft: #5f5349;
+    --ink-muted: #6b5b50;
+    --line: #eadfd4;
+
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 14px;
     margin: 20px 0;
     font-family: inherit;
-    color: #30251e;
+    color: var(--ink);
   }
+
+  /* Heading */
 
   .tool-heading {
     padding: 2px 2px 8px;
@@ -119,27 +217,32 @@
     font-weight: 800;
     color: #642b0b;
     margin: 0;
+    text-wrap: balance;
   }
 
   .tool-heading p {
     font-size: 12px;
-    color: #78685d;
+    color: var(--ink-muted);
     line-height: 1.6;
     margin: 5px 0 0;
   }
+
+  /* Tool Cards */
 
   .tool-card {
     display: flex;
     flex-direction: column;
     gap: 9px;
     padding: 17px;
-    background: #ffffff;
-    border: 1px solid #eadfd4;
+    background: #fff;
+    border: 1px solid var(--line);
     border-radius: 13px;
-    color: #30251e;
+    color: var(--ink);
     text-decoration: none;
     box-shadow: 0 3px 12px rgba(101, 48, 13, 0.045);
-    transition: transform .2s ease, border-color .2s ease,
+    transition:
+      transform .2s ease,
+      border-color .2s ease,
       box-shadow .2s ease;
   }
 
@@ -164,6 +267,7 @@
     width: 37px;
     height: 37px;
     border-radius: 10px;
+    flex: 0 0 auto;
   }
 
   .tool-icon svg {
@@ -182,7 +286,7 @@
   }
 
   .tool-category {
-    color: #8a7666;
+    color: #6f5f54;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -190,8 +294,9 @@
 
   .tool-external {
     margin-left: auto;
-    color: #9b8b7e;
+    color: #7d6d61;
     font-size: 19px;
+    line-height: 1;
   }
 
   .tool-brand {
@@ -213,7 +318,7 @@
   }
 
   .tool-card p {
-    color: #75675c;
+    color: var(--ink-soft);
     font-size: 12px;
     line-height: 1.75;
     margin: 0;
@@ -235,22 +340,153 @@
     color: #247b59;
   }
 
-  .tool-card:hover {
-    transform: translateY(-3px);
-    border-color: #d7a27e;
-    box-shadow: 0 8px 22px rgba(101, 48, 13, 0.09);
+  /* Advertising CTA */
+
+  .ad-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 18px 17px;
+    border: 1px solid #e8c9ad;
+    border-radius: 14px;
+    background: linear-gradient(
+      160deg,
+      #fff6ed 0%,
+      #fff 75%
+    );
+    box-shadow: 0 3px 12px rgba(101, 48, 13, 0.04);
   }
 
-  .tool-card:focus-visible {
-    outline: 3px solid #bd4b0a;
-    outline-offset: 3px;
+  .ad-cta-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
   }
+
+  .ad-cta-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #ffead9;
+    color: #b64a0b;
+    border-radius: 9px;
+    flex: 0 0 auto;
+  }
+
+  .ad-cta-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ad-cta-eyebrow {
+    color: #a64a13;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  .ad-cta-title {
+    margin: 0;
+    color: #642b0b;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .ad-cta-description {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* Audience Statistics */
+
+  .ad-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 10px;
+    border: 1px solid #f0dfd0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+  }
+
+  .ad-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .ad-stat strong {
+    color: #b64a0b;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .ad-stat span {
+    color: #776558;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .ad-stat-divider {
+    display: none;
+  }
+
+  .ad-cta-text {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  /* Advertising Button */
+
+  .ad-cta-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #bd4b0a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      background .2s ease,
+      transform .2s ease;
+  }
+
+  .ad-cta-button:hover {
+    background: #a03f07;
+    transform: translateY(-1px);
+  }
+
+  .ad-cta-email {
+    display: block;
+    color: #8b7666;
+    font-size: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer Note */
 
   .tool-note {
     display: flex;
     align-items: center;
     gap: 7px;
-    color: #88766a;
+    color: var(--ink-muted);
     font-size: 10px;
     padding: 2px;
   }
@@ -259,6 +495,24 @@
     color: #c65a17;
   }
 
+  /* Hover and Focus */
+
+  @media (hover: hover) and (pointer: fine) {
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: #d7a27e;
+      box-shadow: 0 8px 22px rgba(101, 48, 13, 0.09);
+    }
+  }
+
+  .tool-card:focus-visible,
+  .ad-cta-button:focus-visible {
+    outline: 3px solid #bd4b0a;
+    outline-offset: 3px;
+  }
+
+  /* Mobile */
+
   @media (max-width: 768px) {
     .tool-section {
       margin: 15px 0;
@@ -266,6 +520,24 @@
 
     .tool-card {
       padding: 15px;
+    }
+
+    .ad-cta {
+      padding: 16px 15px;
+    }
+  }
+
+  /* Reduced Motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .tool-card,
+    .ad-cta-button {
+      transition: none;
+    }
+
+    .tool-card:hover,
+    .ad-cta-button:hover {
+      transform: none;
     }
   }
 </style>

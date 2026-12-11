@@ -1,12 +1,55 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Can a woman apply for Bharsha Scheme?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. The notification says “youth” and does not restrict by gender. Young men and women who meet the conditions are covered.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I apply for Bharsha Scheme while studying?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Students are not excluded by the notification, but the benefit is for the unemployed. Youth studying in a Government ITI vocational course are explicitly mentioned. Wait for official guidelines for other students.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is there an income limit for Bharsha Scheme?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The notification does not mention an income limit. The conditions are about residence, education, age, employment, family, and other schemes.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is a married person eligible for Bharsha Scheme?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The notification does not exclude married youth. The conditions are the seven eligibility rules listed on this page.',
+      },
+    },
+  ],
+};
 ---
 <BaseLayout 
   lang="en" 
-  title="Bharsha Eligibility 2027: Age, Education & Rules" 
-  description="Check the 7 Bharsha Scheme eligibility conditions: age 21–45, Madhyamik or graduate qualification, family limit and SIR 2026 electoral-roll rules."
+  title="Bharsha Scheme Eligibility 2027: Age & Rules" 
+  description="Check Bharsha (Bharsa/Bharosa) Scheme eligibility in West Bengal: age 21–45, education, family limit, unemployment and electoral-roll rules explained clearly."
+  keywords={['Bharsha Scheme eligibility', 'Bharsa Scheme age limit', 'Bharosa Scheme eligibility', 'Bharsha Scheme 21 to 45', 'West Bengal youth scheme eligibility', 'ভরসা প্রকল্পের যোগ্যতা']}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
   <p class="breadcrumb"><a href="/en/">Home</a> / Eligibility</p>
   
   <h1 class="page-title">Bharsha Scheme Eligibility: Age, Education & Rules</h1>

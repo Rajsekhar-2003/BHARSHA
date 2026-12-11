@@ -6,9 +6,25 @@ import { site, benefitsEn } from '../../data';
 // SEO: PAGE TITLE, DESCRIPTION, KEYWORDS
 // -------------------------------------------------------------------
 const pageTitle =
-  'Bharsha Scheme 2027 (West Bengal Youth Scheme): Eligibility, Benefits & Apply';
+  'Bharsha Scheme 2027: Eligibility, Benefits & Apply (Bharsa)';
 const pageDescription =
-  'Bharsha Scheme (West Bengal Youth Scheme) 2027: ₹1,500–₹2,000 monthly DBT, age 21–45, eligibility, documents and application steps.';
+  'Bharsha Scheme (Bharsa, Bharosa, Vorsa) in West Bengal: check eligibility, ₹1,500–₹2,000 monthly assistance, documents, verification list and how to apply.';
+
+const pageKeywords = [
+  'Bharsha Scheme',
+  'Bharsa Scheme',
+  'Bharsha Scheme West Bengal',
+  'Bharsa Prakalpa',
+  'Bharosa Scheme',
+  'Varsha Scheme',
+  'Vorsa Scheme',
+  'Bharsha WB Gov In',
+  'Yuvashakti Scheme',
+  'Yuva Shakti Scheme',
+  'West Bengal Bharsha Scheme 2027',
+  'Bharsha Scheme eligibility',
+  'Bharsha Scheme apply online',
+];
 
 // -------------------------------------------------------------------
 // GUIDES (Site navigation)
@@ -113,6 +129,10 @@ const faqs = [
     a: 'The official application window and online form are published by the Department of Youth Services & Sports on the official portal. As of December 2026, the new application window has not been announced — only re-verification of existing Yuva Sathi beneficiaries is currently in progress. Applications are then verified, recommended by a designated officer, and monthly payment is credited via DBT.',
   },
   {
+    q: 'What is the official Bharsha Scheme website?',
+    a: 'The official government portal is https://bharsha.wb.gov.in/ (Bharsha WB Gov In). Use only this official website for applications, notices and updates. This site is an independent information guide, not the government portal.',
+  },
+  {
     q: 'How do I check my Bharsha Scheme application status?',
     a: 'You can check your application and payment status online via the official Bharsha portal using the credentials and reference number provided during application.',
   },
@@ -128,12 +148,16 @@ const faqs = [
 const jsonLdService = {
   '@context': 'https://schema.org',
   '@type': 'GovernmentService',
-  '@id': `${site.url}/en/bharsha-scheme-2027/#scheme`,
+  '@id': `${site.url}#scheme`,
   name: 'Bharsha Scheme (West Bengal Youth Scheme)',
   alternateName: [
     'ভরসা',
+    'ভরসা প্রকল্প',
     'BHARSHA',
     'Bharsha',
+    'Bharsa',
+    'Bharsa Prakalpa',
+    'Bharosa Scheme',
     'Bhorsha',
     'Vorsa',
     'Varsha',
@@ -193,24 +217,22 @@ const jsonLdFAQ = {
   lang="en"
   title={pageTitle}
   description={pageDescription}
-  ogType="article"
+  keywords={pageKeywords}
   imageAlt="Bharsha Scheme 2027 — West Bengal Youth Scheme overview"
 >
   <!-- ============================================================
-       EXTRA SEO HEAD TAGS (Open Graph, Twitter, JSON-LD, canonical)
+       EXTRA SEO HEAD TAGS (JSON-LD structured data)
        ============================================================ -->
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
-    <meta property="og:image" content={`${site.url}${site.ogImage}`} />
-    <meta name="twitter:image" content={`${site.url}${site.ogImage}`} />
-    <meta name="twitter:card" content="summary_large_image" />
   </Fragment>
 
   <!-- ============================================================
        HERO SECTION
        ============================================================ -->
   <section class="hero">
+    
     <span class="eyebrow">West Bengal Youth Scheme · ভরসা · Yuvashakti</span>
     <h1>West Bengal Bharsha Scheme 2027 <span class="highlight">| ভরসা (Yuvashakti)</span></h1>
     <p>
@@ -218,7 +240,9 @@ const jsonLdFAQ = {
       unemployed youth of West Bengal, aged <strong>21 to 45 years</strong> as on 1 January 2027.
     </p>
     <p>
-      Also searched as <strong>Bharsha</strong>, <strong>Bhorsha</strong>, <strong>Vorsa</strong>, or <strong>Yuvashakti (Yuva Shakti) Scheme</strong> — this guide explains eligibility, benefits, documents, and how to apply.
+      Also searched as <strong>Bharsha</strong>, <strong>Bharsa</strong>, <strong>Bharosa</strong>,
+      <strong>Bhorsha</strong>, <strong>Vorsa</strong>, or <strong>Yuvashakti (Yuva Shakti) Scheme</strong>
+      — this guide explains eligibility, benefits, documents, and how to apply.
     </p>
     <p>
       A fixed amount every month, sent straight to your own Aadhaar-seeded bank account — support
@@ -226,6 +250,8 @@ const jsonLdFAQ = {
     </p>
 
     <div class="hero-actions">
+      
+      <a class="button" href="/en/bharosa-scheme-verification-list/"> verification list PDF →</a>
       <a class="button" href="/en/eligibility/">Check eligibility criteria →</a>
       <a class="button secondary" href="/en/how-it-works/">How to apply online</a>
       <a

@@ -73,7 +73,11 @@ const cleanTitle = title?.replace(/\s*\|\s*(?:Bharsha|ভরসা)\s*$/i, '').t
 const defaultTitle = isEn
   ? 'Bharsha Scheme 2027: Eligibility, Benefits & Updates'
   : 'ভরসা প্রকল্প ২০২৭: যোগ্যতা, সুবিধা ও আপডেট';
-const pageTitle = `${cleanTitle || defaultTitle} | Bharsha`;
+const baseTitle = cleanTitle || defaultTitle;
+// Keep titles within a search-snippet-friendly length; drop the brand suffix
+// when adding it would push the title past the comfortable limit.
+const brandedTitle = `${baseTitle} | Bharsha`;
+const pageTitle = brandedTitle.length > 62 ? baseTitle : brandedTitle;
 
 // Generate the Nav Menu
 const nav = pages.map((p) => ({
@@ -130,7 +134,7 @@ const schema = {
       '@type': 'Organization',
       '@id': `${site.url}#org`,
       name: 'Bharsha',
-      alternateName: ['ভরসা', 'BHARSHA', 'Bhorsha', 'Yuvashakti', 'Yuva Shakti'],
+      alternateName: ['Bharsa', 'ভরসা', 'BHARSHA', 'Bharosa', 'Bhorsha', 'Vorsa', 'Yuvashakti', 'Yuva Shakti', 'ভরসা প্রকল্প'],
       url: site.url,
       logo: {
         '@type': 'ImageObject',
@@ -140,8 +144,8 @@ const schema = {
     {
       '@type': 'WebSite',
       '@id': `${site.url}#website`,
-      name: 'Bharsha',
-      alternateName: ['ভরসা', 'BHARSHA', 'Bhorsha', 'Yuvashakti', 'Yuva Shakti', 'ভরসা - যুব শক্তি'],
+      name: 'Bharsha | ভরসা',
+      alternateName: ['Bharsa', 'Bharsha Scheme', 'Bharsa Prakalpa', 'Bharosa Scheme', 'Vorsa Scheme', 'Bhorsha', 'Yuvashakti', 'Yuva Shakti', 'ভরসা - যুব শক্তি', 'ভরসা প্রকল্প'],
       url: site.url,
       description: site.description,
       inLanguage: ['bn-IN', 'en-IN'],

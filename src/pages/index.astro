@@ -4,10 +4,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 
 const pageTitle =
-  'ভরসা প্রকল্প ২০২৭(যুব শক্তি): যোগ্যতা, মাসিক ভাতা ও আবেদন';
+  'ভরসা প্রকল্প (Bharsha) ২০২৭: যোগ্যতা, ভাতা ও আবেদন';
 
 const pageDescription =
-  'ভরসা প্রকল্প ২০২৭ সম্পর্কে জানুন — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, প্রয়োজনীয় নথি ও আবেদন পদ্ধতি।';
+  'ভরসা প্রকল্প (Bharsha/Bharosa Scheme, পশ্চিমবঙ্গ) সম্পর্কে জানুন — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, নথি, আবেদন ও ভেরিফিকেশন তালিকা।';
+
+const pageKeywords = [
+  'ভরসা প্রকল্প',
+  'ভরসা প্রকল্প ২০২৭',
+  'Bharsha Scheme',
+  'Bharsa Scheme',
+  'Bharosa Scheme',
+  'Bharsha WB Gov In',
+  'ভরসা স্কিম',
+  'যুবশক্তি ভরসা প্রকল্প',
+  'পশ্চিমবঙ্গ ভরসা প্রকল্প',
+  'ভরসা প্রকল্পের যোগ্যতা',
+  'ভরসা প্রকল্পের আবেদন',
+];
 
 const guides = [
   {
@@ -112,6 +126,10 @@ const faqs = [
     a: 'যুব পরিষেবা ও ক্রীড়া দপ্তর সরকারি পোর্টালে আবেদনের সময়সীমা ও অনলাইন ফর্ম প্রকাশ করে। আবেদন জমা দেওয়ার পর তা যাচাই করা হয়।',
   },
   {
+    q: 'ভরসা প্রকল্পের অফিসিয়াল ওয়েবসাইট কোনটি?',
+    a: 'সরকারি পোর্টালের ঠিকানা https://bharsha.wb.gov.in/ (Bharsha WB Gov In)। আবেদন, বিজ্ঞপ্তি ও আপডেটের জন্য শুধুমাত্র এই সরকারি ওয়েবসাইট ব্যবহার করুন। bharsa.in একটি স্বাধীন তথ্যগাইড, সরকারি পোর্টাল নয়।',
+  },
+  {
     q: 'আবেদনের স্ট্যাটাস কীভাবে দেখব?',
     a: 'আবেদনের সময় পাওয়া লগইন তথ্য ও রেফারেন্স নম্বর ব্যবহার করে সরকারি ভরসা পোর্টালে আবেদন ও পেমেন্টের অবস্থা দেখা যেতে পারে।',
   },
@@ -128,8 +146,12 @@ const jsonLdService = {
   name: 'ভরসা প্রকল্প (Bharsha Scheme)',
   alternateName: [
     'ভরসা',
+    'ভরসা প্রকল্প',
     'BHARSHA',
     'Bharsha',
+    'Bharsa',
+    'Bharosa Scheme',
+    'Bharsa Prakalpa',
     'Bhorsha',
     'Vorsa',
     'Varsha',
@@ -172,7 +194,7 @@ const jsonLdFAQ = {
 };
 ---
 
-<BaseLayout lang="bn" title={pageTitle} description={pageDescription}>
+<BaseLayout lang="bn" title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
@@ -184,7 +206,7 @@ const jsonLdFAQ = {
 
     <h1>
       পশ্চিমবঙ্গ ভরসা প্রকল্প ২০২৭
-      <span class="highlight">| ভরসা (Yuvashakti)</span>
+      <span class="highlight">| Yuvashakti (Bharsha Scheme)</span>
     </h1>
 
     <p>
@@ -193,7 +215,8 @@ const jsonLdFAQ = {
     </p>
 
     <p>
-      অনেকেই একে <strong>ভরসা</strong>, <strong>Yuvashakti / Yuva Shakti</strong>, <strong>Bharsha</strong> বা <strong>Bhorsha</strong> নামেও খোঁজেন। এই গাইডে পাবেন যোগ্যতা, সুবিধা, নথি ও আবেদনের তথ্য।
+      অনেকেই একে <strong>ভরসা</strong>, <strong>Yuvashakti / Yuva Shakti</strong>, <strong>Bharsha</strong>,
+      <strong>Bharsa</strong>, <strong>Bharosa</strong> বা <strong>Bhorsha</strong> নামেও খোঁজেন। এই গাইডে পাবেন যোগ্যতা, সুবিধা, নথি ও আবেদনের তথ্য।
     </p>
 
     <p>
@@ -202,6 +225,7 @@ const jsonLdFAQ = {
     </p>
 
     <div class="hero-actions">
+      <a class="button" href="bharosa-scheme-verification-list/"> verification list PDF →</a>
       <a class="button" href="/eligibility/">যোগ্যতার শর্ত যাচাই করুন →</a>
 
       <a class="button secondary" href="/how-it-works/">
