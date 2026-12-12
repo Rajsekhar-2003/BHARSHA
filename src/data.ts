@@ -1,6 +1,7 @@
 export const site = {
-  name: 'Bharsha', shortName: 'Bharsha', bengaliName: 'ভরসা',
-  description: 'ভরসা প্রকল্প (Bharsha/Bharsa/Bharosa Scheme, West Bengal) সম্পর্কে যোগ্যতা, মাসিক ভাতা, নথি, আবেদন ও সরকারি আপডেটের স্বাধীন তথ্যভিত্তিক গাইড।',
+  name: 'Bharsa.in', shortName: 'Bharsa.in', bengaliName: 'ভরসা',
+  schemeName: 'Bharsha (ভরসা)',
+  description: 'ভরসা (Bharsha) প্রকল্প — পশ্চিমবঙ্গের যুব সহায়তা প্রকল্প সম্পর্কে যোগ্যতা, মাসিক ভাতা, নথি, আবেদন ও সরকারি আপডেটের স্বাধীন তথ্যগাইড। Bharsa.in সরকারি ওয়েবসাইট নয়।',
   url: 'https://bharsa.in', officialUrl: 'https://bharsha.wb.gov.in/',
   ogImage: '/og-image.png',
   notificationNumber: '1277/DYS/IS-03/2026', notificationDate: '25 November 2026',
@@ -11,6 +12,7 @@ export const site = {
 export const keywords = {
   en: [
     'Bharsha Scheme',
+    'Bharsha (ভরসা) Scheme',
     'Bharsa Scheme',
     'Bharsha Scheme West Bengal',
     'Bharsa Prakalpa',
@@ -36,6 +38,7 @@ export const keywords = {
   ],
   bn: [
     'ভরসা প্রকল্প',
+    'ভরসা (Bharsha) প্রকল্প',
     'ভরসা প্রকল্প ২০২৭',
     'পশ্চিমবঙ্গ ভরসা প্রকল্প',
     'ভরসা স্কিম',

@@ -2,44 +2,39 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data';
 ---
-<BaseLayout 
-  lang="en" 
-  title="About Bharsha Scheme 2027: Purpose & Benefits" 
-  description="Learn about the Bharsha Scheme (also searched as Bharsa, Bharosa or Vorsa) in West Bengal: purpose, beneficiaries, department details and monthly youth assistance."
-  keywords={['About Bharsha Scheme', 'Bharsa Scheme West Bengal', 'Bharosa Scheme purpose', 'Yuvashakti Bharsa scheme', 'Bharsha WB Gov In', 'ভরসা প্রকল্প']}
+<BaseLayout
+  lang="en"
+  title="About Bharsha (ভরসা) Scheme 2027"
+  description="About the Bharsha (ভরসা) Scheme 2027 in West Bengal: purpose, who it is for, the department in charge and monthly youth assistance. An independent Bharsa.in guide."
+  keywords={['About Bharsha Scheme', 'Bharsha (ভরসা) Scheme', 'Bharsa Scheme West Bengal', 'Bharosa Scheme purpose', 'Yuvashakti Bharsha scheme', 'ভরসা প্রকল্প']}
 >
 
   <p class="breadcrumb"><a href="/en/">Home</a> / About</p>
-  
-  <h1 class="page-title">About the Bharsha Scheme 2027</h1>
-  
+
+  <h1 class="page-title">About the Bharsha (ভরসা) Scheme 2027</h1>
+
   <p class="lead">
-    The Bharsha Scheme (ভরসা প্রকল্প) is a welfare initiative by the Government of West Bengal designed to provide assured monthly financial assistance to educated but unemployed youth while they seek stable employment.
+    The Bharsha (ভরসা) Scheme — also searched as Bharsa or Bharosa Scheme — is a Government of West Bengal initiative that provides monthly financial assistance to eligible, educated and unemployed youth.
   </p>
 
   <!-- Main Article Section -->
   <section class="section">
-    <h2>What is the Bharsha Scheme?</h2>
+    <h2>What is the Bharsa Scheme?</h2>
     <p>
-      The name "Bharsha" translates to "Trust" or "Reliance" in Bengali. The scheme aims to act as a financial safety net for the youth of West Bengal who have completed their secondary education (Madhyamik) or graduation but are currently struggling to find work.
+      "Bharsa" means "trust" or "reliance" in Bengali. The scheme is meant to support eligible young people in West Bengal who have passed Madhyamik (or its equivalent), graduation or a government ITI course and are not working.
     </p>
     <p>
-      Instead of a one-time payout, the scheme is structured as a <strong>Direct Benefit Transfer (DBT)</strong> sent directly to the applicant's bank account on a monthly basis. This ensures continuous support while the beneficiary focuses on skill development, higher studies, or searching for permanent employment.
+      The support is paid monthly by <strong>Direct Benefit Transfer (DBT)</strong> to the beneficiary's bank account: ₹1,500 for eligible Madhyamik-pass applicants and ₹2,000 for eligible graduates and government ITI certificate holders.
     </p>
 
-    <h2>Why was this scheme introduced?</h2>
-    <p>
-      The transition from education to employment can be financially draining. The government recognized that job hunting involves significant hidden costs, including:
-    </p>
+    <h2>How can the support help?</h2>
+    <p>Looking for work has its own costs, and a monthly amount can help with:</p>
     <ul class="checklist">
-      <li>Travel expenses for job interviews and exams.</li>
-      <li>Application fees for various government and private sector jobs.</li>
-      <li>Costs of printing study materials, resumes, and documents.</li>
-      <li>Coaching or training fees to acquire new skills.</li>
+      <li>Travel for job interviews and exams.</li>
+      <li>Application fees for jobs.</li>
+      <li>Printing study materials, resumes and documents.</li>
+      <li>Coaching or training to learn new skills.</li>
     </ul>
-    <p>
-      By providing a steady monthly stipend, the Bharsha scheme aims to reduce the financial burden on families and prevent talented youth from dropping out of the job market due to a lack of funds.
-    </p>
   </section>
 
   <!-- Key Information Grid -->
@@ -47,23 +42,23 @@ import { site } from '../../data';
     <h2>Key details at a glance</h2>
     <div class="cards">
       <article class="info-card">
-        <h3>Implementing Department</h3>
+        <h3>Implementing department</h3>
         <p>{site.department}</p>
       </article>
-      
+
       <article class="info-card">
         <h3>Geographic coverage</h3>
-        <p>The scheme is implemented across all districts of West Bengal.</p>
+        <p>All districts of West Bengal.</p>
       </article>
-      
+
       <article class="info-card">
         <h3>Payment method</h3>
-        <p>Direct bank transfer (DBT) to an Aadhaar-seeded account held exclusively in the applicant’s name.</p>
+        <p>Direct bank transfer (DBT) to the applicant’s own Aadhaar-seeded account.</p>
       </article>
-      
+
       <article class="info-card">
         <h3>Maximum support period</h3>
-        <p>Up to 5 years, provided the beneficiary continues to meet the eligibility conditions and remains unemployed.</p>
+        <p>Up to 5 years, as long as the beneficiary continues to meet the eligibility conditions.</p>
       </article>
     </div>
   </section>
@@ -71,20 +66,20 @@ import { site } from '../../data';
   <!-- Internal Linking Section -->
   <section class="section">
     <h2>Learn more about the scheme</h2>
-    <p>Ready to find out if you qualify? Explore our detailed guides below:</p>
+    <p>Want to check whether you qualify? Read these guides:</p>
     <div class="guides-grid">
       <a href="/en/eligibility/" class="guide-card">
         <span class="guide-icon">✅</span>
         <div>
           <h3>Eligibility Criteria</h3>
-          <p>Check age limits, education requirements, and family income rules.</p>
+          <p>Check the age limit, education, employment and residence conditions.</p>
         </div>
       </a>
       <a href="/en/benefits/" class="guide-card">
         <span class="guide-icon">💰</span>
         <div>
           <h3>Benefits & Amounts</h3>
-          <p>See how much financial assistance you can receive per month.</p>
+          <p>See how much monthly assistance you can receive.</p>
         </div>
       </a>
     </div>
@@ -94,7 +89,8 @@ import { site } from '../../data';
   <div class="callout">
     <strong>Independent Website Notice</strong>
     <p>
-      This website is an independent information platform. It is not operated by, connected with, or endorsed by the Government of West Bengal. The department name is displayed for informational purposes to identify the official authority mentioned in the state gazette notification.
+      Bharsa.in is an independent information website. It is not operated by, connected with, or endorsed by the Government of West Bengal. For official notices and applications, visit
+      <a href={site.officialUrl} target="_blank" rel="noopener noreferrer">the official government portal</a>.
     </p>
   </div>
 

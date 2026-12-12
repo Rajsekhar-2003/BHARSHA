@@ -69,14 +69,14 @@ const absolute = (p: string) => new URL(p, site.url).toString();
 const canonical = absolute(currentPath);
 
 // Remove any brand suffix the page may already have so it is never duplicated.
-const cleanTitle = title?.replace(/\s*\|\s*(?:Bharsha|ভরসা)\s*$/i, '').trim();
+const cleanTitle = title?.replace(/\s*\|\s*(?:Bharsa\.in|Bharsa|Bharsha|ভরসা)\s*$/i, '').trim();
 const defaultTitle = isEn
-  ? 'Bharsha Scheme 2027: Eligibility, Benefits & Updates'
-  : 'ভরসা প্রকল্প ২০২৭: যোগ্যতা, সুবিধা ও আপডেট';
+  ? 'Bharsha (ভরসা) Scheme 2027: Eligibility & Status'
+  : 'ভরসা (Bharsha) প্রকল্প ২০২৭: যোগ্যতা ও স্ট্যাটাস';
 const baseTitle = cleanTitle || defaultTitle;
 // Keep titles within a search-snippet-friendly length; drop the brand suffix
 // when adding it would push the title past the comfortable limit.
-const brandedTitle = `${baseTitle} | Bharsha`;
+const brandedTitle = `${baseTitle} | Bharsa.in`;
 const pageTitle = brandedTitle.length > 62 ? baseTitle : brandedTitle;
 
 // Generate the Nav Menu
@@ -94,11 +94,11 @@ const isActive = (href: string) => {
 
 // Text Labels
 const skipLabel = isEn ? 'Skip to content' : 'মূল বিষয়ে যান';
-const brandLabel = isEn ? 'Bharsha information home' : 'ভরসা তথ্য প্রধান পাতা';
+const brandLabel = isEn ? 'Bharsa.in information home' : 'Bharsa.in তথ্য প্রধান পাতা';
 const langLabel = isEn ? 'Language selection' : 'ভাষা নির্বাচন';
 const navLabel = isEn ? 'Main navigation' : 'প্রধান নেভিগেশন';
 const adsLabel = isEn ? 'Sponsored' : 'বিজ্ঞাপন';
-const portalLabel = isEn ? 'Apply Online' : 'সরকারি পোর্টালে যান';
+const portalLabel = isEn ? 'Official Portal' : 'সরকারি পোর্টালে যান';
 
 const ogImage: string | undefined = image ?? (site as { ogImage?: string }).ogImage;
 const ogImageUrl = ogImage ? absolute(ogImage) : undefined;
@@ -133,8 +133,8 @@ const schema = {
     {
       '@type': 'Organization',
       '@id': `${site.url}#org`,
-      name: 'Bharsha',
-      alternateName: ['Bharsa', 'ভরসা', 'BHARSHA', 'Bharosa', 'Bhorsha', 'Vorsa', 'Yuvashakti', 'Yuva Shakti', 'ভরসা প্রকল্প'],
+      name: 'Bharsa.in',
+      alternateName: ['Bharsa', 'Bharsha', 'ভরসা'],
       url: site.url,
       logo: {
         '@type': 'ImageObject',
@@ -144,8 +144,8 @@ const schema = {
     {
       '@type': 'WebSite',
       '@id': `${site.url}#website`,
-      name: 'Bharsha | ভরসা',
-      alternateName: ['Bharsa', 'Bharsha Scheme', 'Bharsa Prakalpa', 'Bharosa Scheme', 'Vorsa Scheme', 'Bhorsha', 'Yuvashakti', 'Yuva Shakti', 'ভরসা - যুব শক্তি', 'ভরসা প্রকল্প'],
+      name: 'Bharsa.in',
+      alternateName: ['Bharsa', 'Bharsha', 'ভরসা'],
       url: site.url,
       description: site.description,
       inLanguage: ['bn-IN', 'en-IN'],
@@ -159,7 +159,6 @@ const schema = {
       url: canonical,
       inLanguage: isEn ? 'en-IN' : 'bn-IN',
       isPartOf: { '@id': `${site.url}#website` },
-      about: { '@id': `${site.url}#scheme` },
       ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
       keywords: keywordList,
     },
@@ -180,24 +179,27 @@ const safeJson = (data: unknown) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#D95300" />
     <meta name="color-scheme" content="light" />
-    <meta name="monetag" content="fa2c7c5f6c7a5cd47ebfa5b332748d1d">
-    <script>(function(s){s.dataset.zone='12460488',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5R73R2R"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <meta name="monetag" content="fa2c7c5f6c7a5cd47ebfa5b332748d1d" />
+    <!-- Full-screen vignette ad is turned off. Uncomment to turn it on again.
+    <script is:inline>(function(s){s.dataset.zone='12460488',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    -->
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-K5R73R2R');
     </script>
     <title>{pageTitle}</title>
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1872078023246662" crossorigin="anonymous"></script>
-    <meta name="google-adsense-account" content="ca-pub-1872078023246662">
+
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1872078023246662" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-1872078023246662" />
 
     <meta name="description" content={description} />
     <meta name="keywords" content={keywordList} />
-  
-    <meta name="author" content="Bharsha Information Guide" />
-    <meta name="application-name" content="Bharsha" />
+
+    <meta name="author" content="Bharsa.in" />
+    <meta name="application-name" content="Bharsa.in" />
     <link rel="canonical" href={canonical} />
     {!noindex && hasEnglish && <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />}
     {!noindex && hasEnglish && <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />}
@@ -211,7 +213,7 @@ const safeJson = (data: unknown) =>
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={isEn ? 'en_IN' : 'bn_IN'} />
     {hasEnglish && <meta property="og:locale:alternate" content={isEn ? 'bn_IN' : 'en_IN'} />}
-    <meta property="og:site_name" content="Bharsha | ভরসা" />
+    <meta property="og:site_name" content="Bharsa.in" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -223,7 +225,7 @@ const safeJson = (data: unknown) =>
     {ogImageUrl && <meta property="og:image:alt" content={imageAlt ?? pageTitle} />}
     {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-    {ogType === 'article' && <meta property="article:author" content="Bharsha" />}
+    {ogType === 'article' && <meta property="article:author" content="Bharsa.in" />}
 
     <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={pageTitle} />
@@ -238,36 +240,30 @@ const safeJson = (data: unknown) =>
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap"
     />
-    <script type="application/ld+json" set:html={safeJson(schema)} />
-    
-    <!-- 👇 THIS IS THE MISSING PIECE FOR PAGE-SPECIFIC SCHEMAS (Like FAQ) 👇 -->
+    <script is:inline type="application/ld+json" set:html={safeJson(schema)} />
+
+    <!-- Page-specific schemas (like FAQ) -->
     <slot name="head" />
+
+    <!-- Hide the payment banner before first paint if it was dismissed. -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('bharsa-payment-banner-dismissed') === '1') {
+          document.documentElement.classList.add('payment-banner-dismissed');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  
+
   <body>
     <a class="skip-link" href="#main">{skipLabel}</a>
 
-    <!-- ANNOUNCEMENT BAR -->
-    <div class="announcement-bar" id="announcement-bar" role="region" aria-label={isEn ? 'Important Bharsha Scheme update' : 'ভরসা প্রকল্পের গুরুত্বপূর্ণ আপডেট'}>
-      <div class="container announcement-inner">
-        <span class="announcement-icon" aria-hidden="true">🔔</span>
-        <p>
-          <strong>{isEn ? 'Payment not received?' : 'টাকা পাননি?'}</strong>
-          {isEn
-            ? ' You can now submit a grievance online through the official CMO portal.'
-            : ' এখনই সরকারি CMO পোর্টালে অনলাইনে অভিযোগ জানাতে পারেন।'}
-        </p>
-        <a class="announcement-cta" href={isEn ? '/en/bharsha-scheme-grievance/' : '/bharsha-scheme-grievance/'}>
-          {isEn ? 'View guide' : 'বিস্তারিত দেখুন'} →
-        </a>
-        <button
-          type="button"
-          class="announcement-close"
-          aria-label={isEn ? 'Close announcement' : 'ঘোষণা বন্ধ করুন'}
-          data-announcement-close
-        >
-          &times;
-        </button>
+    <div class="payment-banner" id="payment-banner" role="region" aria-label={isEn ? 'Payment grievance announcement' : 'পেমেন্ট অভিযোগ সংক্রান্ত ঘোষণা'}>
+      <div class="container payment-banner-inner">
+        <span class="payment-banner-icon" aria-hidden="true">🔔</span>
+        <p>{isEn ? 'Payment not received? You can now submit a grievance online through the official CMO portal.' : 'টাকা পাননি? এখনই অফিসিয়াল CMO পোর্টালে অনলাইনে অভিযোগ জমা দিতে পারেন।'}</p>
+        <a class="payment-banner-cta" href={isEn ? '/en/bharsha-scheme-grievance/' : '/bharsha-scheme-grievance/'}>{isEn ? 'View guide →' : 'গাইড দেখুন →'}</a>
+        <button class="payment-banner-close" id="payment-banner-close" type="button" aria-label={isEn ? 'Dismiss announcement' : 'ঘোষণা বন্ধ করুন'}>&times;</button>
       </div>
     </div>
 
@@ -275,24 +271,24 @@ const safeJson = (data: unknown) =>
 
     <!-- HEADER START -->
     <header class="site-header" id="site-header">
-      
+
       <!-- 1. White Top Bar (Logo + Top Links) -->
       <div class="container nav-wrap">
         <a class="brand" href={isEn ? '/en/' : '/'} aria-label={brandLabel}>
           <span class="brand-mark" aria-hidden="true">ভ</span>
           <span>
             <strong>ভরসা <small class="brand-english">BHARSHA</small></strong>
-            <small>{isEn ? 'Scheme information guide' : 'প্রকল্পের তথ্য ও নির্দেশিকা'}</small>
+            <small>{isEn ? 'Bharsa.in · Scheme information guide' : 'Bharsa.in · প্রকল্পের তথ্য ও নির্দেশিকা'}</small>
           </span>
         </a>
-        
+
         <div class="header-actions">
           <div class="top-links">
             <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'About Us' : 'আমাদের সম্পর্কে'}</a>
             <a href={isEn ? '/en/contact/' : '/contact/'}>{isEn ? 'Contact Us' : 'যোগাযোগ'}</a>
             <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
           </div>
-          
+
           <div class="language-switch" role="group" aria-label={langLabel}>
             <a href={bnPath} lang="bn" hreflang="bn-IN" aria-current={!isEn ? 'page' : undefined}>বাংলা</a>
             {hasEnglish && (
@@ -361,7 +357,7 @@ const safeJson = (data: unknown) =>
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <strong>{isEn ? 'Bharsha Scheme Information' : 'ভরসা প্রকল্পের তথ্য'}</strong>
+          <strong>{isEn ? 'Bharsha (ভরসা) Scheme · Bharsa.in' : 'ভরসা (Bharsha) প্রকল্প · Bharsa.in'}</strong>
           <p>{isEn ? 'This is an independent information guide, not affiliated with or endorsed by any government department.' : 'এটি একটি স্বাধীন তথ্যভিত্তিক ওয়েবসাইট। কোনও সরকারি দফতরের সঙ্গে এর সম্পর্ক বা অনুমোদন নেই।'}</p>
           <p><a href={site.officialUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'Official government portal' : 'সরকারি পোর্টাল'} ↗</a></p>
         </div>
@@ -384,7 +380,7 @@ const safeJson = (data: unknown) =>
         </div>
       </div>
       <div class="container footer-bottom">
-        © {new Date().getFullYear()} Bharsha (ভরসা). {isEn ? 'Independent information website.' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট।'}
+        © {new Date().getFullYear()} Bharsa.in — {isEn ? 'independent information website.' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট।'}
       </div>
     </footer>
 
@@ -402,7 +398,17 @@ const safeJson = (data: unknown) =>
       const labelOpen = toggle?.getAttribute('data-label-open') || 'Open navigation menu';
       const labelClose = toggle?.getAttribute('data-label-close') || 'Close navigation menu';
 
-      const setMenu = (open) => {
+      const paymentBanner = document.querySelector('#payment-banner');
+      const paymentBannerClose = document.querySelector('#payment-banner-close');
+      paymentBannerClose?.addEventListener('click', () => {
+        paymentBanner?.setAttribute('hidden', '');
+        document.documentElement.classList.add('payment-banner-dismissed');
+        try {
+          localStorage.setItem('bharsa-payment-banner-dismissed', '1');
+        } catch (e) {}
+      });
+
+      const setMenu = (open: boolean) => {
         toggle?.setAttribute('aria-expanded', String(open));
         toggle?.setAttribute('aria-label', open ? labelClose : labelOpen);
         navEl?.classList.toggle('is-open', open);
@@ -428,7 +434,7 @@ const safeJson = (data: unknown) =>
         if (event.key !== 'Escape') return;
         if (toggle?.getAttribute('aria-expanded') === 'true') {
           setMenu(false);
-          toggle.focus();
+          (toggle as HTMLElement).focus();
         }
       });
 
@@ -449,20 +455,6 @@ const safeJson = (data: unknown) =>
       };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
-
-      // Dismissible announcement bar (remembered across visits).
-      const announcement = document.querySelector('#announcement-bar');
-      const announcementClose = document.querySelector('[data-announcement-close]');
-      const announceKey = 'bharsa-announcement-grievance-dismissed';
-      try {
-        if (announcement && localStorage.getItem(announceKey) === '1') {
-          announcement.hidden = true;
-        }
-      } catch {}
-      announcementClose?.addEventListener('click', () => {
-        if (announcement) announcement.hidden = true;
-        try { localStorage.setItem(announceKey, '1'); } catch {}
-      });
     </script>
   </body>
 </html>

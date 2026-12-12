@@ -4,10 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 
 const pageTitle =
-  'ভরসা প্রকল্প (Bharsha) ২০২৭: যোগ্যতা, ভাতা ও আবেদন';
+  'ভরসা (Bharsha) প্রকল্প ২০২৭: যোগ্যতা, ভাতা ও আবেদন';
 
 const pageDescription =
-  'ভরসা প্রকল্প (Bharsha/Bharosa Scheme, পশ্চিমবঙ্গ) সম্পর্কে জানুন — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, নথি, আবেদন ও ভেরিফিকেশন তালিকা।';
+  'ভরসা (Bharsha/Bharsa/Bharosa) প্রকল্প, পশ্চিমবঙ্গ — যোগ্যতা, ২১–৪৫ বয়সসীমা, মাসিক ₹১,৫০০–₹২,০০০ ভাতা, নথি, আবেদন ও ভেরিফিকেশন তালিকা। Bharsa.in স্বাধীন গাইড।';
 
 const pageKeywords = [
   'ভরসা প্রকল্প',
@@ -145,47 +145,6 @@ const faqs = [
   },
 ];
 
-const jsonLdService = {
-  '@context': 'https://schema.org',
-  '@type': 'GovernmentService',
-  '@id': `${site.url}#scheme`,
-  name: 'ভরসা প্রকল্প (Bharsha Scheme)',
-  alternateName: [
-    'ভরসা',
-    'ভরসা প্রকল্প',
-    'BHARSHA',
-    'Bharsha',
-    'Bharsa',
-    'Bharosa Scheme',
-    'Bharsa Prakalpa',
-    'Bhorsha',
-    'Vorsa',
-    'Varsha',
-    'Yuvashakti',
-    'Yuva Shakti',
-    'Yuvashakti Scheme',
-    'Yuva Shakti Scheme',
-    'ভরসা - যুব শক্তি',
-    'West Bengal Youth Scheme',
-    'পশ্চিমবঙ্গ যুব প্রকল্প',
-  ],
-  description: pageDescription,
-  serviceType: 'Financial Assistance',
-  areaServed: {
-    '@type': 'State',
-    name: 'West Bengal',
-    containedInPlace: { '@type': 'Country', name: 'India' },
-  },
-  provider: {
-    '@type': 'GovernmentOrganization',
-    name: 'Department of Youth Services & Sports, Government of West Bengal',
-  },
-  audience: {
-    '@type': 'Audience',
-    audienceType: 'Educated unemployed youth aged 21–45',
-  },
-};
-
 const jsonLdFAQ = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -202,7 +161,6 @@ const jsonLdFAQ = {
 
 <BaseLayout lang="bn" title={pageTitle} description={pageDescription} keywords={pageKeywords}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdService)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdFAQ)} />
   </Fragment>
 
@@ -211,8 +169,8 @@ const jsonLdFAQ = {
     <span class="eyebrow">পশ্চিমবঙ্গ যুব প্রকল্প · ভরসা · যুবশক্তি</span>
 
     <h1>
-      পশ্চিমবঙ্গ ভরসা প্রকল্প ২০২৭
-      <span class="highlight">| Yuvashakti (Bharsha Scheme)</span>
+      ভরসা (Bharsha) প্রকল্প ২০২৭: যোগ্যতা, ভাতা ও আবেদন
+      <span class="highlight">| Yuba Sathi</span>
     </h1>
 
     <p>
@@ -221,8 +179,8 @@ const jsonLdFAQ = {
     </p>
 
     <p>
-      অনেকেই একে <strong>ভরসা</strong>, <strong>Yuvashakti / Yuva Shakti</strong>, <strong>Bharsha</strong>,
-      <strong>Bharsa</strong>, <strong>Bharosa</strong> বা <strong>Bhorsha</strong> নামেও খোঁজেন। এই গাইডে পাবেন যোগ্যতা, সুবিধা, নথি ও আবেদনের তথ্য।
+      সরকারি প্রকল্পের নাম <strong>ভরসা (Bharsha)</strong>; এটি <strong>Bharsa</strong> বা
+      <strong>Bharosa Scheme</strong> নামেও খোঁজা হয়। এই গাইডে পাবেন যোগ্যতা, সুবিধা, নথি ও আবেদনের তথ্য।
     </p>
 
     <p>
@@ -231,28 +189,33 @@ const jsonLdFAQ = {
     </p>
 
     <div class="hero-actions">
-      <a class="button" href="bharosa-scheme-verification-list/"> verification list PDF →</a>
+      <a class="button" href="/bharosa-scheme-verification-list/">ভেরিফিকেশন তালিকা PDF →</a>
       <a class="button" href="/eligibility/">যোগ্যতার শর্ত যাচাই করুন →</a>
 
       <a class="button secondary" href="/how-it-works/">
         কীভাবে আবেদন করবেন
       </a>
 
-      <a
-        class="button secondary"
-        href="https://cmo.wb.gov.in/landing/raise-grievance"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        সরকারি পোর্টাল ↗
-      </a>
+      <a class="button" href="https://cmo.wb.gov.in/landing/raise-grievance" target="_blank" rel="noopener noreferrer">
+      Submit a complaint →
+    </a>
     </div>
+
+    <img
+      class="hero-image"
+      src="/bharsha-youth-hero.png"
+      alt="ভরসা (Bharsha) প্রকল্পে আবেদন করা যুবক-যুবতী ব্যাঙ্কে মাসিক সহায়তা পাওয়ার দৃশ্য"
+      width="1200"
+      height="675"
+      loading="eager"
+      fetchpriority="high"
+    />
   </section>
 
   <!-- DISCLAIMER -->
   <div class="disclaimer-strip">
   <strong>বিশেষ বিজ্ঞপ্তি:</strong>
-  যাঁদের নাম বা আবেদন নম্বর প্রকাশিত তালিকায় নেই, তাঁরা নিচের লিঙ্কে ক্লিক করে অভিযোগ জানাতে অথবা নতুন করে আবেদনের জন্য আবেদন করতে পারেন।
+  যাঁদের নাম বা আবেদন নম্বর প্রকাশিত তালিকায় নেই, তাঁরা নিচের লিঙ্কে অভিযোগ জানাতে পারেন।
   <a
     class="button"
     href="https://cmo.wb.gov.in/landing/raise-grievance"

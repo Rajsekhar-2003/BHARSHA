@@ -68,12 +68,12 @@ const articleSchema = {
   dateModified: modifiedIso,
   author: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
     logo: {
       '@type': 'ImageObject',
@@ -83,17 +83,8 @@ const articleSchema = {
   isPartOf: {
     '@type': 'WebSite',
     '@id': `${site.url}#website`,
-    name: 'Bharsha | ভরসা',
+    name: 'Bharsa.in',
     url: site.url,
-  },
-  about: {
-    '@type': 'GovernmentService',
-    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
-    serviceType: 'Financial Assistance',
-    areaServed: {
-      '@type': 'State',
-      name: 'West Bengal',
-    },
   },
   keywords: pageKeywords.join(', '),
 };

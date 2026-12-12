@@ -2,10 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data';
 
-const pageTitle = 'Yuba Sathi Bharosa Scheme Verification List 2026';
-const pageHeading = 'Yuba Sathi Bharosa Scheme Verification List 2026';
+const pageTitle = 'Bharsha (ভরসা) Scheme Verification List 2026';
+const pageHeading = 'Bharsha (ভরসা) Scheme Verification List 2026';
 const pageDescription =
-  'Find the Yuba Sathi Bharosa Scheme verification list, district-wise PDF links, required documents and verification camp details. Verify with official offices.';
+  'Bharsha (ভরসা) Scheme verification list — also searched as Bharsa, Bharosa or Yuba Sathi. District-wise PDF links, documents, camp details and official checks.';
 const pageKeywords = [
   // Primary English keywords
   'Yuba Sathi Bharosa Scheme verification list',
@@ -371,12 +371,12 @@ const articleSchema = {
   dateModified: modifiedIso,
   author: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
     logo: {
       '@type': 'ImageObject',
@@ -386,17 +386,8 @@ const articleSchema = {
   isPartOf: {
     '@type': 'WebSite',
     '@id': `${site.url}#website`,
-    name: 'Bharsha | ভরসা',
+    name: 'Bharsa.in',
     url: site.url,
-  },
-  about: {
-    '@type': 'GovernmentService',
-    name: 'Yuvashakti Bharosa Scheme (Bharsha Scheme)',
-    serviceType: 'Financial Assistance',
-    areaServed: {
-      '@type': 'State',
-      name: 'West Bengal',
-    },
   },
   keywords: pageKeywords.join(', '),
   ...(firstPdfLink

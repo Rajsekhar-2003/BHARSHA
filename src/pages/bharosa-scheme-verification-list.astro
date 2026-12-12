@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 
-const pageTitle = 'Yuba Sathi ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬';
+const pageTitle = 'ভরসা (Bharsha) প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬';
 const pageDescription =
-  'যুবশক্তি(Yuba Sathi) ভরসা প্রকল্পের ভেরিফিকেশন তালিকা, জেলা ও ব্লকভিত্তিক PDF লিঙ্ক, প্রয়োজনীয় নথিপত্র এবং ক্যাম্পের তথ্য দেখুন। সরকারি অফিসে যাচাই করুন।';
+  'ভরসা (Bharsha) প্রকল্পের ভেরিফিকেশন তালিকা — যুবশক্তি (Yuba Sathi) নামেও পরিচিত। জেলা ও ব্লকভিত্তিক PDF লিঙ্ক, প্রয়োজনীয় নথি ও ক্যাম্পের তথ্য।';
 
 const pageKeywords = [
   // Primary Bengali keywords
@@ -427,12 +427,12 @@ const articleSchema = {
   dateModified: modifiedIso,
   author: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
   },
   publisher: {
     '@type': 'Organization',
-    name: 'Bharsha (ভরসা)',
+    name: 'Bharsa.in',
     url: site.url,
     logo: {
       '@type': 'ImageObject',
@@ -442,17 +442,8 @@ const articleSchema = {
   isPartOf: {
     '@type': 'WebSite',
     '@id': `${site.url}#website`,
-    name: 'Bharsha | ভরসা',
+    name: 'Bharsa.in',
     url: site.url,
-  },
-  about: {
-    '@type': 'GovernmentService',
-    name: 'ভরসা প্রকল্প (Bharsha Scheme)',
-    serviceType: 'Financial Assistance',
-    areaServed: {
-      '@type': 'State',
-      name: 'West Bengal',
-    },
   },
   keywords: pageKeywords.join(', '),
 };
@@ -491,7 +482,7 @@ const faqSchema = {
   <p class="breadcrumb"><a href="/">হোম</a> / <a href="/latest-updates/">সর্বশেষ আপডেট</a> / ভেরিফিকেশন তালিকা</p>
 
   <span class="eyebrow">সর্বশেষ তথ্য · {publishedDate}</span>
-  <h1 class="page-title">যুবশক্তি ভরসা প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬</h1>
+  <h1 class="page-title">ভরসা (Bharsha) প্রকল্পের ভেরিফিকেশন তালিকা ২০২৬</h1>
   <p class="article-meta">
     প্রকাশিত: {publishedDate} · সর্বশেষ সম্পাদনা: {modifiedDate} · bharsa.in
   </p>
