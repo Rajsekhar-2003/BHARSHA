@@ -1,0 +1,386 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
+import fs from 'node:fs';
+
+const pageTitle = 'ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প ২০২৬: ₹৩০,০০০';
+const pageHeading = 'ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প ২০২৬: কারা পাবেন ₹৩০,০০০?';
+const pageDescription =
+  'ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্পে যোগ্য স্নাতক পড়ুয়ারা এককালীন ₹৩০,০০০ পাবেন। সরকারি বিজ্ঞপ্তি অনুযায়ী যোগ্যতা, নথি, পরীক্ষা তালিকা ও আবেদন পদ্ধতি জানুন।';
+
+const pageKeywords = [
+  'ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প',
+  'Rishi Bankim Jeebika Prastuti Prakalpa',
+  'ঋষি বঙ্কিম প্রকল্প ৩০০০০',
+  'Rishi Bankim scheme 30000',
+  'পশ্চিমবঙ্গ স্নাতক স্কলারশিপ ২০২৬',
+  'প্রতিযোগিতামূলক পরীক্ষার প্রস্তুতি সহায়তা',
+  'উচ্চশিক্ষা দপ্তর পশ্চিমবঙ্গ স্কিম',
+  'Rishi Bankim eligibility documents apply',
+];
+
+const publishedIso = '2026-12-15T10:00:00+05:30';
+const modifiedIso = '2026-12-15T10:00:00+05:30';
+const publishedDate = '১৫ ডিসেম্বর ২০২৬';
+const canonicalUrl = `${site.url}/rishi-bankim-jeebika-prastuti-prakalpa/`;
+const socialImage = `${site.url}${site.ogImage}`;
+const pdfPath = '/pdf/rishi-bankim-jeebika-prastuti-prakalpa-2026.pdf';
+const pdfUrl = `${site.url}${pdfPath}`;
+const pdfExists = fs.existsSync(new URL(`../../public${pdfPath}`, import.meta.url));
+
+const faqs = [
+  {
+    q: 'আবেদন কি শুরু হয়েছে?',
+    a: 'না, ১৫ ডিসেম্বর ২০২৬ পর্যন্ত আবেদনের তারিখ বা পোর্টাল ঘোষণা করা হয়নি।',
+  },
+  {
+    q: 'প্রথম বর্ষের পড়ুয়ারা কি আবেদন করতে পারবেন?',
+    a: 'না। শুধুমাত্র দ্বিতীয়, তৃতীয় ও চতুর্থ বর্ষের যোগ্য পড়ুয়ারা আবেদন করতে পারবেন।',
+  },
+  {
+    q: 'বেসরকারি কলেজের পড়ুয়ারা কি যোগ্য?',
+    a: 'বিজ্ঞপ্তিতে প্রতিষ্ঠানের সংজ্ঞায় শুধু সরকারি কলেজ, সরকার-পোষিত কলেজ ও রাজ্য বিশ্ববিদ্যালয়ের কথা বলা হয়েছে। বেসরকারি কলেজ বা বিশ্ববিদ্যালয় এই সংজ্ঞার মধ্যে নেই।',
+  },
+  {
+    q: 'আয়ের কোনো সীমা আছে?',
+    a: 'না, পারিবারিক আয়ের কোনো ঊর্ধ্বসীমা নেই।',
+  },
+  {
+    q: 'একাধিক পরীক্ষার জন্য একাধিকবার টাকা পাওয়া যাবে?',
+    a: 'না। একজন আবেদনকারী জীবনে একবারই এই সুবিধা পাবেন।',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
+  headline: pageHeading,
+  description: pageDescription,
+  inLanguage: 'bn-IN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: socialImage,
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  author: {
+    '@type': 'Organization',
+    name: 'Bharsa.in',
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Bharsa.in',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/favicon.svg`,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    name: 'Bharsa.in',
+    url: site.url,
+  },
+  keywords: pageKeywords.join(', '),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'হোম',
+      item: site.url + '/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প',
+      item: canonicalUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang="bn"
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  path="/rishi-bankim-jeebika-prastuti-prakalpa/"
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={modifiedIso}
+  hasEnglish={false}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <p class="breadcrumb"><a href="/">হোম</a> / ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প</p>
+
+  <h1 class="page-title">{pageHeading}</h1>
+
+  <p class="lead">
+    প্রতিযোগিতামূলক পরীক্ষার প্রস্তুতিতে পরীক্ষার ফি, বইপত্র ও মক টেস্টের মতো নানা খরচ হয়। সেই খরচে সাহায্য করতে
+    পশ্চিমবঙ্গ সরকারের উচ্চশিক্ষা দপ্তর <strong>ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প</strong>
+    (Rishi Bankim Jeebika Prastuti Prakalpa) চালুর বিজ্ঞপ্তি প্রকাশ করেছে। যোগ্য স্নাতক পড়ুয়ারা এককালীন
+    <strong>₹৩০,০০০</strong> আর্থিক সহায়তা পাবেন।
+  </p>
+
+  <div class="notice info">
+    <strong>১৫ ডিসেম্বর ২০২৬ পর্যন্ত:</strong> আবেদন শুরুর তারিখ, শেষ তারিখ বা পোর্টালের লিঙ্ক ঘোষণা করা হয়নি।
+  </div>
+
+  <p class="small-note">প্রকাশিত: {publishedDate} | লেখক: Rajsekhar Maity (Bharsa.in সম্পাদনা দল)</p>
+
+  <section class="section" id="at-a-glance">
+    <h2>এক নজরে প্রকল্প</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>বিষয়</th>
+            <th>তথ্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>প্রকল্পের নাম</td><td>ঋষি বঙ্কিম জীবিকা প্রস্তুতি প্রকল্প</td></tr>
+          <tr><td>দপ্তর</td><td>উচ্চশিক্ষা দপ্তর, পশ্চিমবঙ্গ সরকার</td></tr>
+          <tr><td>বিজ্ঞপ্তি নম্বর</td><td>573-HED-20014(99)/35/2026-TECH SEC-Dept. of HE</td></tr>
+          <tr><td>বিজ্ঞপ্তির তারিখ</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+          <tr><td>সহায়তার পরিমাণ</td><td><strong>₹৩০,০০০</strong> (জীবনে একবার)</td></tr>
+          <tr><td>টাকা পাওয়ার পদ্ধতি</td><td>DBT-র মাধ্যমে ব্যাংক অ্যাকাউন্টে</td></tr>
+          <tr><td>পারিবারিক আয়ের সীমা</td><td>নেই</td></tr>
+          <tr><td>আবেদন</td><td>অনলাইন (তারিখ ঘোষণা হয়নি)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="official-notification">
+    <h2>সরকারি বিজ্ঞপ্তি (PDF)</h2>
+    <p>
+      প্রকল্পের মূল তথ্য পশ্চিমবঙ্গ সরকারের উচ্চশিক্ষা দপ্তরের সরকারি বিজ্ঞপ্তির উপর ভিত্তি করে লেখা।
+    </p>
+    {pdfExists ? (
+      <div class="hero-actions" style="margin-top:14px;">
+        <a class="button" href={pdfPath} target="_blank" rel="noopener noreferrer" type="application/pdf">
+          সরকারি বিজ্ঞপ্তি PDF দেখুন / ডাউনলোড ↗
+        </a>
+      </div>
+    ) : (
+      <div class="notice info">
+        <strong>সরকারি PDF যোগ করার নির্দেশ:</strong> উচ্চশিক্ষা দপ্তরের আসল বিজ্ঞপ্তি PDF ফাইলটি
+        <code>public/pdf/rishi-bankim-jeebika-prastuti-prakalpa-2026.pdf</code> নামে রাখুন। ফাইলটি রাখলে এই
+        পাতায় PDF দেখুন/ডাউনলোড বোতামটি স্বয়ংক্রিয়ভাবে চলে আসবে।
+      </div>
+    )}
+    <p class="small-note">
+      Source: পশ্চিমবঙ্গ সরকারের উচ্চশিক্ষা দপ্তর, বিজ্ঞপ্তি নং 573-HED-20014(99)/35/2026-TECH SEC-Dept. of HE, তারিখ ১০ ডিসেম্বর ২০২৬।
+    </p>
+  </section>
+
+  <section class="section" id="eligibility">
+    <h2>কারা আবেদন করতে পারবেন?</h2>
+    <p>নিচের <strong>সব শর্ত</strong> পূরণ করতে হবে।</p>
+
+    <h3>১. কলেজ ও কোর্স</h3>
+    <ul>
+      <li>সরকারি কলেজ, রাজ্য বিশ্ববিদ্যালয়ের অধীনস্থ সরকার-পোষিত (Government-aided) কলেজ অথবা পশ্চিমবঙ্গের রাজ্য বিশ্ববিদ্যালয়ের পড়ুয়া হতে হবে।</li>
+      <li>পূর্ণকালীন স্নাতক কোর্সের <strong>দ্বিতীয়, তৃতীয় বা চতুর্থ বর্ষের</strong> নিয়মিত (Regular) পড়ুয়া হতে হবে।</li>
+      <li>সংশ্লিষ্ট শিক্ষাবর্ষের জন্য প্রকল্পের বিজ্ঞপ্তি প্রকাশের দিনে ভর্তি থাকতে হবে।</li>
+    </ul>
+
+    <h3>২. দ্বাদশ শ্রেণির নম্বর</h3>
+    <p>
+      পশ্চিমবঙ্গ উচ্চমাধ্যমিক শিক্ষা সংসদ (WBCHSE) অথবা <strong>অন্য কোনো স্বীকৃত বোর্ড</strong> থেকে উচ্চমাধ্যমিক বা
+      সমতুল্য পরীক্ষায় উত্তীর্ণ হতে হবে। পাঁচ বা তার বেশি বিষয়ে মোট নম্বর হতে হবে:
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>শ্রেণি</th>
+            <th>ন্যূনতম নম্বর</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>General</td><td>৯০%</td></tr>
+          <tr><td>EWS</td><td>৮৫%</td></tr>
+          <tr><td>OBC</td><td>৮০%</td></tr>
+          <tr><td>SC/ST</td><td>৭৫%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>সংরক্ষিত শ্রেণির ছাড় পেতে উপযুক্ত কর্তৃপক্ষের দেওয়া বৈধ সার্টিফিকেট লাগবে।</p>
+
+    <h3>৩. নাগরিকত্ব ও বসবাস</h3>
+    <ul>
+      <li>আবেদনকারীকে ভারতীয় নাগরিক এবং পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে।</li>
+      <li>রাজ্য সরকারের উপযুক্ত কর্তৃপক্ষের দেওয়া <strong>ডোমিসাইল সার্টিফিকেট</strong> বাধ্যতামূলক।</li>
+      <li>বাবা, মা বা অভিভাবকের অন্তত একজনকে পশ্চিমবঙ্গের ভোটার তালিকাভুক্ত হতে হবে।</li>
+    </ul>
+
+    <h3>৪. বয়সসীমা</h3>
+    <p>
+      আবেদনের দিনে বয়স <strong>২৫ বছরের বেশি হওয়া চলবে না</strong>। পাশাপাশি যে পরীক্ষার প্রস্তুতি নিচ্ছেন,
+      তার বয়সের শর্তও পূরণ করতে হবে।
+    </p>
+
+    <h3>৫. পরীক্ষার প্রস্তুতি সংক্রান্ত ঘোষণা</h3>
+    <ul>
+      <li>প্রকল্পের অন্তর্ভুক্ত <strong>অন্তত একটি পরীক্ষা</strong> বেছে নিতে হবে।</li>
+      <li>সেই পরীক্ষার প্রস্তুতি নিচ্ছেন বলে অনলাইনে ঘোষণা (Self-Declaration) দিতে হবে।</li>
+      <li>পরীক্ষার আবেদন শুরু হয়ে থাকলে আবেদনপত্রের প্রমাণ, রেজিস্ট্রেশন বা ফি-রসিদ চাওয়া হতে পারে।</li>
+      <li>আবেদন শুরু না হলে নির্ধারিত প্রস্তুতি-ঘোষণা দিতে হবে।</li>
+    </ul>
+    <p>শুধুমাত্র পরীক্ষায় না বসার কারণে টাকা ফেরত নেওয়া হবে না, যদি ঘোষণাটি সৎ হয় এবং অনুমোদনের সময় আপনি যোগ্য থাকেন।</p>
+
+    <div class="notice">
+      <strong>অন্য স্কলারশিপ পেলে আবেদন করা যাবে?</strong> হ্যাঁ। রাজ্য বা কেন্দ্রের অন্য স্কলারশিপ বা অনুদান পেলেও
+      এই প্রকল্পে আবেদন করা যাবে।
+    </div>
+  </section>
+
+  <section class="section" id="exams">
+    <h2>কোন কোন পরীক্ষা অন্তর্ভুক্ত?</h2>
+    <p>
+      প্রধানত যেসব জাতীয় ও রাজ্যস্তরের পরীক্ষায় <strong>ন্যূনতম যোগ্যতা স্নাতক</strong>, সেগুলি এই প্রকল্পের আওতায় পড়ে।
+      বিজ্ঞপ্তিতে উল্লেখিত পরীক্ষাগুলি:
+    </p>
+
+    <h3>কেন্দ্রীয় স্তরের পরীক্ষা</h3>
+    <ul>
+      <li>UPSC Civil Services, Indian Forest Service ও Engineering Services</li>
+      <li>SSC CGL, SSC CHSL এবং সমতুল্য স্নাতকস্তরের পরীক্ষা</li>
+      <li>RRB-র স্নাতকস্তরের নিয়োগ পরীক্ষা</li>
+      <li>IBPS, SBI, RBI ও অন্যান্য স্বীকৃত সংস্থার ব্যাংকিং পরীক্ষা</li>
+      <li>CDS, AFCAT সহ স্নাতকদের প্রতিরক্ষা পরীক্ষা</li>
+    </ul>
+
+    <h3>উচ্চশিক্ষা ও গবেষণার পরীক্ষা</h3>
+    <ul>
+      <li>GATE</li>
+      <li>UGC-NET, CSIR-NET ও SET</li>
+      <li>CAT, XAT, MAT ও অন্যান্য জাতীয় MBA প্রবেশিকা</li>
+      <li>CUET-PG, LLM সহ অন্যান্য স্নাতকোত্তর প্রবেশিকা</li>
+      <li>JAM/IIT-JAM ও TISSNET</li>
+    </ul>
+
+    <h3>রাজ্যস্তরের পরীক্ষা</h3>
+    <ul>
+      <li>WBCS (Executive), WB SET ও West Bengal Judicial Service</li>
+      <li>WBPSC, WBSSC, WBCSSC, WBCSC, MSCWB, WBMSC, WBPRB, WEBCSC, WBHRB, WBBPE বা রাজ্য-অনুমোদিত অন্য সংস্থার নিয়োগ পরীক্ষা (দপ্তরের স্বীকৃতি সাপেক্ষে)</li>
+    </ul>
+
+    <p class="small-note">উচ্চশিক্ষা দপ্তর প্রয়োজনে এই তালিকায় পরীক্ষা যোগ, পরিবর্তন বা বাদ দিতে পারে।</p>
+  </section>
+
+  <section class="section" id="documents">
+    <h2>প্রয়োজনীয় নথি</h2>
+    <ol>
+      <li>উচ্চমাধ্যমিক বা দ্বাদশ শ্রেণির মার্কশিট</li>
+      <li>বর্তমান বর্ষ/সেমিস্টারের প্রমাণ: কলেজ পরিচয়পত্র, রেজিস্ট্রেশন সার্টিফিকেট অথবা ভর্তির নথি</li>
+      <li>সর্বশেষ উত্তীর্ণ সেমিস্টার/পরীক্ষার মার্কশিট বা সার্টিফিকেট</li>
+      <li>SC/ST/OBC/EWS সার্টিফিকেট (প্রযোজ্য ক্ষেত্রে)</li>
+      <li>ডোমিসাইল সার্টিফিকেট</li>
+      <li>আধার কার্ড এবং আধার-সংযুক্ত মোবাইল নম্বর</li>
+      <li>বাবা, মা বা অভিভাবকের অন্তত একজনের EPIC (ভোটার কার্ড) তথ্য</li>
+      <li>নিজের ব্যাংক পাসবুকের প্রথম পাতা</li>
+      <li>অনলাইন Self-Declaration এবং পরীক্ষার আবেদনের প্রমাণ (থাকলে)</li>
+      <li>সাম্প্রতিক পাসপোর্ট সাইজ ছবি</li>
+      <li>পূর্ণ ঠিকানা, ই-মেল আইডি ও মোবাইল নম্বর</li>
+    </ol>
+    <p>নথিগুলির স্ব-প্রত্যয়িত (Self-attested) কপি বা ইলেকট্রনিক রেকর্ড আপলোড করতে হবে। দপ্তর প্রয়োজনে অতিরিক্ত তথ্য বা নথি চাইতে পারে।</p>
+    <div class="notice warning">
+      <strong>ব্যাংক অ্যাকাউন্ট:</strong> অ্যাকাউন্টটি অবশ্যই আবেদনকারীর একক নামে এবং আধার-সংযুক্ত (Aadhaar-seeded) হতে হবে।
+      <strong>জয়েন্ট অ্যাকাউন্ট গ্রহণ করা হবে না।</strong>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <h2>আবেদন থেকে টাকা পাওয়া পর্যন্ত প্রক্রিয়া</h2>
+    <ol class="steps">
+      <li><strong>অনলাইন আবেদন:</strong> নির্ধারিত সময়ের মধ্যে সরকারি পোর্টালে ফর্ম পূরণ ও নথি আপলোড করতে হবে।</li>
+      <li><strong>কলেজ স্তরে যাচাই:</strong> প্রতিষ্ঠানের নোডাল অফিসার ভর্তি, নম্বর ও নথি যাচাই করবেন।</li>
+      <li><strong>দপ্তর স্তরে যাচাই:</strong> ডোমিসাইল, ভোটার তথ্য, আধার ও ব্যাংক অ্যাকাউন্ট পরীক্ষা করা হবে।</li>
+      <li><strong>অনুমোদন:</strong> উপযুক্ত কর্তৃপক্ষ আবেদন মঞ্জুর করবেন।</li>
+      <li><strong>টাকা প্রদান:</strong> সাধারণত এক কিস্তিতে DBT-র মাধ্যমে ₹৩০,০০০ পাঠানো হবে।</li>
+    </ol>
+    <p class="small-note">
+      বিজ্ঞপ্তি অনুযায়ী, ভবিষ্যতে প্রয়োজনীয় অনুমোদন ও পরিকাঠামো সাপেক্ষে Digital Rupee (e₹) ওয়ালেট বা অন্য অনুমোদিত
+      ডিজিটাল মাধ্যমেও টাকা দেওয়া হতে পারে। সেক্ষেত্রে টাকা খরচে নির্দিষ্ট বিধিনিষেধ থাকতে পারে।
+    </p>
+  </section>
+
+  <section class="section" id="appeal">
+    <h2>আবেদন বাতিল হলে কী করবেন?</h2>
+    <ul>
+      <li>বাতিলের কারণ পোর্টাল বা অন্য ইলেকট্রনিক মাধ্যমে জানানো হবে।</li>
+      <li>কারণ জানানোর <strong>৩০ দিনের মধ্যে</strong> আপিল করা যাবে।</li>
+      <li>আপিল পাওয়ার ৩০ দিনের মধ্যে তা নিষ্পত্তি করার চেষ্টা করা হবে।</li>
+    </ul>
+    <p>
+      আবেদনের অবস্থা, টাকা পেতে দেরি, ব্যাংক সমস্যা বা প্রযুক্তিগত ত্রুটির জন্য পোর্টালে অভিযোগ জানানোর ব্যবস্থা থাকবে।
+      সাধারণত ২১টি কর্মদিবসের মধ্যে অভিযোগ নিষ্পত্তির লক্ষ্য রাখা হয়েছে।
+    </p>
+  </section>
+
+  <section class="section" id="warning">
+    <h2>সতর্কতা</h2>
+    <div class="notice danger">
+      ভুল তথ্য, জাল নথি, গুরুত্বপূর্ণ তথ্য গোপন বা একাধিকবার সুবিধা নেওয়ার চেষ্টা ধরা পড়লে অনুমোদন বাতিল ও টাকা ফেরত নেওয়া হতে পারে।
+      প্রতারণার ক্ষেত্রে আইনি ব্যবস্থাও নেওয়া হতে পারে। কাউকে টাকা দিয়ে “অনুমোদন করিয়ে দেওয়ার” প্রতিশ্রুতিতে বিশ্বাস করবেন না।
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>প্রায়শই জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+    {faqs.map((faq) => (
+      <details class="faq-item">
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section" id="conclusion">
+    <h2>উপসংহার</h2>
+    <p>
+      যোগ্যতার শর্ত পূরণ করলে এখন থেকেই মার্কশিট, ডোমিসাইল সার্টিফিকেট, ক্যাটাগরি সার্টিফিকেট ও আধার-সংযুক্ত ব্যাংক অ্যাকাউন্ট
+      প্রস্তুত রাখুন। পোর্টাল ও আবেদনের তারিখের জন্য উচ্চশিক্ষা দপ্তরের পরবর্তী ঘোষণার দিকে নজর রাখুন।
+    </p>
+    <p><strong>সর্বশেষ আপডেট পেতে Bharsa.in-এর সঙ্গে থাকুন।</strong></p>
+  </section>
+
+  <section class="section" id="source">
+    <p class="small-note"><strong>Submitted by:</strong> Rajsekhar Maity</p>
+    <p class="small-note"><strong>Source:</strong> পশ্চিমবঙ্গ সরকারের উচ্চশিক্ষা দপ্তরের বিজ্ঞপ্তি, তারিখ ১০ ডিসেম্বর ২০২৬</p>
+    <p class="small-note">
+      <em>Disclaimer:</em> এই প্রতিবেদনটি সরকারি বিজ্ঞপ্তির ভিত্তিতে সহজ ভাষায় লেখা। চূড়ান্ত তথ্যের জন্য মূল বিজ্ঞপ্তি ও
+      পরবর্তী সরকারি নির্দেশিকা দেখুন। Bharsa.in একটি তথ্যভিত্তিক ওয়েবসাইট; এটি সরকারি ওয়েবসাইট নয়।
+    </p>
+  </section>
+</BaseLayout>
