@@ -72,10 +72,24 @@ const faqSchema = {
   }))
 };
 ---
-<BaseLayout 
-  title="Bharosa Scheme FAQs 2027 (Bharsa/Bharsha)" 
-  description="Answers to common Bharosa Scheme (Bharsa, Bharsha, Bhorsha, Vorsa, Varsha) questions: age limit, amount, family rules, documents and official website."
-  keywords={['Bharosa Scheme FAQ', 'Bharsa Scheme questions', 'Bharsha Scheme FAQ', 'Bhorsha Scheme', 'Vorsa Scheme', 'Varsha Scheme', 'Bharsa Prakalpa West Bengal', 'Bharsha WB Gov In']}
+<BaseLayout
+  title="Bharosa Scheme FAQs 2027: Common Questions & Answers | Bharsa"
+  description="Find answers to frequently asked questions about the Bharosa Scheme 2027 in West Bengal (Bharsa, Bharsha, Bhorsha, Vorsa and Varsha), including age limit, monthly benefits, family eligibility, required documents and official website."
+  keywords={[
+    'Bharosa Scheme FAQ',
+    'Bharosa Scheme FAQs 2027',
+    'Bharsa Scheme questions',
+    'Bharsha Scheme FAQ',
+    'Bhorsha Scheme',
+    'Vorsa Scheme',
+    'Varsha Scheme',
+    'Bharsa Prakalpa West Bengal',
+    'Bharsha WB Gov In',
+    'Bharosa Scheme age limit',
+    'Bharosa Scheme monthly amount',
+    'Bharosa Scheme required documents',
+    'Bharosa Scheme family eligibility'
+  ]}
 >
   <!-- Injecting the FAQ Schema into the head -->
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
