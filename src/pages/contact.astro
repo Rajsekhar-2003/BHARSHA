@@ -3,69 +3,80 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data';
 ---
 <BaseLayout 
-  lang="bn" 
-  title="যোগাযোগ ও হেল্পলাইন: ভরসা প্রকল্প ২০২৭" 
-  description="ভরসা প্রকল্পের হেল্পলাইন নম্বর ও ইমেল ঠিকানা জানুন। আবেদন, পেমেন্ট বা স্ট্যাটাস সংক্রান্ত সমস্যার জন্য সরকারি যোগাযোগ মাধ্যম দেখুন।"
+  title="Bharosa Scheme Contact & Helpline" 
+  description="Find Bharosa Scheme (Bharsa / Bharsha) contact details: helpline number, email, grievance steps and official portal links for application support."
 >
-  <p class="breadcrumb"><a href="/">হোম</a> / যোগাযোগ</p>
+  <p class="breadcrumb"><a href="/">Home</a> / Contact</p>
   
-  <h1 class="page-title">যোগাযোগ ও হেল্পলাইন – ভরসা প্রকল্প</h1>
+  <h1 class="page-title">Contact &amp; Helpline – Bharosa Scheme</h1>
   
   <p class="lead">
-    আপনার আবেদন, পেমেন্ট বা যোগ্যতা সংক্রান্ত কোনো সমস্যা হলে সরকারি যোগাযোগ মাধ্যমের সাহায্য নিন। নিচে অফিসিয়াল তথ্য দেওয়া হলো।
+    Need help with your application, payment status, or eligibility? Find the official government contact channels below. 
   </p>
 
   <!-- Official Contact Info Grid -->
   <section class="section">
-    <h2>সরকারি যোগাযোগের বিবরণ</h2>
-    <p>আবেদন সংক্রান্ত সমস্যা বা ব্যাঙ্কের সমস্যা থাকলে নিচের অফিসিয়াল মাধ্যমগুলির মাধ্যমে যোগাযোগ করুন:</p>
+    <h2>Official government contact details</h2>
+    <p>If you are facing issues with your application, payment, or bank verification, reach out to the official department using these channels:</p>
     
     <div class="cards">
       <article class="info-card">
-        <h3>📞 অফিসিয়াল হেল্পলাইন</h3>
-        <p><strong>{site.helpline || 'অফিসিয়াল পোর্টালে দেখুন'}</strong></p>
-        <p class="small-note">সরকারি কাজের সময়ে কল করুন।</p>
+        <h3>📞 Official Helpline</h3>
+        <p><strong>{site.helpline}</strong></p>
+        <p class="small-note">Available during standard government working hours.</p>
       </article>
       
       <article class="info-card">
-        <h3>✉️ অফিসিয়াল ইমেল</h3>
-        <p><strong>{site.email || 'অফিসিয়াল পোর্টালে দেখুন'}</strong></p>
-        <p class="small-note">লিখিত অভিযোগ বা নথি জমা দিতে ব্যবহার করুন।</p>
+        <h3>✉️ Official Email</h3>
+        <p><strong>{site.email}</strong></p>
+        <p class="small-note">Use for written complaints and document submissions.</p>
       </article>
 
       <article class="info-card">
-        <h3>🏢 সংশ্লিষ্ট দপ্তর</h3>
-        <p><strong>{site.department || 'যুব কল্যাণ দপ্তর, পশ্চিমবঙ্গ সরকার'}</strong></p>
-        <p class="small-note">এই প্রকল্পের দেখভালের দায়িত্বে থাকা সরকারি দপ্তর।</p>
+        <h3>🏢 Nodal Department</h3>
+        <p><strong>{site.department}</strong></p>
+        <p class="small-note">The state department responsible for the scheme.</p>
+      </article>
+
+      <article class="info-card">
+        <h3>📍 Department Office</h3>
+        <p><strong>{site.office}</strong></p>
+        <p class="small-note">Government office address — verify before visiting.</p>
       </article>
     </div>
+    <p class="small-note">These are government contact details sourced from public notifications, not Bharsa.in contact details. Verify that they are current before sharing personal information.</p>
   </section>
+
+  <div class="callout">
+    <strong>Privacy and safety</strong>
+    <p>Before calling or emailing, verify contact details through an official government source. Never share passwords, OTPs, bank PINs or sensitive identity documents with an unverified contact.</p>
+  </div>
 
   <!-- Official Portal Callout -->
   <div class="callout">
-    <strong>সরকারি পোর্টাল</strong>
-    <p>সর্বশেষ নির্দেশিকা, আবেদনের স্টেটাস এবং পরিষেবার জন্য সরাসরি সরকারি ওয়েবসাইটে যান।</p>
-    <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">সরকারি পোর্টালে যান ↗</a>
+    <strong>Official Government Portal</strong>
+    <p>Check the latest instructions, check your application status, and access official services directly on the government website.</p>
+    <a class="button" href="https://bharsha.wb.gov.in/" target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">Visit official portal ↗</a>
   </div>
 
   <!-- Grievance / Common Issues Section -->
   <section class="section">
-    <h2>সাধারণ সমস্যা ও সমাধানের উপায়</h2>
-    <p>হেল্পলাইনে যোগাযোগ করার আগে, এই সাধারণ সমস্যাগুলি একবার দেখে নিন:</p>
+    <h2>Common issues & grievance redressal</h2>
+    <p>Before contacting the helpline, review these common scenarios and how to resolve them:</p>
     
     <ul class="checklist">
-      <li><strong>টাকা আসেনি বা পেমেন্ট ফেল করেছে:</strong> আপনার ব্যাঙ্ক অ্যাকাউন্টটি আধার লিঙ্কযুক্ত এবং সক্রিয় কিনা তা যাচাই করুন। সমস্যা থাকলে আগে ব্যাঙ্কে যোগাযোগ করুন, তারপর হেল্পলাইনে। প্রয়োজনে <a href="/bharsha-scheme-grievance/">অনলাইনে অভিযোগ জমা দেওয়ার নিয়ম</a> দেখুন।</li>
-      <li><strong>স্টেটাস 'পেন্ডিং' দেখাচ্ছে:</strong> আবেদন যাচাই করতে সময় লাগতে পারে। বিস্তারিত জানতে আমাদের <a href="/status-check/">স্টেটাস চেক গাইড</a> পড়ুন।</li>
-      <li><strong>আবেদন বাতিল হয়েছে:</strong> আপনার নথিগুলি সঠিক আছে কিনা তা আমাদের <a href="/documents/">প্রয়োজনীয় নথিপত্র</a> পেজে গিয়ে মিলিয়ে দেখুন। ভুল থাকলে সরকারি পোর্টালে অভিযোগ জানান।</li>
+      <li><strong>Payment Failed / Not Received:</strong> Ensure your bank account is Aadhaar-seeded and active. If the issue persists, contact your bank first, then the official helpline. If needed, read the <a href="/bharsha-scheme-grievance/">online grievance guide</a>.</li>
+      <li><strong>Application Stuck on "Pending":</strong> Processing can take time. Check our <a href="/status-check/">Status Check guide</a> for a timeline of what to expect.</li>
+      <li><strong>Rejected Application:</strong> Verify your documents against our <a href="/documents/">Required Documents guide</a>. If you believe it was rejected in error, file a formal grievance via the official portal.</li>
     </ul>
   </section>
 
   <!-- Disclaimer for the Independent Site -->
   <section class="section">
-    <h2>এই স্বাধীন ওয়েবসাইট সম্পর্কে</h2>
+    <h2>About this independent website</h2>
     <div class="disclaimer-strip" style="margin-top: 0;">
-      <p><strong>বিশেষ দৃষ্টি আকর্ষণ:</strong> এই ওয়েবসাইটটি একটি স্বাধীন তথ্যভিত্তিক প্ল্যাটফর্ম। এটি কোনো সরকারি ওয়েবসাইট নয়। আমরা কোনো আবেদন প্রসেস করতে, নথি যাচাই করতে বা সরাসরি টাকা পাঠাতে পারি না।</p>
-      <p>এই ওয়েবসাইটের কোনো তথ্যে ভুল থাকলে বা পরামর্শ দিতে চাইলে আমাদের ওয়েবসাইটের যোগাযোগ মাধ্যম ব্যবহার করতে পারেন। তবে <strong>সরকারি প্রকল্পের সমস্ত কাজের জন্য উপরে দেওয়া অফিসিয়াল নম্বর বা পোর্টাল ব্যবহার করুন।</strong></p>
+      <p><strong>Please note:</strong> This website (Bharsha guide) is an independent information platform. We are not a government website, and we cannot process applications, verify documents, or release payments.</p>
+      <p>If you need to report a typo or content error on <em>this specific website</em>, you can use the contact channel associated with this domain. For all official scheme matters, use the government details listed above.</p>
     </div>
   </section>
 

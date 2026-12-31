@@ -1,36 +1,37 @@
 
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
 
-// FAQ content for visible page and Google structured data
+// FAQ content used for both visible HTML and JSON-LD
 const faqs = [
   {
-    q: "ভরসা প্রকল্পের আবেদন স্ট্যাটাস কি অনলাইনে চেক করা যায়?",
-    a: "বর্তমানে সাধারণ আবেদনকারীদের জন্য আলাদা লাইভ Application Status Tracker বা Citizen Login চালু থাকার নিশ্চিত তথ্য পাওয়া যায়নি। সরকারি পোর্টালে ভবিষ্যতে নতুন পরিষেবা চালু হলে সেখানকার নির্দেশিকা অনুসরণ করুন।"
+    q: "Can I check my Bharsha application status online?",
+    a: "As of December 2026, a public applicant status tracker or citizen login has not been announced on the official Bharsha portal. The available official login is intended for government officials. Check the official portal for future announcements."
   },
   {
-    q: "সরকারি পোর্টালে কি নিজের বয়স ও ভাতার পরিমাণ দেখা যাবে?",
-    a: "পোর্টালে Quick Age and Amount Check অপশন থাকলে জন্মতারিখ ও সর্বোচ্চ শিক্ষাগত যোগ্যতা নির্বাচন করে ১ জানুয়ারি ২০২৭ অনুযায়ী বয়স এবং সম্ভাব্য মাসিক আর্থিক সহায়তার পরিমাণ যাচাই করতে পারবেন।"
+    q: "Can I check my age and monthly assistance amount?",
+    a: "Yes. Use the Quick Age and Amount Check facility on the official portal, if available. Enter your date of birth and select your highest educational qualification to see the eligibility result based on 1 January 2027."
   },
   {
-    q: "আমার আবেদন বা নথিপত্র ভেরিফিকেশন হয়েছে কি না জানব কীভাবে?",
-    a: "নিজের এলাকার গ্রাম পঞ্চায়েত, পুরসভা অথবা ব্লক উন্নয়ন আধিকারিকের (BDO) অফিসে যোগাযোগ করুন। স্থানীয় সরকারি বিজ্ঞপ্তি ও নোটিশ বোর্ডেও খোঁজ নিতে পারেন।"
+    q: "How can I find out whether my documents have been verified?",
+    a: "Contact your local Gram Panchayat, Municipality or Block Development Officer (BDO) office for information about the verification process in your area. Follow official notices and instructions."
   },
   {
-    q: "Official Login কি সাধারণ আবেদনকারীদের জন্য?",
-    a: "না। সরকারি পোর্টালে থাকা Official Login সাধারণত অনুমোদিত সরকারি আধিকারিকদের ব্যবহারের জন্য। আবেদনকারীদের সরকারি কর্মীদের লগইন ব্যবহার করার চেষ্টা করা উচিত নয়।"
+    q: "Is the Official Login meant for applicants?",
+    a: "No. The Official Login facility is intended for authorised government officials. Applicants should not try to use staff login credentials or unofficial websites to check their application."
   },
   {
-    q: "OTP না পেলে কী করব?",
-    a: "সাধারণ আবেদনকারীদের জন্য OTP-ভিত্তিক স্ট্যাটাস ট্র্যাকিং পরিষেবা চালু হয়েছে কি না, তা আগে সরকারি পোর্টালে যাচাই করুন। ভবিষ্যতে এই পরিষেবা চালু হলে সরকারি নির্দেশিকা অনুসরণ করুন। কখনও কারও সঙ্গে OTP শেয়ার করবেন না।"
+    q: "What should I do if I do not receive an OTP?",
+    a: "A public applicant OTP-based status tracking facility has not been announced. If such a facility is introduced later, follow the instructions published on the official government portal. Never share an OTP with anyone."
   },
   {
-    q: "ভরসা প্রকল্পের টাকা কীভাবে পাওয়া যাবে?",
-    a: "যোগ্যতা যাচাই ও চূড়ান্ত অনুমোদনের পর প্রকল্পের সরকারি নিয়ম অনুযায়ী DBT-এর মাধ্যমে ব্যাঙ্ক অ্যাকাউন্টে আর্থিক সহায়তা পাঠানো হবে। শুধু বয়স বা যোগ্যতা যাচাই করলেই টাকা পাওয়া নিশ্চিত হয় না।"
+    q: "When will I receive the DBT payment?",
+    a: "Financial assistance is subject to eligibility verification and final approval. The scheme notification provides for direct bank transfers monthly or at regular intervals. Do not assume that checking eligibility means your application has been approved or payment has been released."
   },
   {
-    q: "ভরসা প্রকল্প সম্পর্কে কোথায় যোগাযোগ করব?",
-    a: "আবেদন, নথিপত্র ও ভেরিফিকেশন সংক্রান্ত তথ্যের জন্য সংশ্লিষ্ট গ্রাম পঞ্চায়েত, পুরসভা বা BDO অফিসে যোগাযোগ করুন। পাশাপাশি সরকারি পোর্টালে প্রকাশিত হেল্পলাইন ও যোগাযোগের তথ্য অনুসরণ করুন।"
+    q: "Where can I ask questions about the Bharsha Scheme?",
+    a: "You can contact the Department of Youth Services & Sports through the official helpdesk at 6292248888 or bharsha.yss@gmail.com. You may also contact your local BDO or Municipality office for local verification-related information."
   }
 ];
 
@@ -49,9 +50,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="ভরসা প্রকল্পের স্ট্যাটাস চেক ২০২৭"
-  description="যুবশক্তি ভরসা (Bharsha/Bharosa) প্রকল্পের আবেদন স্ট্যাটাস, যোগ্যতা যাচাই, ভেরিফিকেশন ও DBT পেমেন্ট সম্পর্কে জানুন। নিরাপদে সরকারি পোর্টাল ব্যবহার করুন।"
-  keywords={['ভরসা প্রকল্পের স্ট্যাটাস', 'ভরসা প্রকল্প আবেদন স্ট্যাটাস', 'যুবশক্তি ভরসা স্ট্যাটাস', 'Bharsha Scheme status check', 'Bharsa Scheme application status', 'Bharosa Scheme status', 'Bharsha Scheme DBT payment']}
+  title="Bharosa Scheme Status Check 2027"
+  description="Check Bharosa Scheme (Bharsa / Bharsha) application status in West Bengal: verification, eligibility check and DBT payment updates."
+  keywords={['Bharosa Scheme status check', 'Bharsa Scheme application status', 'Bharsha Scheme status', 'Bhorsha Scheme status', 'Vorsa Scheme status', 'Varsha Scheme status', 'Bharsha WB Gov In']}
 >
   <script
     type="application/ld+json"
@@ -59,114 +60,115 @@ const faqSchema = {
     slot="head"
   ></script>
 
-  <!-- Breadcrumb -->
   <p class="breadcrumb">
-    <a href="/">হোম</a> / আবেদন স্ট্যাটাস
+    <a href="/">Home</a> / Application Status
   </p>
 
-  <!-- Page heading -->
-  <h1 class="page-title">
-    ভরসা প্রকল্পের আবেদন স্ট্যাটাস কীভাবে দেখবেন?
-  </h1>
+  <h1 class="page-title">Bharosa Scheme Application Status Check 2027</h1>
 
   <p class="lead">
-    যুবশক্তি ভরসা প্রকল্পে আবেদন করার পর আপনার আবেদন ও নথিপত্রের
-    ভেরিফিকেশন সম্পর্কে কীভাবে তথ্য জানবেন? এই পেজে অনলাইন স্ট্যাটাস
-    পরিষেবা, যোগ্যতা যাচাই, স্থানীয় স্তরের ভেরিফিকেশন এবং DBT
-    পেমেন্ট সম্পর্কে বিস্তারিত নির্দেশিকা দেওয়া হয়েছে।
+    Want to know whether your Yuvashakti Bharosa Scheme application has been
+    verified or approved? This guide explains the currently available
+    checking facilities, the verification process and how to get official
+    updates without sharing your personal information on unofficial websites.
   </p>
 
-  <!-- Current status information -->
+  <!-- Current portal status -->
   <section class="section">
     <div class="alert alert-info">
       <span class="alert-icon" aria-hidden="true">ℹ</span>
       <div>
-        <strong>গুরুত্বপূর্ণ: সাধারণ আবেদনকারীদের জন্য লাইভ স্ট্যাটাস ট্র্যাকার</strong>
+        <strong>Important: Public Application Status Tracker Not Yet Available</strong>
         <p>
-          বর্তমানে সাধারণ আবেদনকারীদের জন্য আলাদা লাইভ Application Status
-          Tracker বা Citizen Login চালু থাকার নিশ্চিত তথ্য পাওয়া যায়নি।
-          সরকারি পোর্টালে থাকা Official Login সাধারণ আবেদনকারীদের জন্য নয়,
-          এটি সরকারি আধিকারিকদের ব্যবহারের জন্য।
+          As of December 2026, a separate public application status tracker
+          or citizen login has not been announced on the official Bharsha
+          portal. The available Official Login is intended for authorised
+          government officials, not general applicants.
         </p>
         <p>
-          তবে পোর্টালে উপলব্ধ যোগ্যতা যাচাইয়ের সুবিধা ব্যবহার করে নিজের
-          বয়স ও সম্ভাব্য মাসিক আর্থিক সহায়তার পরিমাণ জানতে পারেন।
-          আবেদন ও ভেরিফিকেশন সংক্রান্ত আপডেটের জন্য স্থানীয় সরকারি
-          অফিসে যোগাযোগ করুন।
+          You can use the portal's eligibility information and available
+          age-and-amount checking facility. For application verification
+          updates, contact your local government office.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Official portal button -->
+  <!-- Official CTA -->
   <div class="status-cta">
     <div>
-      <strong>ভরসা প্রকল্পের সরকারি পোর্টাল</strong>
+      <strong>Visit the Official Bharsha Government Portal</strong>
       <p class="small-note" style="margin: 0;">
-        সরকারি বিজ্ঞপ্তি, যোগ্যতা ও সর্বশেষ নির্দেশিকা দেখুন।
+        Check official notifications, eligibility information and the latest
+        government instructions.
       </p>
     </div>
     <a
       class="button"
-      href="https://bharsha.wb.gov.in/"
+      href={site.officialUrl || "https://bharsha.wb.gov.in/"}
       target="_blank"
       rel="noopener noreferrer"
     >
-      সরকারি পোর্টালে যান ↗
+      Visit Official Portal ↗
     </a>
   </div>
 
-  <!-- Age and amount checker -->
+  <!-- Eligibility checker -->
   <section class="section status-steps">
     <div class="section-head">
-      <h2>কীভাবে নিজের বয়স ও মাসিক ভাতার পরিমাণ যাচাই করবেন?</h2>
+      <h2>How to Check Your Age and Monthly Assistance Amount</h2>
       <p>
-        সরকারি পোর্টালে Quick Age and Amount Check অপশন উপলব্ধ থাকলে
-        নিচের ধাপগুলি অনুসরণ করে নিজের সম্ভাব্য যোগ্যতা যাচাই করতে পারবেন।
+        The official portal provides an age and amount checking facility.
+        Follow these steps to understand your eligibility based on
+        1 January 2027.
       </p>
     </div>
 
     <div class="steps">
       <article class="step-card">
-        <h3>১. সরকারি ওয়েবসাইটে প্রবেশ করুন</h3>
+        <h3>1. Visit the Official Website</h3>
         <p>
-          প্রথমে পশ্চিমবঙ্গ সরকারের ভরসা প্রকল্পের অফিসিয়াল ওয়েবসাইট
-          <a href="https://bharsha.wb.gov.in/" target="_blank" rel="noopener noreferrer">
+          Open the official West Bengal Bharsha portal:
+          <a
+            href={site.officialUrl || "https://bharsha.wb.gov.in/"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             bharsha.wb.gov.in
-          </a>
-          খুলুন।
+          </a>.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>২. Quick Age and Amount Check খুঁজুন</h3>
+        <h3>2. Find the Quick Check Option</h3>
         <p>
-          হোমপেজে থাকা <strong>Quick Age and Amount Check</strong>
-          অপশনটি খুঁজে বের করুন।
+          Look for the <strong>Quick Age and Amount Check</strong> option
+          on the portal.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>৩. জন্মতারিখ নির্বাচন করুন</h3>
+        <h3>3. Enter Your Date of Birth</h3>
         <p>
-          Date of Birth বক্সে ক্লিক করে ক্যালেন্ডার থেকে নিজের জন্মসাল,
-          মাস ও তারিখ সঠিকভাবে নির্বাচন করুন।
+          Select your date of birth using the calendar. Choose the correct
+          year, month and date.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>৪. শিক্ষাগত যোগ্যতা নির্বাচন করুন</h3>
+        <h3>4. Select Your Qualification</h3>
         <p>
-          Highest Qualification ড্রপ-ডাউন তালিকা থেকে নিজের সর্বোচ্চ
-          শিক্ষাগত যোগ্যতা নির্বাচন করুন।
+          Choose your highest educational qualification from the
+          <strong>Highest Qualification</strong> dropdown menu.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>৫. যোগ্যতা ও সম্ভাব্য ভাতার পরিমাণ দেখুন</h3>
+        <h3>5. View the Eligibility Result</h3>
         <p>
-          এরপর পোর্টালে ১ জানুয়ারি ২০২৭ অনুযায়ী আপনার বয়স এবং
-          প্রযোজ্য মাসিক আর্থিক সহায়তার পরিমাণ দেখানো হবে।
+          The checker displays your age as of 1 January 2027 and the
+          applicable monthly assistance category, based on the information
+          entered.
         </p>
       </article>
     </div>
@@ -174,11 +176,11 @@ const faqSchema = {
     <div class="alert alert-info">
       <span class="alert-icon" aria-hidden="true">ℹ</span>
       <div>
-        <strong>মনে রাখবেন</strong>
+        <strong>Please Remember</strong>
         <p>
-          বয়স ও ভাতার পরিমাণ যাচাই করা মানেই আপনার আবেদন জমা পড়েছে,
-          ভেরিফিকেশন সম্পন্ন হয়েছে অথবা চূড়ান্ত অনুমোদন মিলেছে—এমন নয়।
-          চূড়ান্ত সুবিধা পাওয়া সরকারি নিয়ম ও অনুমোদনের উপর নির্ভরশীল।
+          An age-and-amount result is only an eligibility indication.
+          It does not mean that your application has been submitted,
+          verified or approved.
         </p>
       </div>
     </div>
@@ -187,176 +189,175 @@ const faqSchema = {
   <!-- Verification process -->
   <section class="section">
     <div class="section-head">
-      <h2>ভরসা প্রকল্পের ভেরিফিকেশন প্রক্রিয়া কীভাবে হয়?</h2>
+      <h2>How Does the Bharsha Verification Process Work?</h2>
       <p>
-        আবেদনপত্র ও জমা দেওয়া নথিপত্র সংশ্লিষ্ট সরকারি কর্তৃপক্ষের
-        নির্ধারিত নিয়ম অনুযায়ী পরীক্ষা করা হয়।
+        Applications and supporting information are examined by the
+        designated authorities according to the government's verification
+        procedure.
       </p>
     </div>
 
     <div class="steps">
       <article class="step-card">
-        <h3>প্রাথমিক যাচাই</h3>
+        <h3>Initial Examination</h3>
         <p>
-          আবেদনপত্রে দেওয়া তথ্য এবং জমা দেওয়া নথিপত্র প্রাথমিকভাবে
-          পরীক্ষা করা হয়।
+          The submitted application details and supporting documents are
+          examined at the preliminary level.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>স্থানীয় স্তরে ভেরিফিকেশন</h3>
+        <h3>Local-Level Verification</h3>
         <p>
-          সংশ্লিষ্ট প্রশাসনিক দপ্তর ও স্থানীয় সংস্থার মাধ্যমে
-          প্রয়োজন অনুযায়ী মাঠপর্যায়ে যাচাই করা হতে পারে।
+          The designated authorities carry out field-level verification
+          through the relevant administrative offices and local bodies.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>যোগ্যতা যাচাই</h3>
+        <h3>Eligibility Verification</h3>
         <p>
-          আবেদনকারীর বয়স, শিক্ষাগত যোগ্যতা এবং প্রকল্পের অন্যান্য
-          শর্ত জমা দেওয়া তথ্য ও সরকারি নথির সঙ্গে মিলিয়ে দেখা হয়।
+          Applicant details are checked against the applicable scheme
+          conditions and supporting records.
         </p>
       </article>
 
       <article class="step-card">
-        <h3>চূড়ান্ত অনুমোদন</h3>
+        <h3>Recommendation and Approval</h3>
         <p>
-          নির্ধারিত যাচাই ও সুপারিশের পর সংশ্লিষ্ট কর্তৃপক্ষের
-          নিয়ম অনুযায়ী আবেদন অনুমোদনের প্রক্রিয়া সম্পন্ন হয়।
+          Eligible applications are recommended by the designated
+          authorities for approval according to the official procedure.
         </p>
       </article>
     </div>
   </section>
 
-  <!-- Local verification -->
+  <!-- Where to get updates -->
   <section class="section">
-    <h2>নিজের ভেরিফিকেশন স্ট্যাটাস কোথায় জানতে পারবেন?</h2>
-
+    <h2>Where Can You Check Your Verification Status?</h2>
     <p>
-      সাধারণ আবেদনকারীদের জন্য অনলাইন স্ট্যাটাস ট্র্যাকার চালু না থাকলে
-      নিজের এলাকার সংশ্লিষ্ট সরকারি দপ্তরে যোগাযোগ করে ভেরিফিকেশন
-      সংক্রান্ত তথ্য জানতে পারেন।
+      Since a public online status tracker is not currently available,
+      applicants can seek information through the appropriate local
+      government office.
     </p>
 
     <ul class="checklist">
       <li>
-        <strong>গ্রাম পঞ্চায়েত:</strong>
-        গ্রামীণ এলাকার আবেদনকারীরা নিজেদের গ্রাম পঞ্চায়েত অফিসে
-        যোগাযোগ করতে পারেন।
+        <strong>Gram Panchayat:</strong>
+        Contact your local Gram Panchayat office for rural-area
+        verification information and notices.
       </li>
       <li>
-        <strong>পুরসভা:</strong>
-        শহরাঞ্চলের আবেদনকারীরা সংশ্লিষ্ট পুরসভা বা পৌরসভার অফিসে
-        খোঁজ নিতে পারেন।
+        <strong>Municipality:</strong>
+        Applicants living in urban areas can contact their Municipality
+        or relevant municipal office.
       </li>
       <li>
-        <strong>BDO অফিস:</strong>
-        ব্লক স্তরের ভেরিফিকেশন সংক্রান্ত তথ্যের জন্য
-        ব্লক উন্নয়ন আধিকারিকের (BDO) অফিসে যোগাযোগ করুন।
+        <strong>BDO Office:</strong>
+        Contact your Block Development Officer's office for
+        block-level verification-related information.
       </li>
       <li>
-        <strong>সরকারি নোটিশ:</strong>
-        স্থানীয় সরকারি অফিসের নোটিশ বোর্ড এবং সরকারি পোর্টালে
-        প্রকাশিত বিজ্ঞপ্তি নিয়মিত দেখুন।
+        <strong>Official Portal:</strong>
+        Check the government website regularly for new announcements,
+        notices and applicant services.
       </li>
     </ul>
 
     <p>
-      মনে রাখবেন, ভেরিফিকেশনের পদ্ধতি ও সময়সূচি সংশ্লিষ্ট এলাকার
-      সরকারি নির্দেশিকা অনুযায়ী আলাদা হতে পারে।
+      Always follow official notices issued by the concerned department.
+      Verification arrangements and schedules may differ by location
+      and applicant category.
     </p>
   </section>
 
-  <!-- DBT information -->
+  <!-- DBT payment -->
   <section class="section">
-    <h2>ভরসা প্রকল্পের টাকা কীভাবে ব্যাঙ্ক অ্যাকাউন্টে পাবেন?</h2>
-
+    <h2>How Will You Receive the Bharsha Scheme Payment?</h2>
     <p>
-      প্রকল্পের নিয়ম অনুযায়ী, আবেদন যাচাই ও চূড়ান্ত অনুমোদনের পর
-      Direct Benefit Transfer (DBT)-এর মাধ্যমে সুবিধাভোগীর ব্যাঙ্ক
-      অ্যাকাউন্টে আর্থিক সহায়তা পাঠানো হবে।
+      Under the scheme notification, approved financial assistance is
+      transferred directly to the beneficiary's bank account through
+      Direct Benefit Transfer (DBT), monthly or at regular intervals,
+      as applicable.
     </p>
 
     <ul class="info-list">
       <li>
-        <strong>চূড়ান্ত অনুমোদন:</strong>
-        সরকারি নিয়ম অনুযায়ী আবেদন ও যোগ্যতা যাচাই সম্পন্ন হতে হবে।
+        <strong>Final Approval:</strong>
+        Eligibility and verification must be completed according to
+        the official procedure.
       </li>
       <li>
-        <strong>ব্যাঙ্ক অ্যাকাউন্ট:</strong>
-        নিজের ব্যাঙ্ক অ্যাকাউন্টের তথ্য সঠিক রাখুন এবং প্রযোজ্য
-        আধার ও ব্যাঙ্ক-সিডিং সংক্রান্ত শর্ত যাচাই করুন।
+        <strong>Bank Account:</strong>
+        Keep your bank account details accurate and check the applicable
+        Aadhaar and bank-seeding requirements.
       </li>
       <li>
-        <strong>পেমেন্ট আপডেট:</strong>
-        টাকা জমা হয়েছে কি না জানতে ব্যাঙ্কের পাসবুক, স্টেটমেন্ট
-        অথবা ব্যাঙ্কের SMS নোটিফিকেশন দেখুন।
+        <strong>Payment Updates:</strong>
+        Check your bank passbook, statement or official bank notifications
+        for credited payments.
       </li>
     </ul>
 
     <p>
-      শুধু যোগ্যতা যাচাই করলেই আর্থিক সহায়তা পাওয়া নিশ্চিত হয় না।
-      চূড়ান্ত অনুমোদন এবং সরকারি পেমেন্ট প্রক্রিয়া সম্পন্ন হওয়া
-      প্রয়োজন।
+      Eligibility checking and application approval are separate processes.
+      A successful eligibility result does not guarantee payment.
     </p>
 
     <p>
-      আরও পড়ুন:
-      <a href="/benefits/">ভরসা প্রকল্পের সুবিধা ও মাসিক ভাতার পরিমাণ</a> |
-      <a href="/documents/">প্রয়োজনীয় নথিপত্রের তালিকা</a>
+      Read more:
+      <a href="/benefits/">Bharsha Scheme Benefits</a> |
+      <a href="/documents/">Required Documents</a>
     </p>
   </section>
 
-  <!-- Help and support -->
+  <!-- Rejection and help -->
   <section class="section">
-    <h2>আবেদন বা ভেরিফিকেশন নিয়ে সমস্যা হলে কী করবেন?</h2>
-
+    <h2>What Should You Do If There Is a Problem?</h2>
     <p>
-      আবেদন, জমা দেওয়া নথিপত্র অথবা ভেরিফিকেশন নিয়ে কোনও প্রশ্ন
-      থাকলে সংশ্লিষ্ট সরকারি দপ্তরে যোগাযোগ করুন। এছাড়া যুব পরিষেবা
-      ও ক্রীড়া দপ্তরের পক্ষ থেকে সরকারি পোর্টালে প্রকাশিত যোগাযোগের
-      তথ্য ও হেল্পলাইন অনুসরণ করুন।
+      If you have questions about your application, documents or
+      verification, contact the concerned government office or the
+      Department of Youth Services &amp; Sports.
     </p>
 
     <div class="status-cta">
       <div>
-        <strong>সরকারি সহায়তা ও যোগাযোগ</strong>
+        <strong>Official Bharsha Helpdesk</strong>
         <p class="small-note" style="margin: 0;">
-          Department of Youth Services &amp; Sports,
-          Government of West Bengal
+          Department of Youth Services &amp; Sports, Government of West Bengal
+        </p>
+        <p class="small-note" style="margin: 6px 0 0;">
+          Phone: <a href="tel:6292248888">6292248888</a>
+        </p>
+        <p class="small-note" style="margin: 6px 0 0;">
+          Email:
+          <a href="mailto:bharsha.yss@gmail.com">
+            bharsha.yss@gmail.com
+          </a>
         </p>
       </div>
-      <a
-        class="button"
-        href="https://bharsha.wb.gov.in/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        যোগাযোগের তথ্য দেখুন ↗
+      <a class="button" href="tel:6292248888">
+        Contact Helpdesk
       </a>
     </div>
   </section>
 
-  <!-- Security warning -->
+  <!-- Security -->
   <section class="section">
     <div class="alert alert-danger">
       <span class="alert-icon" aria-hidden="true">⚠</span>
       <div>
-        <strong>সতর্কতা: ব্যক্তিগত তথ্য ও OTP সুরক্ষিত রাখুন</strong>
+        <strong>Important Security Warning</strong>
         <p>
-          এই ওয়েবসাইটটি একটি স্বাধীন তথ্যভিত্তিক ওয়েবসাইট।
-          আমরা সরকারি আবেদনপত্র গ্রহণ করি না এবং কোনও আবেদনকারীর
-          ব্যক্তিগত তথ্য বা সরকারি আবেদন রেকর্ড দেখতে পারি না।
+          This is an independent informational website. We do not have
+          access to government application records and cannot check or
+          change your application status.
         </p>
         <p>
-          অপরিচিত ব্যক্তি বা অননুমোদিত ওয়েবসাইটে আধার নম্বর,
-          OTP, ব্যাঙ্কের তথ্য, PIN, পাসওয়ার্ড অথবা আবেদনপত্রের
-          ব্যক্তিগত নথি শেয়ার করবেন না।
-        </p>
-        <p>
-          স্ট্যাটাস ও সরকারি পরিষেবার জন্য শুধুমাত্র অফিসিয়াল
-          সরকারি পোর্টাল অথবা অনুমোদিত সরকারি দপ্তরের সাহায্য নিন।
+          Never share your Aadhaar number, OTP, bank details, PIN,
+          password or application documents on unofficial websites.
+          Use only the official government portal and authorised
+          government offices.
         </p>
       </div>
     </div>
@@ -364,7 +365,7 @@ const faqSchema = {
 
   <!-- FAQs -->
   <section class="section">
-    <h2>ভরসা প্রকল্পের আবেদন স্ট্যাটাস সম্পর্কিত সাধারণ প্রশ্ন</h2>
+    <h2>Frequently Asked Questions</h2>
 
     {faqs.map((faq) => (
       <details class="faq-item">
@@ -374,59 +375,43 @@ const faqSchema = {
     ))}
   </section>
 
-  <!-- Related guides -->
+  <!-- Related pages -->
   <section class="section">
-    <h2>ভরসা প্রকল্প সম্পর্কিত আরও তথ্য</h2>
-
+    <h2>Related Bharsha Scheme Guides</h2>
     <ul class="info-list">
       <li>
-        <a href="/eligibility/">
-          ভরসা প্রকল্পের যোগ্যতার শর্ত
-        </a>
+        <a href="/eligibility/">Bharsha Scheme Eligibility Criteria</a>
       </li>
       <li>
-        <a href="/benefits/">
-          ভরসা প্রকল্পের সুবিধা ও মাসিক আর্থিক সহায়তা
-        </a>
+        <a href="/benefits/">Bharsha Scheme Benefits and Monthly Amount</a>
       </li>
       <li>
-        <a href="/documents/">
-          ভরসা প্রকল্পে আবেদন করার প্রয়োজনীয় নথিপত্র
-        </a>
+        <a href="/documents/">Documents Required for Bharsha Scheme</a>
       </li>
       <li>
-        <a href="/bharosa-scheme-verification-list/">
-          জেলা ও ব্লকভিত্তিক ভেরিফিকেশন তালিকা (PDF)
-        </a>
+        <a href="/bharosa-scheme-verification-list/">District-wise verification list PDFs</a>
       </li>
       <li>
-        <a href="/bharsha-scheme-grievance/">
-          পেমেন্ট না পেলে অনলাইনে অভিযোগ জমা দেওয়ার নিয়ম
-        </a>
+        <a href="/bharsha-scheme-grievance/">Payment not received? File a grievance</a>
       </li>
       <li>
-        <a href="/bharosa-scheme-2027-complete-guide/">
-          ভরসা প্রকল্প ২০২৭ সম্পূর্ণ নির্দেশিকা
-        </a>
+        <a href="/gazette/">Important Bharsha Scheme rules</a>
       </li>
       <li>
-        <a href="/latest-updates/">
-          ভরসা প্রকল্পের সর্বশেষ আপডেট ও সরকারি বিজ্ঞপ্তি
-        </a>
+        <a href="/latest-updates/">Latest Bharsha Scheme Updates</a>
       </li>
     </ul>
   </section>
 
-  <!-- Final information note -->
   <div class="alert alert-info">
     <span class="alert-icon" aria-hidden="true">ℹ</span>
     <div>
-      <strong>বিশেষ দ্রষ্টব্য</strong>
+      <strong>Information Update</strong>
       <p>
-        সরকারি পোর্টালের পরিষেবা, ভেরিফিকেশন পদ্ধতি ও আবেদন সংক্রান্ত
-        নির্দেশিকা সময়ের সঙ্গে পরিবর্তিত হতে পারে। তাই সর্বশেষ ও
-        নির্ভরযোগ্য তথ্যের জন্য পশ্চিমবঙ্গ সরকারের অফিসিয়াল পোর্টাল
-        এবং সংশ্লিষ্ট সরকারি দপ্তরের বিজ্ঞপ্তি অনুসরণ করুন।
+        Portal facilities, verification instructions and application
+        services may change. Always confirm the latest information
+        through the official Bharsha government portal or the
+        Department of Youth Services &amp; Sports.
       </p>
     </div>
   </div>

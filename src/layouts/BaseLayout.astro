@@ -7,43 +7,44 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
-  lang?: 'bn' | 'en';
   noindex?: boolean;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   keywords?: string[];
-  hasEnglish?: boolean;
   ogType?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
+  /** Topic entity for WebPage/Article `about`. */
+  about?: { name: string; type?: string; sameAs?: string };
+  /** Article section name, e.g. "Scheme Guides". */
+  articleSection?: string;
+  twitterSite?: string;
+  twitterCreator?: string;
 }
 
 const {
   title,
   description = site.description,
   path = Astro.url.pathname,
-  lang = 'bn',
   noindex = false,
   image,
   imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
   keywords: customKeywords,
-  hasEnglish = true,
   ogType = 'website',
   publishedTime,
   modifiedTime,
+  about,
+  articleSection,
+  twitterSite,
+  twitterCreator,
 } = Astro.props;
 
-// English translations for the nav menu
-const EN_LABELS: Record<string, string> = {
-  '/': 'Home',
-  '/about/': 'About',
-  '/eligibility/': 'Eligibility',
-  '/benefits/': 'Benefits',
-  '/how-it-works/': 'How to Apply',
-  '/documents/': 'Documents',
-  '/status-check/': 'Status',
-  '/faq/': 'FAQs',
-};
+const BRAND_DOMAIN = 'Bharsa.in';
+const WHATSAPP_URL = 'https://whatsapp.com/channel/0029VbEPjqc9xVJiiSyr1n1z';
 
 const normalizePath = (input: string): string => {
   let p = input.startsWith('/') ? input : `/${input}`;
@@ -52,103 +53,118 @@ const normalizePath = (input: string): string => {
 };
 
 const currentPath = normalizePath(path);
-const isEn = lang === 'en' || /^\/en(?:\/|$)/.test(currentPath);
-
-// Path logic for language switching
-const isNotFound = /^\/(?:en\/)?404\/?$/.test(currentPath);
-const bnPath = isNotFound ? '/' : currentPath.replace(/^\/en(?=\/|$)/, '') || '/';
-const enPath = isNotFound
-  ? '/en/'
-  : currentPath === '/'
-    ? '/en/'
-    : /^\/en(?:\/|$)/.test(currentPath)
-      ? currentPath
-      : `/en${currentPath}`;
+const isNotFound = /^\/404\/?$/.test(currentPath);
+const effectiveNoindex = noindex || isNotFound;
 
 const absolute = (p: string) => new URL(p, site.url).toString();
 const canonical = absolute(currentPath);
 
-// Remove any brand suffix the page may already have so it is never duplicated.
-const cleanTitle = title?.replace(/\s*\|\s*(?:Bharsa\.in|Bharsa|Bharsha|ভরসা)\s*$/i, '').trim();
-const defaultTitle = isEn
-  ? 'Bharsha (ভরসা) Scheme 2027: Eligibility & Status'
-  : 'ভরসা (Bharsha) প্রকল্প ২০২৭: যোগ্যতা ও স্ট্যাটাস';
+// Strip any brand suffix the page may already have so it is never duplicated.
+const cleanTitle = title
+  ?.replace(/\s*\|\s*(?:Bharsa\.in|Bharsha\.in|Bharosa|Bharsha|Bharsa)\s*$/i, '')
+  .trim();
+
+const defaultTitle = 'Bharosa Scheme 2027: Eligibility, Benefits & Apply';
 const baseTitle = cleanTitle || defaultTitle;
-// Keep titles within a search-snippet-friendly length; drop the brand suffix
-// when adding it would push the title past the comfortable limit.
-const brandedTitle = `${baseTitle} | Bharsa.in`;
+
+const brandedTitle = `${baseTitle} | ${BRAND_DOMAIN}`;
 const pageTitle = brandedTitle.length > 62 ? baseTitle : brandedTitle;
 
-// Generate the Nav Menu
-const nav = pages.map((p) => ({
-  href: isEn ? (p.en ?? p.href) : p.href,
-  label: isEn ? (EN_LABELS[p.href] ?? p.label) : p.label,
-}));
-
-// Check if a link is the current active page
+const nav = pages.map((p) => ({ href: p.href, label: p.label }));
 const isActive = (href: string) => {
   const a = normalizePath(href).replace(/\/$/, '') || '/';
   const b = currentPath.replace(/\/$/, '') || '/';
   return a === b;
 };
 
-// Text Labels
-const skipLabel = isEn ? 'Skip to content' : 'মূল বিষয়ে যান';
-const brandLabel = isEn ? 'Bharsa.in information home' : 'Bharsa.in তথ্য প্রধান পাতা';
-const langLabel = isEn ? 'Language selection' : 'ভাষা নির্বাচন';
-const navLabel = isEn ? 'Main navigation' : 'প্রধান নেভিগেশন';
-const adsLabel = isEn ? 'Sponsored' : 'বিজ্ঞাপন';
-const portalLabel = isEn ? 'Official Portal' : 'সরকারি পোর্টালে যান';
-
 const ogImage: string | undefined = image ?? (site as { ogImage?: string }).ogImage;
 const ogImageUrl = ogImage ? absolute(ogImage) : undefined;
-const keywordList = (customKeywords?.length ? customKeywords : (isEn ? keywords.en : keywords.bn)).join(', ');
 
-// Breadcrumb structured data for every indexable, non-home page.
-const breadcrumb = currentPath !== '/' && currentPath !== '/en/' && !noindex
+const ogImageExt = (ogImageUrl ?? '').split('?')[0].split('.').pop()?.toLowerCase() ?? '';
+const ogImageType =
+  ogImageExt === 'jpg' || ogImageExt === 'jpeg'
+    ? 'image/jpeg'
+    : ogImageExt === 'webp'
+      ? 'image/webp'
+      : ogImageExt === 'svg'
+        ? 'image/svg+xml'
+        : ogImageExt === 'gif'
+          ? 'image/gif'
+          : 'image/png';
+
+const keywordList = (customKeywords?.length ? customKeywords : keywords).join(', ');
+
+const breadcrumb =
+  currentPath !== '/' && !effectiveNoindex
+    ? {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: cleanTitle || defaultTitle,
+            item: canonical,
+          },
+        ],
+      }
+    : null;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${site.url}#org`,
+  name: BRAND_DOMAIN,
+  alternateName: ['Bharsa', 'Bharsha', 'Bharosa Scheme', 'Bhorsha', 'Vorsa', 'Varsha'],
+  url: site.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: absolute('/apple-touch-icon.png'),
+    width: 180,
+    height: 180,
+  },
+};
+
+const aboutEntity = about
   ? {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: isEn ? 'Home' : 'হোম',
-          item: absolute(isEn ? '/en/' : '/'),
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: cleanTitle || defaultTitle,
-          item: canonical,
-        },
-      ],
+      '@type': about.type ?? 'Thing',
+      name: about.name,
+      ...(about.sameAs ? { sameAs: about.sameAs } : {}),
+    }
+  : undefined;
+
+const isArticle = ogType === 'article';
+
+const articleNode = isArticle
+  ? {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: baseTitle,
+      description,
+      ...(publishedTime ? { datePublished: publishedTime } : {}),
+      dateModified: modifiedTime ?? publishedTime,
+      author: { '@id': `${site.url}#org` },
+      publisher: { '@id': `${site.url}#org` },
+      mainEntityOfPage: { '@id': `${canonical}#webpage` },
+      inLanguage: 'en-IN',
+      ...(ogImageUrl ? { image: [ogImageUrl] } : {}),
+      ...(articleSection ? { articleSection } : {}),
+      ...(aboutEntity ? { about: aboutEntity } : {}),
     }
   : null;
 
-// JSON-LD Schema
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site.url}#org`,
-      name: 'Bharsa.in',
-      alternateName: ['Bharsa', 'Bharsha', 'ভরসা'],
-      url: site.url,
-      logo: {
-        '@type': 'ImageObject',
-        url: absolute('/favicon.svg'),
-      },
-    },
+    organization,
     {
       '@type': 'WebSite',
       '@id': `${site.url}#website`,
-      name: 'Bharsa.in',
-      alternateName: ['Bharsa', 'Bharsha', 'ভরসা'],
+      name: BRAND_DOMAIN,
+      alternateName: ['Bharsa', 'Bharsha', 'Bharosa Scheme'],
       url: site.url,
       description: site.description,
-      inLanguage: ['bn-IN', 'en-IN'],
+      inLanguage: 'en-IN',
       publisher: { '@id': `${site.url}#org` },
     },
     {
@@ -157,11 +173,13 @@ const schema = {
       name: pageTitle,
       description,
       url: canonical,
-      inLanguage: isEn ? 'en-IN' : 'bn-IN',
+      inLanguage: 'en-IN',
       isPartOf: { '@id': `${site.url}#website` },
       ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
+      ...(aboutEntity ? { about: aboutEntity } : {}),
       keywords: keywordList,
     },
+    ...(articleNode ? [articleNode] : []),
     ...(breadcrumb ? [breadcrumb] : []),
   ],
 };
@@ -173,7 +191,7 @@ const safeJson = (data: unknown) =>
     .replace(/&/g, '\\u0026');
 ---
 <!doctype html>
-<html lang={isEn ? 'en-IN' : 'bn-IN'}>
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -182,7 +200,7 @@ const safeJson = (data: unknown) =>
     <meta name="monetag" content="fa2c7c5f6c7a5cd47ebfa5b332748d1d" />
     <script src="https://quge5.com/88/tag.min.js" data-zone="322497" async data-cfasync="false"></script>
     <script>(function(s){s.dataset.zone='12460488',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-    
+
     <!-- Google Tag Manager -->
     <script is:inline>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
@@ -198,47 +216,49 @@ const safeJson = (data: unknown) =>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywordList} />
 
-    <meta name="author" content="Bharsa.in" />
-    <meta name="application-name" content="Bharsa.in" />
-    <link rel="canonical" href={canonical} />
-    {!noindex && hasEnglish && <link rel="alternate" hreflang="bn-IN" href={absolute(bnPath)} />}
-    {!noindex && hasEnglish && <link rel="alternate" hreflang="en-IN" href={absolute(enPath)} />}
-    {!noindex && hasEnglish && <link rel="alternate" hreflang="x-default" href={absolute(bnPath)} />}
+    <meta name="author" content={BRAND_DOMAIN} />
+    <meta name="application-name" content={BRAND_DOMAIN} />
+    {!effectiveNoindex && <link rel="canonical" href={canonical} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
-    <meta name="googlebot" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
-    <meta name="bingbot" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+    <meta name="robots" content={effectiveNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+    <meta name="googlebot" content={effectiveNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+    <meta name="bingbot" content={effectiveNoindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
 
     <!-- Social Media Meta -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={isEn ? 'en_IN' : 'bn_IN'} />
-    {hasEnglish && <meta property="og:locale:alternate" content={isEn ? 'bn_IN' : 'en_IN'} />}
-    <meta property="og:site_name" content="Bharsa.in" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={BRAND_DOMAIN} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     {ogImageUrl && <meta property="og:image:secure_url" content={ogImageUrl} />}
-    {ogImageUrl && <meta property="og:image:type" content="image/png" />}
-    {ogImageUrl && <meta property="og:image:width" content="1200" />}
-    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    {ogImageUrl && <meta property="og:image:type" content={ogImageType} />}
+    {ogImageUrl && <meta property="og:image:width" content={String(imageWidth)} />}
+    {ogImageUrl && <meta property="og:image:height" content={String(imageHeight)} />}
     {ogImageUrl && <meta property="og:image:alt" content={imageAlt ?? pageTitle} />}
     {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-    {ogType === 'article' && <meta property="article:author" content="Bharsa.in" />}
+    {ogType === 'article' && <meta property="article:author" content={BRAND_DOMAIN} />}
+    {ogType === 'article' && articleSection && <meta property="article:section" content={articleSection} />}
 
     <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    {twitterSite && <meta name="twitter:site" content={twitterSite} />}
+    {twitterCreator && <meta name="twitter:creator" content={twitterCreator} />}
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
     {ogImageUrl && <meta name="twitter:image:alt" content={imageAlt ?? pageTitle} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
     />
     <script is:inline type="application/ld+json" set:html={safeJson(schema)} />
 
@@ -256,52 +276,40 @@ const safeJson = (data: unknown) =>
   </head>
 
   <body>
-    <a class="skip-link" href="#main">{skipLabel}</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="payment-banner" id="payment-banner" role="region" aria-label={isEn ? 'Payment grievance announcement' : 'পেমেন্ট অভিযোগ সংক্রান্ত ঘোষণা'}>
+    <div class="payment-banner" id="payment-banner" role="region" aria-label="Payment grievance announcement">
       <div class="container payment-banner-inner">
         <span class="payment-banner-icon" aria-hidden="true">🔔</span>
-        <p>{isEn ? 'Payment not received? You can now submit a grievance online through the official CMO portal.' : 'টাকা পাননি? এখনই অফিসিয়াল CMO পোর্টালে অনলাইনে অভিযোগ জমা দিতে পারেন।'}</p>
-        <a class="payment-banner-cta" href={isEn ? '/en/bharsha-scheme-grievance/' : '/bharsha-scheme-grievance/'}>{isEn ? 'View guide →' : 'গাইড দেখুন →'}</a>
-        <button class="payment-banner-close" id="payment-banner-close" type="button" aria-label={isEn ? 'Dismiss announcement' : 'ঘোষণা বন্ধ করুন'}>&times;</button>
+        <p>Payment not received? You can now submit a grievance online through the official CMO portal.</p>
+        <a class="payment-banner-cta" href="/bharsha-scheme-grievance/">View guide →</a>
+        <button class="payment-banner-close" id="payment-banner-close" type="button" aria-label="Dismiss announcement">&times;</button>
       </div>
     </div>
 
-    <div class="notice-bar">{isEn ? 'Independent information website · Not an official Government of West Bengal website' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট · পশ্চিমবঙ্গ সরকারের সরকারি ওয়েবসাইট নয়'}</div>
+    <div class="notice-bar">Independent information website · Not an official Government of West Bengal website</div>
 
     <!-- HEADER START -->
     <header class="site-header" id="site-header">
-
-      <!-- 1. White Top Bar (Logo + Top Links) -->
       <div class="container nav-wrap">
-        <a class="brand" href={isEn ? '/en/' : '/'} aria-label={brandLabel}>
+        <a class="brand" href="/" aria-label="Bharsa.in information home">
           <span class="brand-mark" aria-hidden="true">ভ</span>
           <span>
-            <strong>ভরসা <small class="brand-english">BHARSHA</small></strong>
-            <small>{isEn ? 'Bharsa.in · Scheme information guide' : 'Bharsa.in · প্রকল্পের তথ্য ও নির্দেশিকা'}</small>
+            <strong>BHAROSA <small class="brand-english">BHARSA.IN</small></strong>
+            <small>{BRAND_DOMAIN} · Scheme information guide</small>
           </span>
         </a>
 
         <div class="header-actions">
           <div class="top-links">
-            <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'About Us' : 'আমাদের সম্পর্কে'}</a>
-            <a href={isEn ? '/en/contact/' : '/contact/'}>{isEn ? 'Contact Us' : 'যোগাযোগ'}</a>
-            <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}</a>
-          </div>
-
-          <div class="language-switch" role="group" aria-label={langLabel}>
-            <a href={bnPath} lang="bn" hreflang="bn-IN" aria-current={!isEn ? 'page' : undefined}>বাংলা</a>
-            {hasEnglish && (
-              <>
-                <span aria-hidden="true">|</span>
-                <a href={enPath} lang="en" hreflang="en-IN" aria-current={isEn ? 'page' : undefined}>English</a>
-              </>
-            )}
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact Us</a>
+            <a href="/disclaimer/">Disclaimer</a>
           </div>
         </div>
       </div>
 
-      <!-- 2. Dark Brown Main Navigation Bar -->
+      <!-- Main Navigation Bar -->
       <div class="main-nav-bar">
         <div class="container nav-wrap">
           <button
@@ -309,37 +317,29 @@ const safeJson = (data: unknown) =>
             class="menu-toggle"
             aria-expanded="false"
             aria-controls="site-nav"
-            aria-label={isEn ? 'Open navigation menu' : 'নেভিগেশন মেনু খুলুন'}
-            data-label-open={isEn ? 'Open navigation menu' : 'নেভিগেশন মেনু খুলুন'}
-            data-label-close={isEn ? 'Close navigation menu' : 'নেভিগেশন মেনু বন্ধ করুন'}
+            aria-label="Open navigation menu"
+            data-label-open="Open navigation menu"
+            data-label-close="Close navigation menu"
           >
             <span class="menu-toggle-icon" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
-            <span class="menu-toggle-label">{isEn ? 'Menu' : 'মেনু'}</span>
+            <span class="menu-toggle-label">Menu</span>
           </button>
 
-          <nav id="site-nav" class="site-nav" aria-label={navLabel}>
+          <nav id="site-nav" class="site-nav" aria-label="Main navigation">
             {nav.map((item) => (
               <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
             ))}
-            {isEn && (
-              <a href="/en/bharosa-scheme-verification-list/" aria-current={isActive('/en/bharosa-scheme-verification-list/') ? 'page' : undefined}>
-                Verification list
-              </a>
-            )}
-            {!isEn && (
-              <a href="/bharosa-scheme-verification-list/" aria-current={isActive('/bharosa-scheme-verification-list/') ? 'page' : undefined}>
-                ভেরিফিকেশন তালিকা
-              </a>
-            )}
+            <a href="/bharosa-scheme-verification-list/" aria-current={isActive('/bharosa-scheme-verification-list/') ? 'page' : undefined}>
+              Verification list
+            </a>
             <a class="nav-apply" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
-              {portalLabel} ↗
+              Official Portal ↗
             </a>
           </nav>
         </div>
       </div>
-
     </header>
     <!-- HEADER END -->
 
@@ -348,7 +348,7 @@ const safeJson = (data: unknown) =>
       <div class="content-column">
         <slot />
       </div>
-      <aside class="sidebar" aria-label={adsLabel}>
+      <aside class="sidebar" aria-label="Sponsored">
         <SidebarAds />
       </aside>
     </main>
@@ -357,37 +357,36 @@ const safeJson = (data: unknown) =>
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <strong>{isEn ? 'Bharsha (ভরসা) Scheme · Bharsa.in' : 'ভরসা (Bharsha) প্রকল্প · Bharsa.in'}</strong>
-          <p>{isEn ? 'This is an independent information guide, not affiliated with or endorsed by any government department.' : 'এটি একটি স্বাধীন তথ্যভিত্তিক ওয়েবসাইট। কোনও সরকারি দফতরের সঙ্গে এর সম্পর্ক বা অনুমোদন নেই।'}</p>
-          <p><a href={site.officialUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'Official government portal' : 'সরকারি পোর্টাল'} ↗</a></p>
+          <strong>Bharosa Scheme (Bharsa Prakalpa) · {BRAND_DOMAIN}</strong>
+          <p>This is an independent information guide, not affiliated with or endorsed by any government department.</p>
+          <p><a href={site.officialUrl} target="_blank" rel="noopener noreferrer">Official government portal ↗</a></p>
         </div>
         <div>
-          <strong>{isEn ? 'Explore' : 'আরও জানুন'}</strong>
+          <strong>Explore</strong>
           {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
-          <a href={isEn ? '/en/important-rules/' : '/important-rules/'}>{isEn ? 'Important rules' : 'গুরুত্বপূর্ণ নিয়ম'}</a>
-          <a href={isEn ? '/en/bharosa-scheme-verification-list/' : '/bharosa-scheme-verification-list/'}>{isEn ? 'Verification list (PDF)' : 'ভেরিফিকেশন তালিকা'}</a>
-          <a href={isEn ? '/en/bharsha-scheme-grievance/' : '/bharsha-scheme-grievance/'}>{isEn ? 'Payment grievance' : 'পেমেন্ট অভিযোগ'}</a>
-          <a href="/bharosa-scheme-2027-complete-guide/">{isEn ? 'Complete guide 2027 (Bengali)' : 'সম্পূর্ণ নির্দেশিকা ২০২৭'}</a>
-          <a href={isEn ? '/en/latest-updates/' : '/latest-updates/'}>{isEn ? 'Latest updates' : 'সর্বশেষ আপডেট'}</a>
-          <a href={isEn ? '/en/disclaimer/' : '/disclaimer/'}>{isEn ? 'Disclaimer' : 'দাবিত্যাগ'}</a>
-          <a href={isEn ? '/en/privacy-policy/' : '/privacy-policy/'}>{isEn ? 'Privacy policy' : 'গোপনীয়তা নীতি'}</a>
+          <a href="/bharosa-scheme-verification-list/">Verification list (PDF)</a>
+          <a href="/bharsha-scheme-grievance/">Payment grievance</a>
+          <a href="/gazette/">Gazette notification & rules</a>
+          <a href="/latest-updates/">Latest updates</a>
+          <a href="/disclaimer/">Disclaimer</a>
+          <a href="/privacy-policy/">Privacy policy</a>
         </div>
         <div>
-          <strong>{isEn ? 'Government contact details (verify before use)' : 'সরকারি যোগাযোগ (ব্যবহারের আগে যাচাই করুন)'}</strong>
+          <strong>Government contact details (verify before use)</strong>
           <p>{site.email}</p>
           <p>{site.helpline}</p>
           <p>{site.department}</p>
         </div>
       </div>
       <div class="container footer-bottom">
-        © {new Date().getFullYear()} Bharsa.in — {isEn ? 'independent information website.' : 'স্বাধীন তথ্যভিত্তিক ওয়েবসাইট।'}
+        © {new Date().getFullYear()} {BRAND_DOMAIN} — independent information website.
       </div>
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://whatsapp.com/channel/0029VbEPjqc9xVJiiSyr1n1z" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label={isEn ? 'Get updates on WhatsApp' : 'হোয়াটসঅ্যাপে আপডেট পান'}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      {isEn ? 'Get Updates' : 'আপডেট পান'}
+    <a href={WHATSAPP_URL} class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Get updates on WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
+      Get Updates
     </a>
 
     <!-- SCRIPTS (Mobile Menu + Sticky Header) -->
@@ -438,7 +437,6 @@ const safeJson = (data: unknown) =>
         }
       });
 
-      // Reset the mobile menu when the viewport grows back to desktop size.
       const desktopQuery = window.matchMedia('(min-width: 961px)');
       desktopQuery.addEventListener?.('change', (event) => {
         if (event.matches) setMenu(false);

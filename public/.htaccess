@@ -1,0 +1,17 @@
+# Permanent 301 redirects for Apache static hosting — English-only site.
+RewriteEngine On
+
+# Legacy /en/ prefix -> clean root URLs (specific rules first to avoid redirect chains)
+RewriteRule ^en/help/?$ /contact/ [R=301,L]
+RewriteRule ^en/important-rules/?$ /gazette/ [R=301,L]
+RewriteRule ^en/bharosa-scheme-2027-complete-guide/?$ / [R=301,L]
+RewriteRule ^en/?$ / [R=301,L]
+RewriteRule ^en/(.*)$ /$1 [R=301,L]
+
+# Legacy /bn/ prefix, if ever requested
+RewriteRule ^bn(?:/.*)?$ / [R=301,L]
+
+# Consolidated / retired pages
+RewriteRule ^bharosa-scheme-2027-complete-guide/?$ / [R=301,L]
+RewriteRule ^help/?$ /contact/ [R=301,L]
+RewriteRule ^important-rules/?$ /gazette/ [R=301,L]

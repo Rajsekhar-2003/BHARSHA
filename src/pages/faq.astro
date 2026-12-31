@@ -1,88 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data';
 
+// We define the FAQs here so we can use them for both the HTML and the SEO Schema
 const faqs = [
   {
-    q: 'ভরসার আবেদন কি শুরু হয়েছে?',
-    a: 'আবেদন চালু আছে কি না, সরকারি ভরসা পোর্টালে সর্বশেষ অবস্থা যাচাই করুন। এই ওয়েবসাইট কোনও আবেদন গ্রহণ করে না।',
+    q: "Who is the Bharsha Scheme intended for?",
+    a: "The scheme is designed for educated but unemployed youth of West Bengal who are permanent residents, aged between 21 and 45 years."
   },
   {
-    q: 'ভরসা প্রকল্পে মাসিক কত টাকা পাওয়া যাবে?',
-    a: 'প্রদত্ত তথ্য অনুযায়ী মাধ্যমিক বা সমতুল্য উত্তীর্ণ নন-গ্র্যাজুয়েটদের জন্য মাসে ₹১,৫০০ এবং গ্র্যাজুয়েট ও সরকারি আইটিআই শংসাপত্রধারীদের জন্য মাসে ₹২,০০০ সহায়তার কথা উল্লেখ আছে।',
+    q: "How much monthly financial assistance is provided?",
+    a: "The scheme provides ₹1,500 per month for non-graduates (Madhyamik pass) and ₹2,000 per month for graduates and Government ITI course completers."
   },
   {
-    q: 'ভরসা প্রকল্পের বয়সসীমা কত?',
-    a: '১ জানুয়ারি ২০২৭ তারিখ অনুযায়ী আবেদনকারীর বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।',
+    q: "What is the exact age limit?",
+    a: "Applicants must be at least 21 years old and not older than 45 years as on 1 January 2027."
   },
   {
-    q: 'একটি পরিবার থেকে কতজন আবেদন করতে পারবেন?',
-    a: 'প্রদত্ত তথ্য অনুযায়ী একই পরিবার থেকে সর্বাধিক দু’জন আবেদন করতে পারবেন।',
+    q: "How long can a beneficiary receive the support?",
+    a: "Eligible youth can receive the monthly financial assistance for a maximum duration of up to 5 years, provided they continue to meet the eligibility conditions (such as remaining unemployed)."
   },
   {
-    q: 'এই ওয়েবসাইটে কি আবেদন করা যাবে?',
-    a: 'না। এটি একটি স্বাধীন তথ্যভিত্তিক গাইড। আবেদন, ফর্ম জমা ও পেমেন্ট সংক্রান্ত কাজ শুধুমাত্র সরকারি পোর্টালের মাধ্যমে করতে হবে।',
+    q: "Is everyone who meets the criteria automatically approved?",
+    a: "No. Meeting the criteria makes you eligible to apply, but final approval is subject to departmental application verification and official recommendation."
   },
   {
-    q: 'ভরসা প্রকল্পের হেল্পলাইন নম্বর কত?',
-    a: 'প্রদত্ত তথ্য অনুযায়ী 6292248888 নম্বরে ফোন করা বা bharsha.yss@gmail.com ঠিকানায় ইমেল করা যেতে পারে। ব্যবহারের আগে সরকারি সূত্র থেকে যাচাই করুন।',
+    q: "Is there a family limit for applicants?",
+    a: "Yes. According to the scheme rules, a maximum of two applicants from the same family are allowed to apply."
   },
+  {
+    q: "Can a woman apply for the Bharsha Scheme?",
+    a: "Yes. The notification uses the term 'youth' and does not restrict by gender. Young men and women who meet the conditions are fully eligible."
+  },
+  {
+    q: "Can students apply if they are currently studying?",
+    a: "The scheme targets unemployed youth. However, students studying in a Government ITI vocational course are explicitly mentioned as eligible. Other students should wait for official application guidelines."
+  },
+  {
+    q: "What if I get a job after receiving the benefits?",
+    a: "The scheme is strictly for unemployed youth. Once you secure employment in the government or private sector, or become self-employed, you will likely no longer be eligible to receive the funds."
+  },
+  {
+    q: "Can I apply on this website?",
+    a: "No. This website is an independently operated information guide. We do not collect, process, or submit official applications."
+  },
+  {
+    q: "Is this the official Government of West Bengal website?",
+    a: "No. This website is an independent resource. It is not affiliated with, authorized by, or endorsed by the Government of West Bengal."
+  },
+  {
+    q: "Where can I check my application status?",
+    a: "You must check your status, download forms, and verify all details exclusively on the official government portal."
+  },
+  {
+    q: "Why do I see Bharosa, Bharsa, Bharsha, Bhorsha, Vorsa and Varsha Scheme? Are they different schemes?",
+    a: "No. These are different English spellings and transliterations of the same West Bengal scheme, also called Bharsa Prakalpa West Bengal. Whether you are searching for the eligibility rules or the Bharsa Prakalpa Verification List, use the same official portal (bharsha.wb.gov.in) to confirm details."
+  }
 ];
 
+// Generate the JSON-LD Schema for Google Rich Snippets
 const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a,
-    },
-  })),
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
 };
 ---
-
-<BaseLayout
-  title="ভরসা প্রকল্পের সাধারণ প্রশ্নোত্তর (FAQ) ২০২৭"
-  description="ভরসা (Bharsha/Bharosa) প্রকল্পের বয়সসীমা, মাসিক ভাতা, পারিবারিক সীমা, আবেদন, অফিসিয়াল ওয়েবসাইট ও হেল্পলাইন সম্পর্কে সাধারণ প্রশ্নের উত্তর পড়ুন।"
-  keywords={['ভরসা প্রকল্প FAQ', 'ভরসা প্রকল্প প্রশ্নোত্তর', 'Bharsha Scheme FAQ', 'Bharsa Scheme questions', 'Bharosa Scheme FAQ', 'ভরসা প্রকল্পের বয়সসীমা']}
+<BaseLayout 
+  title="Bharosa Scheme FAQs 2027 (Bharsa/Bharsha)" 
+  description="Answers to common Bharosa Scheme (Bharsa, Bharsha, Bhorsha, Vorsa, Varsha) questions: age limit, amount, family rules, documents and official website."
+  keywords={['Bharosa Scheme FAQ', 'Bharsa Scheme questions', 'Bharsha Scheme FAQ', 'Bhorsha Scheme', 'Vorsa Scheme', 'Varsha Scheme', 'Bharsa Prakalpa West Bengal', 'Bharsha WB Gov In']}
 >
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')}
-    slot="head"
-  />
+  <!-- Injecting the FAQ Schema into the head -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} slot="head"></script>
 
-  <p class="breadcrumb"><a href="/">হোম</a> / ভরসা প্রকল্পের সাধারণ প্রশ্নোত্তর</p>
-
-  <h1 class="page-title">ভরসা প্রকল্প: সাধারণ প্রশ্ন ও উত্তর</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / FAQs</p>
+  
+  <h1 class="page-title">Bharosa Scheme Frequently Asked Questions</h1>
+  
   <p class="lead">
-    ভরসা প্রকল্প সম্পর্কে সাধারণ প্রশ্নের উত্তর পড়ুন। গুরুত্বপূর্ণ সিদ্ধান্তের আগে সরকারি বিজ্ঞপ্তি ও পোর্টাল যাচাই করুন।
+    Find clear, easy-to-understand answers to the most common questions about the West Bengal Bharsha Scheme 2027, including eligibility, payment amounts, and application rules.
   </p>
 
   <section class="section">
-    <h2>সাধারণ প্রশ্নোত্তর</h2>
-    <p>
-      আবেদন চালু হয়েছে কি না, ফি, যৌথ ব্যাঙ্ক অ্যাকাউন্ট এবং অনুমোদনের শর্ত সম্পর্কে নিশ্চিত তথ্য সরকারি পোর্টাল বা বিজ্ঞপ্তি থেকে যাচাই করুন।
-    </p>
-
-    <div class="faq-list">
-      {faqs.map((faq) => (
+    <div class="faq-container">
+      {faqs.map((faq, index) => (
         <details class="faq-item">
-          <summary><strong>{faq.q}</strong></summary>
+          <summary>{faq.q}</summary>
           <p>{faq.a}</p>
         </details>
       ))}
     </div>
   </section>
 
-  <div class="callout">
-    <strong>সরকারি তথ্য যাচাই করুন</strong>
-    <p>
-      এটি স্বাধীন তথ্যভিত্তিক ওয়েবসাইট। সর্বশেষ সরকারি নির্দেশিকা ও আবেদনের অবস্থা জানতে সরকারি পোর্টাল দেখুন।
-    </p>
-    <a class="button" href="https://bharsha.wb.gov.in/" target="_blank" rel="noopener noreferrer">
-      সরকারি পোর্টালে যান ↗
-    </a>
-  </div>
+  <!-- Still have questions? -->
+  <section class="section">
+    <div class="callout">
+      <strong>Still have questions?</strong>
+      <p>If your question isn't answered here, please visit the official government portal for the most accurate and up-to-date information, or check our detailed guides on <a href="/eligibility/">Eligibility</a> and <a href="/documents/">Required Documents</a>.</p>
+      <a class="button" href={site.officialUrl || "https://bharsha.wb.gov.in/"} target="_blank" rel="noopener noreferrer" style="margin-top: 10px;">Visit Official Portal ↗</a>
+    </div>
+  </section>
+
 </BaseLayout>

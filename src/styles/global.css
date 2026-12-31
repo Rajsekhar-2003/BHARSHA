@@ -1,7 +1,7 @@
 /* Fonts are loaded from the layout head with preconnect + display=swap for faster rendering. */
 
 :root {
-  font-family: "Noto Sans Bengali", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #382416;
   background: #FFF8F3;
   font-synthesis: none;

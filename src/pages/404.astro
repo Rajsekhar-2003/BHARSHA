@@ -1,4 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout noindex={true} title="পৃষ্ঠা পাওয়া যায়নি" description="আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি পাওয়া যায়নি।"><h1 class="page-title">পৃষ্ঠা পাওয়া যায়নি</h1><p>পৃষ্ঠাটি সরানো হয়ে থাকতে পারে অথবা ঠিকানায় ভুল থাকতে পারে।</p><p><a href="/">হোম পেজে ফিরে যান →</a></p></BaseLayout>
+<BaseLayout noindex={true} title="Page Not Found" description="The page you were looking for could not be found on Bharsa.in." path="/404/">
+  <h1 class="page-title">Page Not Found</h1>
+  <p class="lead">The page you are looking for may have been moved or the address may be incorrect.</p>
+  <p><a class="button" href="/">Return to the Bharosa Scheme home page →</a></p>
+  <p class="small-note">Looking for the Bharosa Scheme verification list? <a href="/bharosa-scheme-verification-list/">Open the verification list guide</a>.</p>
+</BaseLayout>

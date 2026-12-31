@@ -1,0 +1,24 @@
+# Permanent 301 redirects — English-only canonical site at https://bharsa.in
+# Consolidates /en/ duplicates and retired Bengali-era routes without losing link equity.
+
+# Legacy English prefix (/en/) -> clean root URLs (specific rules first to avoid chains)
+/en/help	/contact/	301
+/en/help/	/contact/	301
+/en/important-rules	/gazette/	301
+/en/important-rules/	/gazette/	301
+/en/bharosa-scheme-2027-complete-guide	/	301
+/en/bharosa-scheme-2027-complete-guide/	/	301
+/en	/	301
+/en/*	/:splat	301
+
+# Legacy Bengali prefix, if ever requested
+/bn	/	301
+/bn/*	/:splat	301
+
+# Consolidated / retired pages (Bengali-only complete guide, duplicate help & rules pages)
+/bharosa-scheme-2027-complete-guide	/	301
+/bharosa-scheme-2027-complete-guide/	/	301
+/help	/contact/	301
+/help/	/contact/	301
+/important-rules	/gazette/	301
+/important-rules/	/gazette/	301
