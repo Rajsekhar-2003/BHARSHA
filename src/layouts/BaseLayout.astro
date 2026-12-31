@@ -43,7 +43,7 @@ const {
   twitterCreator,
 } = Astro.props;
 
-const BRAND_DOMAIN = 'Bharsa.in';
+const BRAND_DOMAIN = 'Bharsa';
 const WHATSAPP_URL = 'https://whatsapp.com/channel/0029VbEPjqc9xVJiiSyr1n1z';
 
 const normalizePath = (input: string): string => {
@@ -295,7 +295,7 @@ const safeJson = (data: unknown) =>
         <a class="brand" href="/">
           <span class="brand-mark" aria-hidden="true">ভ</span>
           <span>
-            <strong>BHAROSA <small class="brand-english">BHARSA.IN</small></strong>
+            <strong>BHAROSA <small class="brand-english">BHARSA</small></strong>
             <small>{BRAND_DOMAIN} · Scheme information guide</small>
           </span>
         </a>
@@ -355,31 +355,59 @@ const safeJson = (data: unknown) =>
 
     <!-- FOOTER -->
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <strong>Bharosa Scheme (Bharsa Prakalpa) · {BRAND_DOMAIN}</strong>
-          <p>This is an independent information guide, not affiliated with or endorsed by any government department.</p>
-          <p><a href={site.officialUrl} target="_blank" rel="noopener noreferrer">Official government portal ↗</a></p>
+      <div class="footer-accent" aria-hidden="true"></div>
+      <div class="container footer-main">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-logo" href="/">
+              <span class="footer-logo-mark" aria-hidden="true">ভ</span>
+              <span>
+                <strong>BHAROSA <small>BHARSA</small></strong>
+                <small>Independent scheme guide</small>
+              </span>
+            </a>
+            <p>
+              Plain-English guidance on the Bharosa Scheme (Bharsa Prakalpa) in West Bengal —
+              eligibility, benefits, documents and verification lists.
+            </p>
+            <span class="footer-badge">Independent · Not a government website</span>
+            <a class="footer-portal-btn" href={site.officialUrl} target="_blank" rel="noopener noreferrer">
+              Official government portal ↗
+            </a>
+          </div>
+
+          <nav class="footer-col" aria-label="Footer scheme guides">
+            <h2>Scheme guides</h2>
+            {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
+            <a href="/bharosa-scheme-verification-list/">Verification list (PDF)</a>
+            <a href="/bharsha-scheme-grievance/">Payment grievance</a>
+          </nav>
+
+          <nav class="footer-col" aria-label="Footer resources">
+            <h2>Resources</h2>
+            <a href="/gazette/">Gazette notification &amp; rules</a>
+            <a href="/latest-updates/">Latest updates</a>
+            <a href="/disclaimer/">Disclaimer</a>
+            <a href="/privacy-policy/">Privacy policy</a>
+            <a href="/contact/">Contact &amp; helpline</a>
+          </nav>
+
+          <div class="footer-col">
+            <h2>Government contacts</h2>
+            <p class="footer-hint">Verify details on the official portal before use.</p>
+            <a href="mailto:bharsha.yss@gmail.com">{site.email}</a>
+            <a href="tel:+916292248888">{site.helpline}</a>
+            <p class="footer-dept">{site.department}</p>
+          </div>
         </div>
-        <div>
-          <strong>Explore</strong>
-          {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
-          <a href="/bharosa-scheme-verification-list/">Verification list (PDF)</a>
-          <a href="/bharsha-scheme-grievance/">Payment grievance</a>
-          <a href="/gazette/">Gazette notification & rules</a>
-          <a href="/latest-updates/">Latest updates</a>
-          <a href="/disclaimer/">Disclaimer</a>
-          <a href="/privacy-policy/">Privacy policy</a>
+
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} {BRAND_DOMAIN} — independent information website.</p>
+          <p class="footer-credit">
+            Built by <strong>Rajsekhar Maity</strong> ·
+            <a href="https://www.linkedin.com/in/rajsekhar-maity-200c" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </p>
         </div>
-        <div>
-          <strong>Government contact details (verify before use)</strong>
-          <p>{site.email}</p>
-          <p>{site.helpline}</p>
-          <p>{site.department}</p>
-        </div>
-      </div>
-      <div class="container footer-bottom">
-        © {new Date().getFullYear()} {BRAND_DOMAIN} — independent information website.
       </div>
     </footer>
 
